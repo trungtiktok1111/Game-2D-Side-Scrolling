@@ -1,0 +1,386 @@
+{
+  "overlay": {
+    "speed": {
+      "nd_dao": 1.65,
+      "vd_kiem": 1.18,
+      "tl_quyen": 1.08
+    },
+    "approach_guard_pp": {
+      "nd_dao": 30,
+      "vd_kiem": 10
+    },
+    "secondary": {
+      "cb_chuong": 0.72,
+      "nd_chuong": 0.72,
+      "vd_khi": 1.12,
+      "nm_chuong": 1.12
+    }
+  },
+  "training": {
+    "baseline": {
+      "cases": 4590,
+      "cells": 1020,
+      "observations_per_cell": 9,
+      "mirror_checks": 0,
+      "mirror_errors": 0,
+      "flags": {
+        "duel": 365,
+        "team": 129
+      },
+      "losses": {
+        "duel": 0.03281035665294925,
+        "team": 0.05662551440329218
+      },
+      "burst": {
+        "1": [
+          0,
+          45
+        ],
+        "30": [
+          0,
+          45
+        ],
+        "60": [
+          0,
+          45
+        ],
+        "90": [
+          2,
+          45
+        ],
+        "120": [
+          2,
+          45
+        ],
+        "150": [
+          5,
+          45
+        ]
+      },
+      "mean_duration_ms": {
+        "duel": 17355.087962962964,
+        "team": 22070.945185185185
+      },
+      "branches": {
+        "tl_con": {
+          "duel": 50.772,
+          "team": 71.481
+        },
+        "tl_quyen": {
+          "duel": 53.241,
+          "team": 61.852
+        },
+        "cb_bong": {
+          "duel": 49.306,
+          "team": 35.37
+        },
+        "cb_chuong": {
+          "duel": 51.698,
+          "team": 55.741
+        },
+        "vd_kiem": {
+          "duel": 56.327,
+          "team": 34.815
+        },
+        "vd_khi": {
+          "duel": 46.451,
+          "team": 39.074
+        },
+        "nm_kiem": {
+          "duel": 45.293,
+          "team": 39.074
+        },
+        "nm_chuong": {
+          "duel": 46.142,
+          "team": 47.407
+        },
+        "nd_dao": {
+          "duel": 51.389,
+          "team": 46.111
+        },
+        "nd_chuong": {
+          "duel": 49.383,
+          "team": 69.074
+        }
+      }
+    },
+    "reactive": {
+      "cases": 4590,
+      "cells": 1020,
+      "observations_per_cell": 9,
+      "mirror_checks": 0,
+      "mirror_errors": 0,
+      "flags": {
+        "duel": 376,
+        "team": 121
+      },
+      "losses": {
+        "duel": 0.034439300411522634,
+        "team": 0.05168724279835391
+      },
+      "burst": {
+        "1": [
+          0,
+          45
+        ],
+        "30": [
+          0,
+          45
+        ],
+        "60": [
+          0,
+          45
+        ],
+        "90": [
+          1,
+          45
+        ],
+        "120": [
+          2,
+          45
+        ],
+        "150": [
+          4,
+          45
+        ]
+      },
+      "mean_duration_ms": {
+        "duel": 17451.434567901233,
+        "team": 22501.027407407408
+      },
+      "branches": {
+        "tl_con": {
+          "duel": 51.389,
+          "team": 71.111
+        },
+        "tl_quyen": {
+          "duel": 53.241,
+          "team": 52.222
+        },
+        "cb_bong": {
+          "duel": 49.923,
+          "team": 35.926
+        },
+        "cb_chuong": {
+          "duel": 42.438,
+          "team": 47.778
+        },
+        "vd_kiem": {
+          "duel": 56.327,
+          "team": 31.296
+        },
+        "vd_khi": {
+          "duel": 48.92,
+          "team": 45.0
+        },
+        "nm_kiem": {
+          "duel": 46.836,
+          "team": 45.185
+        },
+        "nm_chuong": {
+          "duel": 46.451,
+          "team": 49.63
+        },
+        "nd_dao": {
+          "duel": 51.698,
+          "team": 59.074
+        },
+        "nd_chuong": {
+          "duel": 52.778,
+          "team": 62.778
+        }
+      }
+    }
+  },
+  "holdout": {
+    "baseline": {
+      "cases": 4590,
+      "cells": 1020,
+      "observations_per_cell": 9,
+      "mirror_checks": 4590,
+      "mirror_errors": 0,
+      "flags": {
+        "duel": 374,
+        "team": 119
+      },
+      "losses": {
+        "duel": 0.0346622085048011,
+        "team": 0.05316872427983539
+      },
+      "burst": {
+        "1": [
+          0,
+          45
+        ],
+        "30": [
+          0,
+          45
+        ],
+        "60": [
+          0,
+          45
+        ],
+        "90": [
+          2,
+          45
+        ],
+        "120": [
+          2,
+          45
+        ],
+        "150": [
+          5,
+          45
+        ]
+      },
+      "mean_duration_ms": {
+        "duel": 17497.72685185185,
+        "team": 19984.562222222223
+      },
+      "branches": {
+        "tl_con": {
+          "duel": 52.469,
+          "team": 75.0
+        },
+        "tl_quyen": {
+          "duel": 51.235,
+          "team": 56.852
+        },
+        "cb_bong": {
+          "duel": 47.608,
+          "team": 32.778
+        },
+        "cb_chuong": {
+          "duel": 52.623,
+          "team": 53.704
+        },
+        "vd_kiem": {
+          "duel": 59.182,
+          "team": 31.481
+        },
+        "vd_khi": {
+          "duel": 45.679,
+          "team": 40.185
+        },
+        "nm_kiem": {
+          "duel": 46.451,
+          "team": 42.778
+        },
+        "nm_chuong": {
+          "duel": 45.679,
+          "team": 45.0
+        },
+        "nd_dao": {
+          "duel": 51.08,
+          "team": 55.926
+        },
+        "nd_chuong": {
+          "duel": 47.994,
+          "team": 66.296
+        }
+      }
+    },
+    "reactive": {
+      "cases": 4590,
+      "cells": 1020,
+      "observations_per_cell": 9,
+      "mirror_checks": 4590,
+      "mirror_errors": 0,
+      "flags": {
+        "duel": 392,
+        "team": 114
+      },
+      "losses": {
+        "duel": 0.03668552812071331,
+        "team": 0.052242798353909464
+      },
+      "burst": {
+        "1": [
+          0,
+          45
+        ],
+        "30": [
+          0,
+          45
+        ],
+        "60": [
+          0,
+          45
+        ],
+        "90": [
+          1,
+          45
+        ],
+        "120": [
+          2,
+          45
+        ],
+        "150": [
+          4,
+          45
+        ]
+      },
+      "mean_duration_ms": {
+        "duel": 17570.263580246912,
+        "team": 20320.052592592594
+      },
+      "branches": {
+        "tl_con": {
+          "duel": 53.086,
+          "team": 74.815
+        },
+        "tl_quyen": {
+          "duel": 51.543,
+          "team": 52.407
+        },
+        "cb_bong": {
+          "duel": 48.225,
+          "team": 33.704
+        },
+        "cb_chuong": {
+          "duel": 42.284,
+          "team": 51.111
+        },
+        "vd_kiem": {
+          "duel": 59.491,
+          "team": 33.889
+        },
+        "vd_khi": {
+          "duel": 48.148,
+          "team": 39.074
+        },
+        "nm_kiem": {
+          "duel": 47.994,
+          "team": 41.481
+        },
+        "nm_chuong": {
+          "duel": 46.142,
+          "team": 48.704
+        },
+        "nd_dao": {
+          "duel": 52.006,
+          "team": 59.815
+        },
+        "nd_chuong": {
+          "duel": 51.08,
+          "team": 65.0
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "gates": {
+      "duel_flags_nonregression": false,
+      "duel_loss_nonregression": false,
+      "team_flags_nonregression": true,
+      "team_loss_nonregression": true,
+      "burst_every_level_max_5pct": false,
+      "burst_no_level_regression": true,
+      "mirror_complete_zero": true,
+      "full_matrix": false,
+      "branch_outliers_no_regression": false
+    },
+    "research_pass": false,
+    "production_approved": false
+  }
+}
