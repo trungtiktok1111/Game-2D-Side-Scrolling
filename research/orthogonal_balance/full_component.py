@@ -21,7 +21,7 @@ def main():
         res[n]=z;print('REPORT_COMPONENT '+json.dumps({'tag':n,**z},separators=(',',':')),flush=True)
     b,v=res['baseline'],res['mild']
     maxseat=lambda q:max(abs(x-50) for arr in q['seats'].values() for x in arr)
-    gates={'duel_exact':b['duel_digest']==v['duel_digest'],'team_flags_nonregression':v['flags']['team']<=b['flags']['team'],'team_loss_nonregression':v['losses']['team']<=b['losses']['team'],'worst_seat_nonregression':maxseat(v)<=maxseat(b),'burst_unchanged':b['burst']==v['burst']}
+    gates={'duel_exact':b['duel_digest']==v['duel_digest'],'team_flags_nonregression':v['flags']['team']<=b['flags']['team'],'team_loss_nonregression':v['losses']['team']<=b['losses']['team'],'worst_seat_nonregression':maxseat(v)<=maxseat(b),'branch_outlier_nonregression':all(abs(v['branches'][k]['team']-50)<=abs(b['branches'][k]['team']-50)+5 for k in b['branches']),'burst_unchanged':b['burst']==v['burst']}
     print('REPORT_COMPONENT_GATE '+json.dumps({'gates':gates,'component_pass':all(gates.values()),'overall_burst_gate':all(n*20<=den for n,den in v['burst'].values()),'production_approved':False}),flush=True)
     assert gates['duel_exact'] and gates['burst_unchanged']
 if __name__=='__main__':main()
