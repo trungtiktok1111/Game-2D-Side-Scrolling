@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.1-draft",
+  "schema_version": "0.2-draft",
   "project": "Game-2D-Side-Scrolling",
   "date": "2026-12-24",
   "master_schema_version": "1.1-draft",
   "sources": [
-    "Bo_vo_cong_10_nhanh_v0.4.docx",
+    "Bo_vo_cong_10_nhanh_v0.5.docx",
     "He_thong_suc_manh_nhan_vat_chinh_v0.2.docx",
     "Combat_Stats_Master_v1.1.json"
   ],
@@ -133,18 +133,18 @@
       "attack_name": "Vân Thủy Miên Chưởng",
       "damage_type": "internal",
       "damage_type_vi": "Nội công",
-      "range_type": "melee",
-      "range_vi": "Gần",
-      "range_u": 1.25,
+      "range_type": "ranged",
+      "range_vi": "Xa",
+      "range_u": 4,
       "base_interval_s": 1.2,
-      "windup_s": 0.35,
-      "recovery_s": 0.85,
-      "projectile_speed_u_per_s": null,
+      "windup_s": 0.45,
+      "recovery_s": 0.75,
+      "projectile_speed_u_per_s": 10,
       "hit_count": 1,
       "max_targets": 1,
       "base_hit_coefficient_percent": 100,
       "coefficient_growth_percentage_points_per_level": 0.2,
-      "animation": "Chưởng lực sát thân",
+      "animation": "Luồng chưởng lực nội công phóng xa",
       "passive_dependency": null
     },
     {
@@ -3148,9 +3148,9 @@
         },
         {
           "id": "vd_khi",
-          "approach_s": 0.9166666666666666,
-          "flight_s": 0.0,
-          "first_hit_s": 1.2666666666666666
+          "approach_s": 0.0,
+          "flight_s": 0.4,
+          "first_hit_s": 0.85
         },
         {
           "id": "nm_kiem",
@@ -3179,5 +3179,6 @@
       ]
     },
     "limitations": "Không phải kết quả mô phỏng giao tranh hoặc thắng/thua. Chưa cân bằng thời gian tiếp cận, vị trí, skill, ngũ hành, AI và tổ đội; không gán lực chiến cứng."
-  }
+  },
+  "revision_note": "Chủ dự án chốt Võ Đang Khí đánh xa cả đánh thường/skill. Dùng cùng tham số đòn thường tầm xa đã đề xuất; không đổi hệ số, chu kỳ hay công thức."
 }
