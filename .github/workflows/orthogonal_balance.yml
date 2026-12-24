@@ -1,0 +1,25 @@
+name: Orthogonal formation component audit
+on:
+  push:
+    paths: ['.github/workflows/orthogonal_balance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orthogonal-balance-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  full-component:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Paired independent formation and exact duel-invariance audit
+        run: |
+          set -o pipefail
+          python -u research/orthogonal_balance/full_component.py --workers 4
