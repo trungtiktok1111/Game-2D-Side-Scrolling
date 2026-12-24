@@ -6,7 +6,7 @@ Dự án game thẻ bài võ hiệp, góc nhìn ngang side-scrolling và chiến
 
 | Tài liệu | Phiên bản | Trạng thái |
 | --- | --- | --- |
-| [Hồ sơ thiết kế game](docs/game-design/Ho_so_game_vo_hiep_Chibi_2D_v0.15.docx) | v0.15 | Quyết định đã chốt và kế hoạch |
+| [Hồ sơ thiết kế game](docs/game-design/Ho_so_game_vo_hiep_Chibi_2D_v0.16.docx) | v0.16 | Quyết định đã chốt và kế hoạch |
 | [Hệ thống sức mạnh nhân vật chính](docs/game-design/He_thong_suc_manh_nhan_vat_chinh_v0.2.docx) | v0.2 | Hướng phân bổ tự do đã chốt |
 | [Bộ võ công 10 nhánh](docs/game-design/Bo_vo_cong_10_nhanh_v0.5.docx) | v0.5 | Cơ chế dự thảo, hệ số đang nghiên cứu |
 | [Bộ thông số 10 võ công cơ bản](docs/game-design/Bo_thong_so_10_vo_cong_co_ban_v0.2.docx) | v0.2 | Dự thảo định lượng, đã kiểm số học; chờ duyệt |
@@ -20,6 +20,9 @@ Dự án game thẻ bài võ hiệp, góc nhìn ngang side-scrolling và chiến
 | [10 cấu hình điểm tiềm năng](docs/game-design/Bo_cong_diem_tiem_nang_10_nhanh_v0.1.docx) | v0.1 | 10 preset tự nguyện, đủ cấp 1–150; chưa cân bằng thực chiến |
 | [Dữ liệu preset](data/combat/Chibi_Potential_Presets_v0.1.json) | v0.1 | 1.500 phân bổ, 600 cặp tại sáu mốc, tổng hợp 150 cấp |
 | [Kiểm toán preset](tools/validate_potential_presets.py) | v0.1 | 1.490 chuyển cấp, 15.000 đối chiếu có hướng, 420 cấu hình cực đoan |
+| [Hệ thống Ngũ Hành](docs/game-design/He_thong_Ngu_Hanh_v0.1.docx) | v0.1 | Dự thảo F13 +15/−10%, Sinh +5pp, chờ duyệt |
+| [Dữ liệu Ngũ Hành](data/combat/Chibi_Five_Elements_v0.1.json) | v0.1 | Ma trận, quy tắc, 600 cặp ở 6 mốc và kiểm toán |
+| [Kiểm toán Ngũ Hành](tools/validate_five_elements.py) | v0.1 | 15.000 cặp nhánh-cấp, 15.876 cặp đội, 111.110 trạng thái sống; không mô phỏng trận |
 | [Quy chuẩn Master chiến đấu](docs/combat-master/Bo_quy_chuan_Master_thuoc_tinh_va_cong_thuc_chien_dau_v1.1.docx) | v1.1 | Khung công thức; thông số mở rộng cần duyệt |
 | [Dữ liệu Master JSON](data/combat/Combat_Stats_Master_v1.1.json) | v1.1 | Đặc tả và test vector, chưa phải engine thực thi |
 
@@ -35,9 +38,9 @@ Dự án game thẻ bài võ hiệp, góc nhìn ngang side-scrolling và chiến
 
 ## Việc tiếp theo
 
-1. Chốt quy tắc và hệ số Ngũ Hành (C23).
-2. Duyệt thông số 10 võ công cơ bản v0.2, 60 công kích v0.1, 60 bổ trợ v0.1 và 10 preset v0.1.
-3. Chốt AI, đội hình, kiểm thử 1v1/5v5, các build tự do và cân bằng.
+1. Xây dựng AI chiến đấu (C06): mục tiêu, tầm, di chuyển, nhịp đánh, ưu tiên skill, điều kiện kết thúc trận.
+2. Duyệt các hệ số Ngũ Hành v0.1, 10 võ công cơ bản v0.2, 60 công kích v0.1, 60 bổ trợ v0.1 và 10 preset v0.1.
+3. Kiểm thử AI, đội hình, 1v1/5v5, các build tự do và cân bằng.
 4. Hoàn thiện lực chiến, thẻ bài và trang bị.
 
-Chưa có mã game chạy, chưa triển khai gameplay. Chạy kiểm toán số học: `python tools/validate_active_attacks.py --active data/combat/Chibi_Active_Attacks_v0.1.json --basic data/combat/Chibi_Basic_Attacks_v0.2.json`. Kiểm toán bổ trợ: `python tools/validate_support_skills.py data/combat/Chibi_Support_Skills_v0.1.json data/combat/Chibi_Basic_Attacks_v0.2.json`. Kiểm toán preset: `python tools/validate_potential_presets.py --data-dir data/combat`. README trỏ đến tài liệu hiện hành; các bản trước được giữ trong Library hoặc lịch sử Git.
+Chưa có mã game chạy, chưa triển khai gameplay. Chạy kiểm toán số học: `python tools/validate_active_attacks.py --active data/combat/Chibi_Active_Attacks_v0.1.json --basic data/combat/Chibi_Basic_Attacks_v0.2.json`. Kiểm toán bổ trợ: `python tools/validate_support_skills.py data/combat/Chibi_Support_Skills_v0.1.json data/combat/Chibi_Basic_Attacks_v0.2.json`. Kiểm toán preset: `python tools/validate_potential_presets.py --data-dir data/combat`. Kiểm toán Ngũ Hành: `python tools/validate_five_elements.py --data-dir data/combat`. README trỏ đến tài liệu hiện hành; các bản trước được giữ trong Library hoặc lịch sử Git.
