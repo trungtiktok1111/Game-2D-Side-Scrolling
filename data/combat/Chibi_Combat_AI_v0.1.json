@@ -1,0 +1,505 @@
+{
+  "schema_version": "0.1-draft",
+  "project": "Game-2D-Side-Scrolling",
+  "status": "Dự thảo C06, kiểm toán tham chiếu quyết định/timer/không gian. Chưa phải engine chiến đấu.",
+  "sources": [
+    "Ho_so_game_vo_hiep_Chibi_2D_v0.16.docx",
+    "Combat_Stats_Master_v1.1.json",
+    "Chibi_Basic_Attacks_v0.2.json",
+    "Chibi_Active_Attacks_v0.1.json",
+    "Chibi_Support_Skills_v0.1.json",
+    "Chibi_Potential_Presets_v0.1.json",
+    "Chibi_Five_Elements_v0.1.json"
+  ],
+  "configuration": {
+    "time_unit": "ms",
+    "movement_quantum_ms": 50,
+    "base_move_speed_u_per_s": 3,
+    "enemy_center_gap_u": 1,
+    "initial_slot_spacing_u": 1.25,
+    "reference_front_gap_u": 10,
+    "stalled_retarget_ms": 500,
+    "basic_interval_ms": 1200,
+    "active_cd_work_ms": 12000,
+    "support_cd_work_ms": 12000,
+    "cast_lock_ms": 1200,
+    "pvp_deadline_ms": 90000,
+    "pve_encounter_deadline_ms": 180000,
+    "pve_between_wave_ms": 1000,
+    "resurrection": false,
+    "manual_battle_control": false,
+    "decision_event_driven": true,
+    "life_wipe_resolve_after_timestamp_batch": true
+  },
+  "branches": [
+    {
+      "id": "tl_con",
+      "name": "Thiếu Lâm Côn",
+      "element": "Kim",
+      "basic": "Vi Đà Côn",
+      "basic_range_u": 1.25,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "active": "Phạn Âm Phục Ma Côn",
+      "active_range_u": 5,
+      "support": "Phật Quang Phổ Chiếu",
+      "support_mode": "auto_cast",
+      "active_target_policy": "tier_cluster_then_nearest",
+      "source_tiers": [
+        1,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "id": "tl_quyen",
+      "name": "Thiếu Lâm Quyền",
+      "element": "Kim",
+      "basic": "Phục Hổ Quyền",
+      "basic_range_u": 1.25,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "active": "Kim Cang Phá Sơn Quyền",
+      "active_range_u": 1.25,
+      "support": "Kim Cang Bất Hoại",
+      "support_mode": "passive",
+      "active_target_policy": "nearest_front",
+      "source_tiers": [
+        1,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "id": "cb_bong",
+      "name": "Cái Bang Bổng",
+      "element": "Hỏa",
+      "basic": "Du Long Bổng",
+      "basic_range_u": 1.25,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "active": "Phong Quyển Tàn Vân Bổng",
+      "active_range_u": 6,
+      "support": "Hạo Nhiên Chính Khí",
+      "support_mode": "passive",
+      "active_target_policy": "nearest_front",
+      "source_tiers": [
+        1,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "id": "cb_chuong",
+      "name": "Cái Bang Chưởng",
+      "element": "Hỏa",
+      "basic": "Hỏa Long Chưởng",
+      "basic_range_u": 4,
+      "windup_s": 0.45,
+      "recovery_s": 0.75,
+      "active": "Giáng Long Thập Bát Chưởng",
+      "active_range_u": 5,
+      "support": "Cửu Dương Thần Công",
+      "support_mode": "passive",
+      "active_target_policy": "tier_cluster_then_nearest",
+      "source_tiers": [
+        1,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "id": "vd_kiem",
+      "name": "Võ Đang Kiếm",
+      "element": "Thổ",
+      "basic": "Tùng Phong Kiếm",
+      "basic_range_u": 1.25,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "active": "Thiên Địa Quy Nguyên Kiếm",
+      "active_range_u": 1.25,
+      "support": "Vân Hành Vô Tích",
+      "support_mode": "passive",
+      "active_target_policy": "nearest_front",
+      "source_tiers": [
+        1,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "id": "vd_khi",
+      "name": "Võ Đang Khí",
+      "element": "Thổ",
+      "basic": "Vân Thủy Miên Chưởng",
+      "basic_range_u": 4,
+      "windup_s": 0.45,
+      "recovery_s": 0.75,
+      "active": "Âm Dương Chấn Càn Khôn",
+      "active_range_u": 5,
+      "support": "Trung Hòa Vạn Tượng",
+      "support_mode": "passive",
+      "active_target_policy": "tier_cluster_then_nearest",
+      "source_tiers": [
+        1,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "id": "nm_kiem",
+      "name": "Nga Mi Kiếm",
+      "element": "Thủy",
+      "basic": "Lạc Hoa Phi Kiếm",
+      "basic_range_u": 4,
+      "windup_s": 0.45,
+      "recovery_s": 0.75,
+      "active": "Nguyệt Chiếu Thanh Liên Kiếm",
+      "active_range_u": 5,
+      "support": "Tịnh Tâm Vô Cấu",
+      "support_mode": "auto_reaction",
+      "active_target_policy": "tier_cluster_then_nearest",
+      "source_tiers": [
+        1,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "id": "nm_chuong",
+      "name": "Nga Mi Chưởng",
+      "element": "Thủy",
+      "basic": "Lưu Ly Phi Chưởng",
+      "basic_range_u": 4,
+      "windup_s": 0.45,
+      "recovery_s": 0.75,
+      "active": "Phật Quang Liên Hoa Chưởng",
+      "active_range_u": 5,
+      "support": "Cam Lộ Hồi Xuân",
+      "support_mode": "auto_cast",
+      "active_target_policy": "tier_cluster_then_nearest",
+      "source_tiers": [
+        1,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "id": "nd_dao",
+      "name": "Ngũ Độc Đao",
+      "element": "Mộc",
+      "basic": "Huyết Xà Đao",
+      "basic_range_u": 1.25,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "active": "Tàn Nguyệt Đoạn Hồn Đao",
+      "active_range_u": 1.25,
+      "support": "Bách Độc Hộ Thể",
+      "support_mode": "passive",
+      "active_target_policy": "own_poison_then_nearest",
+      "source_tiers": [
+        1,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "id": "nd_chuong",
+      "name": "Ngũ Độc Chưởng",
+      "element": "Mộc",
+      "basic": "Hắc Phong Độc Chưởng",
+      "basic_range_u": 4,
+      "windup_s": 0.45,
+      "recovery_s": 0.75,
+      "active": "U Minh Phệ Hồn Chưởng",
+      "active_range_u": 5,
+      "support": "Vạn Độc Bất Xâm",
+      "support_mode": "passive",
+      "active_target_policy": "tier_cluster_then_nearest",
+      "source_tiers": [
+        1,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    }
+  ],
+  "rules": {
+    "roster": "Roster 1–5 per side; player personal 1 main + up to 4 cards. Team A17 ownership rules unchanged. Main mandatory at entry, not required alive for remaining allies to continue; no in-battle card swap/automatic replacement. Coordinate x alone affects combat; visual y offsets only. Slot order initial from front, player chooses, branch not fixed role.",
+    "decision": "Reaction lane cleanse independently; then main action priority dead > stun/stagger > committed lock > legal support auto cast > ready active in its actual range > ready basic in basic range > approach toward held basic target if outside range > wait. No interruption by own new priority. no energy cost. root forbids movement only; silence blocks active/support, basic allowed. Rate<=0 no new action of that rate; cooldown at zero rate no new skill. passive reaction only if alive/eligible, no action lock.",
+    "targeting": "Basic nearest alive hostile targetable, ID tie; keep held until invalid/dead; if blocked by nearer opponent >=500ms of intended unprogressed approach and nearer target inside basic range, reselect nearest reachable. No global focus based on HP/Ngũ Hành, no forced backline dive. Active target independent of held basic; melee nearest except ND Đao own poison preference, VD Kiếm frontmost nearest. CB Bổng nearest fixes line direction; other ranged rank by largest current eligible cluster within max area/hop radius from tier, then nearest, stable ID; heuristic not guaranteed hit. No cross-target auto retarget of projectiles, no attack outside range except committed emitted projectile/descendants as specified.",
+    "movement": "Horizontal, sign fixed by enemy side in 1D closed encounter; walk only toward basic target when outside basic range, stop at range; no auto retreat/kiting/teleport or dodge step. Same-side units may overlap logically, separation visual only. Enemy fronts never cross; min x gap 1u; simultaneously propose, share available front gap proportional to requested advance, clamp all positions individually; room behind still moves. Forced displacement only existing explicit effect, arena clamp/no cross; no invented obstacle mechanics; map blocker/occlusion requires authored adapter and later tests.",
+    "timers": "Milliseconds; store work in fixed rational/fixed-point with remainder, no per-tick rounding. F09 work decreases by dt*current rate; attack windup/recovery work 350/850ms melee or 450/750ms ranged, basic interval 1200ms work. Rate=0 pauses basic/cd work, no division by zero; movement speed=3*move_rate. Skill casts fixed wall-clock 1200ms, cooldown 12000 work from start independent of attack speed. Active and support separate CDs. On cancel no refund; cancelled basic loses its unreleased hit; remaining interval work gate still counts down and is not reset, active/support can act after control ends.",
+    "time_order": "Authoritative simulation time not animation/render. Movement quantum <=50ms; wake on committed release/contact, state expiry, timer completion, eligible support change and movement step. At same timestamp: previously due DOT/HoT ticks in stable sequence; expire after those ticks; apply/prevalidate releases simultaneously using live state before direct impacts, then resolve committed hits by stable sequence, immediate F02–F13/status/death/passive/reaction/reflect effects per existing sources; update live roster and Sinh for later events; check terminal after all causal same-time events; if running choose actions from same settled snapshot and register releases. Use seed-derived global stable initiative order (not fixed faction priority), log seed, event IDs. No new same-timestamp zero-delay skill loops; late future events discarded on terminal.",
+    "target_geometry": "Start/release checks of basic as Basic v0.2; melee each impact check live target and current range. Ranged root launch requires live target and range; main emitted projectile locks target, no new range check on arrival, no retarget; AoE locks pivot/root origin and checks actual recipients per active data incl R from origin. Each eligible target/hit its own F02, F03, F13 etc. Reuse Active v0.1 first_on_line, out/return, rear, between, chain, fan, new_ring; no other hits. Geometry/collision trajectory and damage still need full engine.",
+    "emissions": "Commit root at configured release/hit. Stun/stagger/death cancel unreleased independent root events; silence cancels active/support roots, root/slow alone don't interrupt. Already emitted projectiles and autonomous after=prev_arrival descendants stay committed if parent committed; no extra hit on invalid target. Bổng return only if paired out emitted; all_returns swirl only after all three returned. Melee prior-hit conditional requires actual hit as source. Source dead cannot start new casts, poison application/refresh or Sinh; already emitted direct/old DOT may resolve per previous rules until battle terminal.",
+    "support": "Shield at least one living ally/self <=5u with positive direct pre-shield hit in previous 2s inclusive; caster first then pressured recency, low HP%, ID, cap. Heal at least one living ally/self <=5u <=80% HP and missing; choose missing targets HP%, pressure then ID, cap. Lock IDs at start; at 1200ms resolve only locked living allied IDs still within 5u (heal requires missing HP, shield does not retest pressure), no fill from other IDs. Support does not move to ally. Cleanse immediate independent of lock, T1 self only; T2–4 self conditional and cap-1 allies, T5–6 cap; sort hard CC/poison/debuff, HP%, ID; T6 extra as source; no passive if disable_passive. Preserve all passive mechanics and exact skill formula from Support v0.1.",
+    "terminal": "After same-timestamp batch, PvP elimination: remaining living side wins; double KO draw. PvE main down not loss if other player roster members live; final enemy wipe and at least one player alive win; double wipe loss. PvP 90s both alive draw, PvE 180s per encounter both alive or nonfinal wave cleared at deadline loss; final kill at exact deadline processed before deadline. No forced minimum damage, forced hit, sudden death or LC tiebreak. On terminal stop future events, no late heal/revive, record one result. Nonfinal PvE wave 1000ms gap while clock/CDs/ticks continue; keep HP/status/shield/CD, clear prior-wave projectiles/active cast events; no reset/heal; if roster dies or deadline then loss. No game mode resurrection unless separately approved."
+  },
+  "validation": {
+    "counts": {
+      "decision_grid": 76800,
+      "target_retention": 1920,
+      "emission_roots": 742,
+      "target_order": 7200,
+      "named": 28,
+      "heal_boundary": 30,
+      "movement": 350,
+      "movement_mirror": 175,
+      "movement_stop": 192,
+      "release_range": 1280,
+      "timers": 100,
+      "interrupt": 18,
+      "terminal": 80,
+      "support_release": 32
+    },
+    "total_checks": 88947,
+    "named_fixtures": 28,
+    "note": "Reference functions/grid and graph eligibility only. No full 1v1/5v5 battle, projectile path, dynamic event replay, integrated damage or final balance."
+  },
+  "named_fixtures": [
+    {
+      "case": "tl_con_range_active_before_melee",
+      "actual": "ACTIVE",
+      "expected": "ACTIVE"
+    },
+    {
+      "case": "tl_con_move_to_melee_not_backstep",
+      "actual": "APPROACH",
+      "expected": "APPROACH"
+    },
+    {
+      "case": "cb_bong_range_active_before_melee",
+      "actual": "ACTIVE",
+      "expected": "ACTIVE"
+    },
+    {
+      "case": "cb_bong_move_to_melee_not_backstep",
+      "actual": "APPROACH",
+      "expected": "APPROACH"
+    },
+    {
+      "case": "vd_khi_no_kite_when_close",
+      "actual": "BASIC",
+      "expected": "BASIC"
+    },
+    {
+      "case": "nd_dao_own_poison",
+      "actual": "f",
+      "expected": "f"
+    },
+    {
+      "case": "nd_dao_other_poison_no_priority",
+      "actual": "e",
+      "expected": "e"
+    },
+    {
+      "case": "blocked_melee_retarget",
+      "actual": "e",
+      "expected": "e"
+    },
+    {
+      "case": "shield_before_active",
+      "actual": [
+        "SUPPORT",
+        [
+          "u",
+          "h"
+        ]
+      ],
+      "expected": [
+        "SUPPORT",
+        [
+          "u",
+          "h"
+        ]
+      ]
+    },
+    {
+      "case": "shield_does_not_preempt_basic",
+      "actual": "LOCKED",
+      "expected": "LOCKED"
+    },
+    {
+      "case": "shield_expired_pressure",
+      "actual": "ACTIVE",
+      "expected": "ACTIVE"
+    },
+    {
+      "case": "heal_before_attack",
+      "actual": [
+        "SUPPORT",
+        [
+          "h"
+        ]
+      ],
+      "expected": [
+        "SUPPORT",
+        [
+          "h"
+        ]
+      ]
+    },
+    {
+      "case": "silence_can_basic_no_heal",
+      "actual": "BASIC",
+      "expected": "BASIC"
+    },
+    {
+      "case": "cleanse_t1_no_ally",
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "cleanse_in_stun_t2",
+      "actual": [
+        "CONTROLLED",
+        null,
+        [
+          "h"
+        ]
+      ],
+      "expected": [
+        "CONTROLLED",
+        null,
+        [
+          "h"
+        ]
+      ]
+    },
+    {
+      "case": "disable_passive_blocks_cleanse",
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "two_fronts_share_gap",
+      "actual": [
+        0.05,
+        1.05
+      ],
+      "expected": [
+        0.05,
+        1.05
+      ]
+    },
+    {
+      "case": "rear_can_keep_approaching",
+      "actual": -0.85,
+      "expected": -0.85
+    },
+    {
+      "case": "basic_pauses_when_rate_zero",
+      "actual": 350.0,
+      "expected": 350
+    },
+    {
+      "case": "cooldown_dynamic_rate",
+      "actual": 0.0,
+      "expected": 0
+    },
+    {
+      "case": "cast_lock_constant_independent_speed",
+      "actual": 600.0,
+      "expected": 600
+    },
+    {
+      "case": "bong_only_first_two_released_return",
+      "actual": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "expected": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "case": "bong_all_three_return_and_swirl",
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "case": "projectile_parent_committed_chain_survives",
+      "actual": [
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case": "pvp_double_ko_at_same_timestamp",
+      "actual": "DRAW",
+      "expected": "DRAW"
+    },
+    {
+      "case": "pve_double_ko",
+      "actual": "LOSS",
+      "expected": "LOSS"
+    },
+    {
+      "case": "pvp_no_damage_timeout",
+      "actual": "DRAW",
+      "expected": "DRAW"
+    },
+    {
+      "case": "pve_final_clear_at_deadline",
+      "actual": "WIN",
+      "expected": "WIN"
+    }
+  ]
+}
