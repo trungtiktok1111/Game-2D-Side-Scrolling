@@ -1,0 +1,1323 @@
+{
+  "schema_version": "1.1-draft",
+  "title_vi": "Bộ quy chuẩn Master thuộc tính và công thức chiến đấu",
+  "scope": "Game chiến đấu RPG, võ hiệp, tiên hiệp, thẻ bài; phải cấu hình theo dự án; không phải runtime engine.",
+  "status": "Khung đề xuất để duyệt; bảy thuộc tính và đối kháng trực tiếp đã thống nhất; các module mở rộng chưa là luật chính thức.",
+  "conventions": {
+    "percent_rating": "Điểm phần trăm, số 20 nghĩa là 20%, không phải 0.20",
+    "clamp": "min(upper,max(lower,value))",
+    "round_half_up": "làm tròn 0.5 lên số nguyên tiếp theo với giá trị không âm",
+    "distance_unit": "u do từng game ánh xạ; tất cả khoảng cách dùng cùng đơn vị",
+    "no_artificial_cap": "Không cắt điểm lưu trữ; xác suất cuối 0..100%, phòng ngự/kết quả sát thương không âm.",
+    "data_layers": "potential/base/gear/skill/buff/debuff -> stat snapshot -> event -> hp change; không cộng trùng"
+  },
+  "stat_count": 89,
+  "groups": [
+    {
+      "title": "01. Thuộc tính tiềm năng",
+      "note": "Bảy thuộc tính được cộng điểm trong hồ sơ Chibi. Các chỉ số cơ sở được chuyển đổi đúng một lần, không nhân thêm theo cấp.",
+      "stats": [
+        {
+          "id": "vitality",
+          "name_vi": "Sinh khí",
+          "unit": "điểm",
+          "default_base": "0",
+          "rule": "+10 HP tối đa mỗi điểm; hệ số hp_per_vitality.",
+          "availability": "Tiềm năng"
+        },
+        {
+          "id": "external_attack",
+          "name_vi": "Ngoại công",
+          "unit": "điểm công",
+          "default_base": "0",
+          "rule": "+1 công kích ngoại công mỗi điểm.",
+          "availability": "Tiềm năng"
+        },
+        {
+          "id": "internal_attack",
+          "name_vi": "Nội công",
+          "unit": "điểm công",
+          "default_base": "0",
+          "rule": "+1 công kích nội công mỗi điểm.",
+          "availability": "Tiềm năng"
+        },
+        {
+          "id": "external_defense",
+          "name_vi": "Ngoại phòng",
+          "unit": "điểm thủ",
+          "default_base": "0",
+          "rule": "+1 phòng ngự ngoại công mỗi điểm; chặn 1 sát thương đúng loại.",
+          "availability": "Tiềm năng"
+        },
+        {
+          "id": "internal_defense",
+          "name_vi": "Nội phòng",
+          "unit": "điểm thủ",
+          "default_base": "0",
+          "rule": "+1 phòng ngự nội công mỗi điểm; chặn 1 sát thương đúng loại.",
+          "availability": "Tiềm năng"
+        },
+        {
+          "id": "evasion",
+          "name_vi": "Thân pháp",
+          "unit": "điểm né",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm né tránh đối kháng mỗi điểm.",
+          "availability": "Tiềm năng"
+        },
+        {
+          "id": "accuracy",
+          "name_vi": "Chính xác",
+          "unit": "điểm trúng",
+          "default_base": "100",
+          "rule": "+1 điểm phần trăm đánh trúng mỗi điểm; 100 là nền, không tiêu điểm tiềm năng.",
+          "availability": "Tiềm năng"
+        }
+      ]
+    },
+    {
+      "title": "02. Sinh tồn và tài nguyên",
+      "note": "HP là tài nguyên hiện tại; max HP là giới hạn. Một hiệu ứng không được cộng cùng một khoản vừa vào Sinh khí vừa vào HP.",
+      "stats": [
+        {
+          "id": "max_hp",
+          "name_vi": "Sinh lực tối đa",
+          "unit": "HP",
+          "default_base": "0",
+          "rule": "HPmax = 10 × Sinh khí + HP cộng thẳng; dùng giá trị không âm.",
+          "availability": "Cốt lõi"
+        },
+        {
+          "id": "hp",
+          "name_vi": "Sinh lực hiện tại",
+          "unit": "HP",
+          "default_base": "HPmax",
+          "rule": "0 ≤ HP ≤ HPmax; chết khi HP = 0.",
+          "availability": "Cốt lõi"
+        },
+        {
+          "id": "hp_flat",
+          "name_vi": "HP cộng thẳng",
+          "unit": "HP",
+          "default_base": "0",
+          "rule": "+1 HP tối đa mỗi điểm; không đồng thời cộng Sinh khí.",
+          "availability": "Trang bị"
+        },
+        {
+          "id": "hp_regen",
+          "name_vi": "Hồi sinh lực",
+          "unit": "HP/giây",
+          "default_base": "0",
+          "rule": "+1 HP mỗi giây mỗi điểm; chỉ hoạt động khi được cấu hình.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "healing_power",
+          "name_vi": "Cường hóa trị liệu",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm trên lượng trị liệu gốc mỗi điểm.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "healing_reduction",
+          "name_vi": "Giảm trị liệu",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm hiệu quả trị liệu nhận vào mỗi điểm.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "lifesteal",
+          "name_vi": "Hút sinh lực",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1% HP thực mất do đòn hợp lệ; giới hạn bởi HP thiếu.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "shield_flat",
+          "name_vi": "Hộ thể",
+          "unit": "HP",
+          "default_base": "0",
+          "rule": "+1 HP lá chắn mỗi điểm khi kích hoạt; không tự tạo lá chắn.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "shield_amp",
+          "name_vi": "Cường hóa hộ thể",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1% giá trị lá chắn gốc mỗi điểm.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "shield_hp",
+          "name_vi": "Lá chắn hiện tại",
+          "unit": "HP",
+          "default_base": "0",
+          "rule": "Tài nguyên bị tiêu hao trước HP; có chủ thể, hạn và quy tắc cộng dồn.",
+          "availability": "Trạng thái"
+        },
+        {
+          "id": "resource_max",
+          "name_vi": "Tài nguyên tối đa",
+          "unit": "đơn vị",
+          "default_base": "0",
+          "rule": "+1 năng lượng/nộ tối đa mỗi điểm nếu bật module.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "resource_current",
+          "name_vi": "Tài nguyên hiện tại",
+          "unit": "đơn vị",
+          "default_base": "0",
+          "rule": "0 đến tài nguyên tối đa; chi phí kỹ năng do hồ sơ võ công quy định.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "resource_regen",
+          "name_vi": "Hồi tài nguyên",
+          "unit": "đơn vị/giây",
+          "default_base": "0",
+          "rule": "+1 đơn vị tài nguyên mỗi giây mỗi điểm.",
+          "availability": "Tùy chọn"
+        }
+      ]
+    },
+    {
+      "title": "03. Công kích và xuyên phòng",
+      "note": "Công kích đến từ đúng loại võ công. Xuyên phòng là điểm bỏ qua phòng ngự, không phải sát thương cộng thêm. Tỷ lệ xác suất chỉ clamp ở thời điểm sử dụng.",
+      "stats": [
+        {
+          "id": "crit_chance",
+          "name_vi": "Bạo kích",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm xác suất chí mạng mỗi điểm.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "crit_multiplier",
+          "name_vi": "Bạo thương",
+          "unit": "điểm % hệ số",
+          "default_base": "150",
+          "rule": "+1 điểm phần trăm hệ số chí mạng; nền 150%.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "external_penetration",
+          "name_vi": "Xuyên ngoại phòng",
+          "unit": "điểm thủ",
+          "default_base": "0",
+          "rule": "Bỏ qua 1 ngoại phòng mỗi điểm; phòng ngự hiệu dụng tối thiểu 0.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "internal_penetration",
+          "name_vi": "Xuyên nội phòng",
+          "unit": "điểm thủ",
+          "default_base": "0",
+          "rule": "Bỏ qua 1 nội phòng mỗi điểm.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "external_penetration_pct",
+          "name_vi": "Xuyên ngoại phòng %",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "Bỏ qua thêm 1% ngoại phòng còn lại mỗi điểm; 0–100% hiệu lực.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "internal_penetration_pct",
+          "name_vi": "Xuyên nội phòng %",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "Bỏ qua thêm 1% nội phòng còn lại mỗi điểm; 0–100% hiệu lực.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "damage_amp",
+          "name_vi": "Tăng thương",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm hệ số sát thương sau phòng ngự; đối kháng miễn thương.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "bonus_external_damage",
+          "name_vi": "Ngoại thương cộng thẳng",
+          "unit": "HP/hit",
+          "default_base": "0",
+          "rule": "+1 sát thương ngoại công trước chí mạng mỗi điểm; khác công kích.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "bonus_internal_damage",
+          "name_vi": "Nội thương cộng thẳng",
+          "unit": "HP/hit",
+          "default_base": "0",
+          "rule": "+1 sát thương nội công trước chí mạng mỗi điểm; khác công kích.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "extra_hit_chance",
+          "name_vi": "Liên kích",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm xác suất kích hoạt đòn phụ đã định nghĩa.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "extra_hit_resist",
+          "name_vi": "Kháng liên kích",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm xác suất liên kích mỗi điểm.",
+          "availability": "Tùy chọn"
+        }
+      ]
+    },
+    {
+      "title": "04. Phòng thủ và phản kích",
+      "note": "Phòng ngự có thể chặn hết sát thương. Các điểm lưu trữ không bị cắt ở 100; chỉ xác suất cuối bị giới hạn vật lý. Không ép tối thiểu 1 HP sát thương.",
+      "stats": [
+        {
+          "id": "crit_resist",
+          "name_vi": "Kháng bạo kích",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm xác suất bạo kích đối thủ mỗi điểm.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "crit_damage_resist",
+          "name_vi": "Kháng bạo thương",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "Trừ 1 điểm phần trăm hệ số chí mạng; hiệu lực không thấp hơn 100%.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "damage_reduction",
+          "name_vi": "Miễn thương",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm hệ số sát thương sau phòng ngự; có thể miễn hoàn toàn.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "flat_block",
+          "name_vi": "Chặn sát thương",
+          "unit": "HP/hit",
+          "default_base": "0",
+          "rule": "Chặn 1 HP sau miễn thương mỗi điểm; áp dụng cho hit hợp lệ.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "block_chance",
+          "name_vi": "Xác suất đỡ đòn",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm xác suất kích hoạt khối chặn riêng; nếu bật module.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "guard_block",
+          "name_vi": "Lượng đỡ đòn",
+          "unit": "HP/hit",
+          "default_base": "0",
+          "rule": "Chặn thêm 1 HP khi đỡ đòn thành công; tách flat_block.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "reflect",
+          "name_vi": "Phản thương",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1% lượng HP thực mất của hit trực tiếp; không phản chuỗi.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "counter_chance",
+          "name_vi": "Phản đòn",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm xác suất kích hoạt võ công phản đòn.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "counter_resist",
+          "name_vi": "Kháng phản đòn",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm xác suất phản đòn của đối phương.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "poison_resist",
+          "name_vi": "Kháng độc",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm hệ số độc thương; 100% ròng miễn độc.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "burn_resist",
+          "name_vi": "Kháng thiêu đốt",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm hệ số thiêu đốt.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "control_resist",
+          "name_vi": "Kháng khống chế",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm xác suất khống chế; không tự rút ngắn thời gian.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "control_duration_resist",
+          "name_vi": "Kháng thời gian khống chế",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1% thời lượng khống chế gốc mỗi điểm; tối thiểu 0.",
+          "availability": "Tùy chọn"
+        }
+      ]
+    },
+    {
+      "title": "05. Tốc độ và không gian",
+      "note": "Tốc độ dùng hệ số tốc độ cơ sở, không trừ thẳng thời gian. Mã đơn vị khoảng cách u phải được game quy về pixel, tile hoặc mét; không trộn các đơn vị.",
+      "stats": [
+        {
+          "id": "attack_speed",
+          "name_vi": "Tốc độ xuất chiêu",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1% tốc độ cơ sở mỗi điểm; chu kỳ = chu kỳ gốc / hệ số tốc độ.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "attack_slow",
+          "name_vi": "Giảm tốc xuất chiêu",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm tốc độ ròng mỗi điểm.",
+          "availability": "Hiệu ứng"
+        },
+        {
+          "id": "cooldown_rate",
+          "name_vi": "Tốc hồi chiêu",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1% tốc độ hồi chiêu gốc mỗi điểm; không giảm thẳng thời gian.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "cooldown_slow",
+          "name_vi": "Làm chậm hồi chiêu",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm tốc độ hồi chiêu ròng mỗi điểm.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "move_speed",
+          "name_vi": "Tốc độ di chuyển",
+          "unit": "u/giây",
+          "default_base": "hồ sơ",
+          "rule": "+1 u/giây mỗi điểm tốc độ cộng thẳng.",
+          "availability": "Hồ sơ/trang bị"
+        },
+        {
+          "id": "move_speed_amp",
+          "name_vi": "Cường hóa di chuyển",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1% tốc độ cơ sở mỗi điểm.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "move_slow",
+          "name_vi": "Giảm tốc di chuyển",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm tốc độ di chuyển ròng mỗi điểm.",
+          "availability": "Hiệu ứng"
+        },
+        {
+          "id": "attack_range",
+          "name_vi": "Tầm đánh",
+          "unit": "u",
+          "default_base": "hồ sơ",
+          "rule": "+1 u mỗi điểm; không làm tăng sát thương.",
+          "availability": "Hồ sơ/võ công"
+        },
+        {
+          "id": "projectile_speed",
+          "name_vi": "Tốc độ đạn/kiếm khí",
+          "unit": "u/giây",
+          "default_base": "hồ sơ",
+          "rule": "+1 u/giây; thời gian bay = khoảng cách / tốc độ nếu không tức thời.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "cast_time",
+          "name_vi": "Thời gian xuất chiêu gốc",
+          "unit": "giây",
+          "default_base": "hồ sơ",
+          "rule": "Thông số thời gian; chịu tốc xuất chiêu nếu kỹ năng cho phép.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "attack_interval",
+          "name_vi": "Chu kỳ đánh thường gốc",
+          "unit": "giây",
+          "default_base": "hồ sơ",
+          "rule": "Thông số thời gian dương; Chibi tham chiếu 1,2 giây.",
+          "availability": "Hồ sơ"
+        },
+        {
+          "id": "cooldown_base",
+          "name_vi": "Hồi chiêu gốc",
+          "unit": "giây",
+          "default_base": "hồ sơ",
+          "rule": "Thời gian dương khi có hồi chiêu; 0 chỉ khi cơ chế kỹ năng cho phép.",
+          "availability": "Võ công"
+        }
+      ]
+    },
+    {
+      "title": "06. Hiệu ứng và trạng thái",
+      "note": "Các thuộc tính cường hóa chỉ tăng hiệu ứng đã tồn tại. Không tự tạo độc, trị liệu hay khống chế nếu không có nguồn hợp lệ.",
+      "stats": [
+        {
+          "id": "poison_amp",
+          "name_vi": "Cường hóa độc thương",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm hệ số tổng độc thương; đối kháng kháng độc.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "burn_amp",
+          "name_vi": "Cường hóa thiêu đốt",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm hệ số thiêu đốt; đối kháng kháng thiêu đốt.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "control_chance",
+          "name_vi": "Xác suất khống chế gốc",
+          "unit": "điểm %",
+          "default_base": "hồ sơ",
+          "rule": "Xác suất của từng hiệu ứng được định nghĩa trong võ công.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "control_amp",
+          "name_vi": "Cường hóa khống chế",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm tỷ lệ áp dụng khống chế.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "control_duration_amp",
+          "name_vi": "Tăng thời gian khống chế",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1% thời lượng gốc mỗi điểm; đối kháng kháng thời gian.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "external_defense_shred",
+          "name_vi": "Phá ngoại phòng",
+          "unit": "điểm thủ",
+          "default_base": "0",
+          "rule": "−1 ngoại phòng mục tiêu mỗi điểm trong thời hạn hiệu ứng.",
+          "availability": "Hiệu ứng"
+        },
+        {
+          "id": "internal_defense_shred",
+          "name_vi": "Phá nội phòng",
+          "unit": "điểm thủ",
+          "default_base": "0",
+          "rule": "−1 nội phòng mục tiêu mỗi điểm trong thời hạn hiệu ứng.",
+          "availability": "Hiệu ứng"
+        },
+        {
+          "id": "external_shred_pct",
+          "name_vi": "Phá ngoại phòng %",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1% phần ngoại phòng còn lại sau phá điểm thẳng.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "internal_shred_pct",
+          "name_vi": "Phá nội phòng %",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1% phần nội phòng còn lại sau phá điểm thẳng.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "dispel_count",
+          "name_vi": "Hóa giải",
+          "unit": "số hiệu ứng",
+          "default_base": "0",
+          "rule": "+1 hiệu ứng đủ điều kiện được xóa mỗi điểm.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "cleanse_count",
+          "name_vi": "Giải khống chế",
+          "unit": "số hiệu ứng",
+          "default_base": "0",
+          "rule": "+1 hiệu ứng khống chế đủ điều kiện được xóa mỗi điểm.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "status_duration",
+          "name_vi": "Thời hạn hiệu ứng",
+          "unit": "giây",
+          "default_base": "hồ sơ",
+          "rule": "Thời hạn gốc; 0 nghĩa là tức thời, không phải vĩnh viễn.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "dot_total_damage",
+          "name_vi": "Tổng sát thương định kỳ",
+          "unit": "HP",
+          "default_base": "hồ sơ",
+          "rule": "Tổng gốc cho một nguồn hiệu ứng trước kháng; chia theo số tick.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "dot_tick_count",
+          "name_vi": "Số lần sát thương định kỳ",
+          "unit": "số nguyên",
+          "default_base": "hồ sơ",
+          "rule": "Số tick dương; không tăng tổng sát thương chỉ vì tăng tick.",
+          "availability": "Võ công"
+        }
+      ]
+    },
+    {
+      "title": "07. Ngũ Hành và loại sát thương",
+      "note": "Ngũ Hành là nhóm khắc chế độc lập với ngoại công/nội công. Trong master, số thưởng và phạt Ngũ Hành là thông số hồ sơ, không được tự giả định giá trị đã chốt.",
+      "stats": [
+        {
+          "id": "element",
+          "name_vi": "Hệ nhân vật/võ công",
+          "unit": "enum",
+          "default_base": "none",
+          "rule": "Kim/Mộc/Thủy/Hỏa/Thổ hoặc hệ do dự án định nghĩa; none không khắc chế.",
+          "availability": "Hồ sơ"
+        },
+        {
+          "id": "element_bonus_base",
+          "name_vi": "Thưởng khắc chế cơ sở",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "Thưởng khi có cạnh khắc chế thuận; cấu hình theo dự án.",
+          "availability": "Hồ sơ"
+        },
+        {
+          "id": "element_penalty_base",
+          "name_vi": "Phạt bất lợi cơ sở",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "Giảm sát thương theo cạnh khắc chế nghịch; cấu hình 0–100%.",
+          "availability": "Hồ sơ"
+        },
+        {
+          "id": "element_amp",
+          "name_vi": "Cường hóa Ngũ Hành",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "+1 điểm phần trăm thưởng khi có cạnh khắc chế thuận.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "element_resist",
+          "name_vi": "Kháng Ngũ Hành",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "−1 điểm phần trăm thưởng khắc chế của đối thủ; không sinh thưởng nếu không bị khắc.",
+          "availability": "Trang bị/võ công"
+        },
+        {
+          "id": "synergy_amp",
+          "name_vi": "Cường hóa tương sinh",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "Hệ số tăng hiệu quả hỗ trợ hợp lệ theo cạnh tương sinh; module mặc định tắt.",
+          "availability": "Tùy chọn"
+        },
+        {
+          "id": "damage_type",
+          "name_vi": "Loại sát thương",
+          "unit": "enum",
+          "default_base": "hồ sơ",
+          "rule": "external/internal; poison/burn/true chỉ bật khi hồ sơ định nghĩa rõ.",
+          "availability": "Võ công"
+        }
+      ]
+    },
+    {
+      "title": "08. Thông số võ công và chiến đấu",
+      "note": "Thông số kỹ năng không được tính như điểm tiềm năng. Chúng định nghĩa cách sử dụng, nguồn tác động và điều kiện áp dụng.",
+      "stats": [
+        {
+          "id": "skill_coefficient",
+          "name_vi": "Hệ số công kích",
+          "unit": "điểm %",
+          "default_base": "100",
+          "rule": "100% = 1 lần công kích; quy định riêng theo hit hoặc tổng skill.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "skill_flat_damage",
+          "name_vi": "Sát thương cộng thêm của hit",
+          "unit": "HP",
+          "default_base": "0",
+          "rule": "Cộng thẳng trước chí mạng; không phải điểm công kích.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "skill_heal_coefficient",
+          "name_vi": "Hệ số trị liệu",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "Chỉ dùng khi kỹ năng được phép hồi phục; chọn chỉ số nguồn rõ ràng.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "skill_shield_coefficient",
+          "name_vi": "Hệ số hộ thể",
+          "unit": "điểm %",
+          "default_base": "0",
+          "rule": "Chọn chỉ số nguồn rõ ràng, cộng với shield_flat nếu có.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "hit_count",
+          "name_vi": "Số lần công kích",
+          "unit": "số nguyên",
+          "default_base": "1",
+          "rule": "Số hit dương; mỗi hit có hệ số riêng hoặc chia tổng.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "target_count",
+          "name_vi": "Số mục tiêu tối đa",
+          "unit": "số nguyên",
+          "default_base": "1",
+          "rule": "Giới hạn số mục tiêu hợp lệ của một lần áp dụng.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "area_radius",
+          "name_vi": "Bán kính vùng tác dụng",
+          "unit": "u",
+          "default_base": "hồ sơ",
+          "rule": "Phạm vi hình học; không phải tốc độ hoặc sát thương.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "effect_delay",
+          "name_vi": "Độ trễ hiệu ứng",
+          "unit": "giây",
+          "default_base": "0",
+          "rule": "Thời gian từ lúc kích hoạt đến tác động.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "stack_limit",
+          "name_vi": "Giới hạn cộng dồn",
+          "unit": "số nguyên",
+          "default_base": "1",
+          "rule": "Giới hạn số stack của hiệu ứng; không phải giới hạn điểm tiềm năng.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "resource_cost",
+          "name_vi": "Chi phí tài nguyên",
+          "unit": "đơn vị",
+          "default_base": "0",
+          "rule": "Chỉ tiêu hao khi bật nguồn tài nguyên tương ứng.",
+          "availability": "Võ công"
+        },
+        {
+          "id": "skill_tier",
+          "name_vi": "Tầng võ công",
+          "unit": "số nguyên",
+          "default_base": "1",
+          "rule": "Thay đổi thông số, hit, hiệu ứng theo bảng riêng từng skill.",
+          "availability": "Hồ sơ"
+        },
+        {
+          "id": "fight_time_limit",
+          "name_vi": "Giới hạn trận đấu",
+          "unit": "giây",
+          "default_base": "hồ sơ",
+          "rule": "Xử lý hòa/thất bại/thắng theo chế độ khi hết giờ.",
+          "availability": "Chế độ"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "F01",
+      "title": "Tổng chỉ số",
+      "formula": "S = S_nền + S_tiềm_năng + S_trang_bị + S_võ_công + S_buff − S_debuff. Mỗi nguồn chỉ cộng một lần; các điểm sử dụng cùng đơn vị. HPmax = max(0, 10 × Sinh khí + HP cộng thẳng).",
+      "notes": "Nếu tăng HPmax trong trận, mặc định giữ HP hiện tại, chặn ở HPmax; hồi thêm phải là hiệu ứng riêng."
+    },
+    {
+      "id": "F02",
+      "title": "Đánh trúng",
+      "formula": "p_hit = clamp(Chính xác − Thân pháp, 0, 100) / 100. Thân pháp 100, Chính xác 120 cho 20% trúng.",
+      "notes": "100% chính xác là nền Chibi, không tiêu điểm tiềm năng. Roll một lần cho mỗi hit có thể né; 0% thì luôn trượt."
+    },
+    {
+      "id": "F03",
+      "title": "Chí mạng",
+      "formula": "p_crit = clamp(Bạo kích − Kháng bạo kích, 0, 100)/100; C_crit = max(100, Bạo thương − Kháng bạo thương)/100 khi chí mạng, nếu không = 1.",
+      "notes": "Bạo thương là giá trị tổng (nền 150); chí mạng chỉ kiểm tra sau đánh trúng và khi hit cho phép."
+    },
+    {
+      "id": "F04",
+      "title": "Sát thương gốc",
+      "formula": "Raw = max(0, Công kích đúng loại × Hệ số hit/100 + Ngoại/Nội thương cộng thẳng + Sát thương cộng thẳng của hit) × C_crit × M_element.",
+      "notes": "Võ công gốc 100%; nhiều hit phải khai báo hệ số từng hit hoặc phân bổ tổng. Không nhân lại cấp độ nếu đã cộng điểm."
+    },
+    {
+      "id": "F05",
+      "title": "Phòng ngự và xuyên phòng",
+      "formula": "D0 = max(0, Phòng ngự − Phá phòng thẳng); D1 = D0 × (1 − clamp(Phá phòng %,0,100)/100); D_eff = max(0, D1 × (1 − clamp(Xuyên phòng %,0,100)/100) − Xuyên phòng thẳng).",
+      "notes": "Ngoại công dùng ngoại phòng; nội công dùng nội phòng. Nếu module % tắt, các biến % = 0. Xuyên quá mức không biến phòng ngự thành sát thương cộng thêm."
+    },
+    {
+      "id": "F06",
+      "title": "Tăng thương và miễn thương",
+      "formula": "After_def = max(0, Raw − D_eff); M = max(0, 1 + (Tăng thương − Miễn thương)/100); After_mod = After_def × M.",
+      "notes": "Không ép sát thương tối thiểu. Miễn thương ròng ≥100% có thể miễn hoàn toàn. Tăng thương không làm sống lại sát thương đã bị phòng ngự chặn hết."
+    },
+    {
+      "id": "F07",
+      "title": "Chặn, hộ thể và HP",
+      "formula": "Dmg = round_half_up(max(0, After_mod − Chặn thẳng − Đỡ đòn có điều kiện)); Shield_absorb = min(Shield_HP, Dmg); HP_loss = min(HP_hiện_tại, Dmg − Shield_absorb).",
+      "notes": "HP và lá chắn nguyên đơn vị; tính với độ chính xác thập phân trước bước này. Sát thương vượt HP không được ghi nhận thành mất HP."
+    },
+    {
+      "id": "F08",
+      "title": "Phản thương và đòn phát sinh",
+      "formula": "Reflect = round_half_up(HP_loss × max(0, Phản thương)/100). p_counter = clamp(Phản đòn − Kháng phản đòn,0,100)/100; liên kích tương tự.",
+      "notes": "Phản thương trực tiếp vào HP người gây hit, không né, không crit, không xuyên/chặn lần nữa; chỉ hit trực tiếp đủ điều kiện sinh phản thương. Không kích hoạt dây chuyền phản thương, phản đòn hoặc liên kích từ sự kiện phát sinh."
+    },
+    {
+      "id": "F09",
+      "title": "Tốc độ",
+      "formula": "Rate = max(0, 1 + (Tốc độ cộng thêm − Giảm tốc)/100); Interval = Interval_gốc / Rate; Cooldown = Cooldown_gốc / Rate_hồi.",
+      "notes": "Rate = 0 nghĩa là dừng tiến độ, không chia 0; hồi chiêu tích lũy theo tốc độ hiện thời. Không giảm hồi chiêu khi chỉ tăng tốc xuất chiêu."
+    },
+    {
+      "id": "F10",
+      "title": "Trị liệu và lá chắn",
+      "formula": "Heal = min(HP_thiếu, round_half_up(Heal_gốc × max(0, 1+(Cường hóa trị liệu − Giảm trị liệu)/100))); Shield_new = round_half_up(Shield_gốc × max(0,1+Cường hóa hộ thể/100)).",
+      "notes": "Heal_gốc và Shield_gốc do skill định nghĩa nguồn chỉ số và hệ số; nếu không có cơ chế, bằng 0. Hút sinh lực nếu bật tính trên HP_loss của đòn đủ điều kiện."
+    },
+    {
+      "id": "F11",
+      "title": "Độc, thiêu đốt",
+      "formula": "DOT_total_sau_kháng = DOT_total_gốc × max(0, 1 + (Cường hóa DOT − Kháng DOT)/100). Chia tổng theo số tick; phân bổ phần dư ở tick cuối.",
+      "notes": "Mặc định thử nghiệm: kiểm tra trúng/áp dụng khi gây hiệu ứng, các tick không né/crit lại và không tính ngoại/nội phòng lần nữa. Chỉ tính một lần kháng DOT; nguồn DOT không tự phản thương. Module Chibi cần phê duyệt cơ chế này."
+    },
+    {
+      "id": "F12",
+      "title": "Khống chế",
+      "formula": "p_status = clamp(Xác suất gốc + Cường hóa khống chế − Kháng khống chế,0,100)/100; duration = Duration_gốc × max(0,1+(Tăng thời hạn − Kháng thời hạn)/100).",
+      "notes": "Nếu skill cần hit, chỉ roll sau khi hit thành công. Trượt hoặc thời lượng 0 thì không áp dụng. Choáng, định thân, phong chiêu là các hiệu ứng độc lập."
+    },
+    {
+      "id": "F13",
+      "title": "Ngũ Hành",
+      "formula": "Thuận khắc: M_element = 1 + max(0, Thưởng cơ sở+Cường hóa−Kháng Ngũ Hành)/100. Nghịch khắc: M_element = max(0,1−Phạt cơ sở/100). Không có cạnh: 1.",
+      "notes": "Không tự áp dụng cả thưởng thuận và phạt nghịch trong cùng hit. Hồ sơ khai báo ma trận quan hệ và hệ số; Chibi chưa chốt hệ số nên mặc định thưởng/phạt 0."
+    },
+    {
+      "id": "F14",
+      "title": "Tiến cấp và lực chiến",
+      "formula": "B(L)=B0+gain×(L−1). Chibi B0=100, gain=6; 100% ngân sách tự do. Tổng điểm đã cộng + chưa cộng = B(L). Lực chiến hiển thị = hàm giá trị riêng theo dự án.",
+      "notes": "Không dùng LC làm hệ số sát thương; không tự cộng điểm theo nhánh. Cấu hình khuyến nghị chỉ là tùy chọn người chơi xác nhận; không lấy bảng cũ để tính cân bằng."
+    }
+  ],
+  "chibi_profile": {
+    "name": "Chibi_2D_Vo_Hiep_draft",
+    "approved": [
+      "7 thuộc tính cộng điểm tiềm năng",
+      "6 điểm tự do mỗi cấp",
+      "đối kháng công-thủ trực tiếp",
+      "đánh trúng = Chính xác - Thân pháp",
+      "cho phép 0 sát thương và 100% né tránh",
+      "100 điểm tự do cấp 1, không phân bổ bắt buộc theo nhánh",
+      "Có cấu hình khuyến nghị, cho phép sửa tự do và tẩy điểm"
+    ],
+    "parameters": {
+      "initial_potential_budget": 100,
+      "potential_per_level": 6,
+      "hp_per_vitality": 10,
+      "accuracy_base_percent": 100,
+      "crit_multiplier_base_percent": 150,
+      "base_normal_hit_percent": 100,
+      "reference_attack_interval_seconds": 1.2,
+      "element_bonus_base_percent": 0,
+      "element_penalty_base_percent": 0,
+      "rounding": "half_up_integer_after_mitigation_before_shield",
+      "forced_min_damage": 0,
+      "initial_potential_allocation_mode": "player_free",
+      "automatic_potential_per_level": 0,
+      "free_potential_per_level": 6,
+      "preset_required": false,
+      "allow_unspent": true,
+      "minimum_hp_to_battle": 1,
+      "warn_inactive_attack_attribute": true
+    },
+    "optional_modules": {
+      "resource": false,
+      "lifesteal": false,
+      "hp_regen": false,
+      "true_damage": false,
+      "percent_penetration": false,
+      "percent_shred": false,
+      "conditional_guard": false,
+      "element_synergy": false,
+      "control_duration_resist": false
+    },
+    "element_map": {
+      "Thiếu Lâm": "Kim",
+      "Nga Mi": "Thủy",
+      "Ngũ Độc": "Mộc",
+      "Cái Bang": "Hỏa",
+      "Võ Đang": "Thổ"
+    },
+    "overcomes": [
+      [
+        "Kim",
+        "Mộc"
+      ],
+      [
+        "Mộc",
+        "Thổ"
+      ],
+      [
+        "Thổ",
+        "Thủy"
+      ],
+      [
+        "Thủy",
+        "Hỏa"
+      ],
+      [
+        "Hỏa",
+        "Kim"
+      ]
+    ],
+    "generates": [
+      [
+        "Kim",
+        "Thủy"
+      ],
+      [
+        "Thủy",
+        "Mộc"
+      ],
+      [
+        "Mộc",
+        "Hỏa"
+      ],
+      [
+        "Hỏa",
+        "Thổ"
+      ],
+      [
+        "Thổ",
+        "Kim"
+      ]
+    ],
+    "pending": [
+      "10 cấu hình cộng điểm khuyến nghị (không bắt buộc) và kiểm định các cách phân bổ tự do",
+      "Hệ số và hoạt ảnh 30 võ công",
+      "Hệ số sức mạnh Ngũ Hành",
+      "Trọng số trang bị/lực chiến",
+      "Độc, hiệu ứng và luật PvP/PvE cụ thể",
+      "Kiểm thử chơi thật"
+    ],
+    "allocation_rules": {
+      "pool": "100 + 6*(level-1)",
+      "budget_invariant": "sum(assigned_potential) + unspent == pool; all nonnegative integers",
+      "accuracy_base_excluded_from_pool": true,
+      "battle_validation": "HP > 0",
+      "warning": "Cảnh báo công kích không phù hợp nhánh, không cấm cộng điểm",
+      "respec": "Cho phép tẩy ngoài trận; miễn phí tân thủ theo hướng chốt; mức phí/thời hạn cụ thể còn xác định",
+      "presets": "Tùy chọn; không tự gán nếu người chơi không xác nhận"
+    }
+  },
+  "event_order": [
+    "valid_target_and_range",
+    "hit_sample",
+    "crit_sample",
+    "raw_and_element",
+    "effective_defense",
+    "damage_amp_vs_reduction",
+    "flat_and_optional_guard_block",
+    "round_once",
+    "shield_absorption",
+    "hp_loss",
+    "reflect_counter_status_and_death_resolution"
+  ],
+  "status_rules": {
+    "stack_policy": "Mỗi effect khai báo refresh/replace/stack/independent; cùng effect_id, source_id theo hồ sơ; default refresh cùng nguồn, không tự cộng stack.",
+    "snapshot": "Hit lấy chỉ số ở thời điểm chạm; DOT lấy công và hệ số nguồn tại lúc áp dụng, kháng/bảo vệ theo hồ sơ; mặc định snapshot kháng khi áp dụng để tránh giảm hai lần.",
+    "recursion": "Phản thương, phản đòn, liên kích đánh dấu phát sinh và không kích hoạt chuỗi phản/đòn phụ vô hạn.",
+    "death": "Kết thúc event trực tiếp rồi xử lý hiệu ứng hậu hit hợp lệ; phản thương đã đủ điều kiện vẫn xử lý dù mục tiêu chết; đánh đôi cùng chết xử lý hòa nếu đối kháng 1v1.",
+    "heal_chibi": "Trị liệu bản thân/đồng đội chỉ Nga Mi; hút sinh lực/hồi HP tự động mặc định tắt."
+  },
+  "test_vectors": [
+    {
+      "id": "T01",
+      "description": "Xác suất trúng (%)",
+      "kind": "hit_probability",
+      "inputs": {
+        "accuracy": 100,
+        "evasion": 0
+      },
+      "expected": 100
+    },
+    {
+      "id": "T02",
+      "description": "Xác suất trúng (%)",
+      "kind": "hit_probability",
+      "inputs": {
+        "accuracy": 120,
+        "evasion": 100
+      },
+      "expected": 20
+    },
+    {
+      "id": "T03",
+      "description": "Xác suất trúng (%)",
+      "kind": "hit_probability",
+      "inputs": {
+        "accuracy": 100,
+        "evasion": 100
+      },
+      "expected": 0
+    },
+    {
+      "id": "T04",
+      "description": "Xác suất trúng (%)",
+      "kind": "hit_probability",
+      "inputs": {
+        "accuracy": 250,
+        "evasion": 300
+      },
+      "expected": 0
+    },
+    {
+      "id": "T05",
+      "description": "Xác suất trúng (%)",
+      "kind": "hit_probability",
+      "inputs": {
+        "accuracy": 300,
+        "evasion": 100
+      },
+      "expected": 100
+    },
+    {
+      "id": "T06",
+      "description": "31 công, không thủ",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 31
+      },
+      "expected": {
+        "hit_damage": 31,
+        "shield_absorb": 0,
+        "hp_loss": 31,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T07",
+      "description": "31 công, 16 thủ",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 31,
+        "def": 16
+      },
+      "expected": {
+        "hit_damage": 15,
+        "shield_absorb": 0,
+        "hp_loss": 15,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T08",
+      "description": "100 công, 100 thủ",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 100,
+        "def": 100
+      },
+      "expected": {
+        "hit_damage": 0,
+        "shield_absorb": 0,
+        "hp_loss": 0,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T09",
+      "description": "Thủ vượt công",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 31,
+        "def": 200
+      },
+      "expected": {
+        "hit_damage": 0,
+        "shield_absorb": 0,
+        "hp_loss": 0,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T10",
+      "description": "Xuyên 20, miễn 20%, lá chắn 10, phản 25%",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 100,
+        "def": 60,
+        "pen": 20,
+        "reduce": 20,
+        "shield": 10,
+        "reflect": 25
+      },
+      "expected": {
+        "hit_damage": 48,
+        "shield_absorb": 10,
+        "hp_loss": 38,
+        "reflect": 10
+      }
+    },
+    {
+      "id": "T11",
+      "description": "Chí mạng 150%, 30 thủ",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 100,
+        "crit": 150,
+        "def": 30
+      },
+      "expected": {
+        "hit_damage": 120,
+        "shield_absorb": 0,
+        "hp_loss": 120,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T12",
+      "description": "Miễn 120, tăng thương 20",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 100,
+        "amp": 20,
+        "reduce": 120
+      },
+      "expected": {
+        "hit_damage": 0,
+        "shield_absorb": 0,
+        "hp_loss": 0,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T13",
+      "description": "Xuyên vượt phòng không tăng sát thương",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 31,
+        "def": 10,
+        "pen": 90
+      },
+      "expected": {
+        "hit_damage": 31,
+        "shield_absorb": 0,
+        "hp_loss": 31,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T14",
+      "description": "Lá chắn hấp thụ hết",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 31,
+        "shield": 100,
+        "reflect": 100
+      },
+      "expected": {
+        "hit_damage": 31,
+        "shield_absorb": 31,
+        "hp_loss": 0,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T15",
+      "description": "Phản thương không tính sát thương vượt HP",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 100,
+        "hp": 10,
+        "reflect": 50
+      },
+      "expected": {
+        "hit_damage": 100,
+        "shield_absorb": 0,
+        "hp_loss": 10,
+        "reflect": 5
+      }
+    },
+    {
+      "id": "T16",
+      "description": "Chặn cố định sau phòng ngự",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 100,
+        "def": 30,
+        "block": 70
+      },
+      "expected": {
+        "hit_damage": 0,
+        "shield_absorb": 0,
+        "hp_loss": 0,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T17",
+      "description": "Phá 10, phá 20%, xuyên 25%, xuyên 5",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 100,
+        "def": 60,
+        "shred": 10,
+        "shred_pct": 20,
+        "pen_pct": 25,
+        "pen": 5
+      },
+      "expected": {
+        "hit_damage": 75,
+        "shield_absorb": 0,
+        "hp_loss": 75,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T18",
+      "description": "Làm tròn 30,5 thành 31",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 31,
+        "coeff": 150,
+        "def": 16
+      },
+      "expected": {
+        "hit_damage": 31,
+        "shield_absorb": 0,
+        "hp_loss": 31,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T19",
+      "description": "Sát thương nhỏ làm tròn 0, không ép tối thiểu",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 1,
+        "reduce": 60
+      },
+      "expected": {
+        "hit_damage": 0,
+        "shield_absorb": 0,
+        "hp_loss": 0,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T20",
+      "description": "Tăng thương không khôi phục sát thương bị phòng ngự chặn hết",
+      "kind": "damage_resolution",
+      "inputs": {
+        "atk": 30,
+        "def": 40,
+        "amp": 500
+      },
+      "expected": {
+        "hit_damage": 0,
+        "shield_absorb": 0,
+        "hp_loss": 0,
+        "reflect": 0
+      }
+    },
+    {
+      "id": "T21",
+      "description": "Thời gian theo tốc độ",
+      "kind": "interval",
+      "inputs": {
+        "base_seconds": 1.2,
+        "speed_rating": 20
+      },
+      "expected": 1.0
+    },
+    {
+      "id": "T22",
+      "description": "Thời gian theo tốc độ",
+      "kind": "interval",
+      "inputs": {
+        "base_seconds": 10,
+        "speed_rating": 100
+      },
+      "expected": 5.0
+    },
+    {
+      "id": "T23",
+      "description": "Thời gian theo tốc độ",
+      "kind": "interval",
+      "inputs": {
+        "base_seconds": 10,
+        "speed_rating": 200
+      },
+      "expected": 3.3333333333333335
+    }
+  ],
+  "verified_checks": {
+    "numeric_vectors": 23,
+    "defense_monotonic_samples": 2541,
+    "evasion_monotonic_samples": 12341,
+    "expected_damage_check": 16
+  },
+  "limits": "JSON là registry có công thức dạng đặc tả, không phải mã thực thi. Các quy tắc mở rộng, giá trị baseline, cân bằng trang bị, thời lượng, ma trận và luật PvP/PvE cần duyệt/kiểm thử."
+}
