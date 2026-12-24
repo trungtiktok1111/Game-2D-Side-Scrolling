@@ -1,0 +1,544 @@
+{
+  "candidate": {
+    "profile": {
+      "schema_version": "0.2-candidate",
+      "status": "research_candidate_not_approved",
+      "basic_interval_s": {
+        "tl_con": 1.4836,
+        "tl_quyen": 1.6094,
+        "cb_bong": 1.4425,
+        "cb_chuong": 1.4111,
+        "vd_kiem": 1.6051,
+        "vd_khi": 1.4155,
+        "nm_kiem": 1.4244,
+        "nm_chuong": 1.4603,
+        "nd_dao": 1.667,
+        "nd_chuong": 1.5061
+      },
+      "active_scale": {
+        "tl_con": [
+          0.838543,
+          0.789957,
+          0.721122,
+          0.753759,
+          0.703707,
+          0.626558
+        ],
+        "tl_quyen": [
+          1.121793,
+          0.935169,
+          0.8315892019861539,
+          0.7971311511999515,
+          0.6366583479192771,
+          0.523863
+        ],
+        "cb_bong": [
+          0.863849,
+          0.873077,
+          0.820488,
+          0.7732283371173915,
+          0.644646,
+          0.656338
+        ],
+        "cb_chuong": [
+          0.714781,
+          0.769569,
+          0.754061,
+          0.8444263217744122,
+          0.6512444406217887,
+          0.63353828
+        ],
+        "vd_kiem": [
+          1.350903,
+          1.061964,
+          0.673834,
+          0.688812,
+          0.672925,
+          0.6271335188111511
+        ],
+        "vd_khi": [
+          0.875404,
+          0.757099,
+          0.91005,
+          0.8438728186363639,
+          0.775239,
+          0.719684
+        ],
+        "nm_kiem": [
+          0.978625,
+          0.864379,
+          0.751701,
+          0.753795470810892,
+          0.7354493999999999,
+          0.57301955
+        ],
+        "nm_chuong": [
+          0.958213,
+          0.850748,
+          0.68596,
+          0.780377,
+          0.658583,
+          0.590136
+        ],
+        "nd_dao": [
+          1.103838,
+          0.848579,
+          0.6377803642663159,
+          0.6118962691955652,
+          0.5891417912874674,
+          0.5495689357506911
+        ],
+        "nd_chuong": [
+          0.576323,
+          0.602132,
+          0.657109,
+          0.784827,
+          0.746066,
+          0.791411
+        ]
+      },
+      "support_scale": {
+        "tl_con": 1.05,
+        "tl_quyen": 0.74,
+        "cb_bong": 1,
+        "cb_chuong": 1.25,
+        "vd_kiem": 0.65,
+        "vd_khi": 1,
+        "nm_kiem": 1,
+        "nm_chuong": 0.62,
+        "nd_dao": 0.9,
+        "nd_chuong": 1.6
+      },
+      "active_damage_keys": [
+        "coef",
+        "side_coef",
+        "fallback_coef",
+        "fallback_per_missing",
+        "fallback_cap"
+      ],
+      "support_fields": {
+        "tl_con": [
+          "target_hp_pct",
+          "caster_atk_pct"
+        ],
+        "tl_quyen": [
+          "base_reduce_pp",
+          "guard_reduce_pp",
+          "heavy_reduce_pp",
+          "crowd_reduce_pp",
+          "low_reduce_pp",
+          "extreme_reduce_pp"
+        ],
+        "cb_bong": [
+          "base_speed_pp",
+          "flow_speed_pp",
+          "recover_speed_pp"
+        ],
+        "cb_chuong": [
+          "base_inner_buff_pct",
+          "full_inner_extra_pct"
+        ],
+        "vd_kiem": [
+          "base_evasion_pp",
+          "flow_evasion_pp",
+          "low_evasion_pp"
+        ],
+        "vd_khi": [
+          "base_skill_reduce_pp",
+          "flow_reduce_pp",
+          "heavy_reduce_pp",
+          "multi_reduce_pp",
+          "extreme_reduce_pp"
+        ],
+        "nm_kiem": [
+          "same_kind_resist_pp"
+        ],
+        "nm_chuong": [
+          "target_hp_pct",
+          "caster_atk_pct",
+          "hot_hp_pct",
+          "hot_atk_pct",
+          "reserve_hp_pct",
+          "reserve_atk_pct"
+        ],
+        "nd_dao": [
+          "per_tick_atk_pct"
+        ],
+        "nd_chuong": [
+          "per_tick_atk_pct"
+        ]
+      },
+      "rules": {
+        "core_unchanged": true,
+        "active_overlay": "Multiply listed coefficient fields of each tier once; preserve event topology, range, cooldown, cast lock and status effects. Scale(L) from master once after overlay.",
+        "basic_overlay": "Scale interval and both phases proportionally; base hit 100%, growth and range unchanged.",
+        "support_overlay": "Multiply listed values once, preserve duration, activation, caps and special effects.",
+        "approval": "Candidate, not final production profile.",
+        "team_overlay": "Proposed secondary coefficient cap 90% of primary; Ng\u0169 \u0110\u1ed9c Ch\u01b0\u1edfng tier 1 area, higher area/poison capacity, Dao side cap 3 at T5/6. No team-size damage multipliers."
+      },
+      "base_source_sha256": {
+        "Combat_Stats_Master_v1.1.json": "840cb0b4b5f80863bd314e11934dd5c1145accbeb517631113de75ae738e2351",
+        "Chibi_Basic_Attacks_v0.2.json": "5bcf7576c165e3c9a017741cb111fc4d1eeeb31cc7a908841d9a1daee08757e3",
+        "Chibi_Active_Attacks_v0.1.json": "42fd9db34212cfb9a68aad4d3d0961f4150b8bfb18e35917a9ca5f8e8e891ddb",
+        "Chibi_Support_Skills_v0.1.json": "6cccb4d85be576cef8e243863a44a7b478969a587cd99eaa5d16e80efc8db4d7",
+        "Chibi_Potential_Presets_v0.1.json": "a4319d7ffc9ad4d103b5793b4fa0582fcd4fbe10b8dcafe28a9d6c62ed648184",
+        "Chibi_Five_Elements_v0.1.json": "4e4b1fbb645966166381c00810222a7f78471bdcd619d9935e00838397e7cebc",
+        "Chibi_Combat_AI_v0.1.json": "f60602b4b52774c1211dd0960b5a0cf0b430fec05d84a725e95aab41f0fdc41b"
+      },
+      "secondary_scale": {
+        "tl_con": 0.8,
+        "tl_quyen": 0.8,
+        "cb_bong": 0.8,
+        "cb_chuong": 0.8,
+        "vd_kiem": 0.8,
+        "vd_khi": 0.8,
+        "nm_kiem": 0.8,
+        "nm_chuong": 0.8,
+        "nd_dao": 2,
+        "nd_chuong": 2.5
+      },
+      "secondary_limit": 0.9,
+      "poison_area": {
+        "tier1_area": true,
+        "tier1_side_ratio": 0.8,
+        "ch_mask": [
+          2,
+          3,
+          3,
+          4,
+          4,
+          5
+        ],
+        "dao_cap": 3,
+        "dot_mask": [
+          2,
+          3,
+          3,
+          4,
+          4,
+          5
+        ]
+      }
+    },
+    "overlay": {
+      "speed": {
+        "nd_dao": 1.65,
+        "vd_kiem": 1.18,
+        "tl_quyen": 1.08
+      },
+      "approach_guard_pp": {
+        "nd_dao": 30,
+        "vd_kiem": 10
+      },
+      "secondary": {
+        "cb_chuong": 0.72,
+        "nd_chuong": 0.72,
+        "vd_khi": 1.12,
+        "nm_chuong": 1.12
+      }
+    },
+    "cooldown_factor": {
+      "cb_chuong": {
+        "1": 1,
+        "30": 1,
+        "60": 1,
+        "90": 0.891622,
+        "120": 0.84,
+        "150": 0.76
+      },
+      "nm_kiem": {
+        "1": 1,
+        "30": 1,
+        "60": 1,
+        "90": 0.93514,
+        "120": 0.9,
+        "150": 0.83
+      }
+    },
+    "status": "research_only"
+  },
+  "training": {
+    "baseline": {
+      "cases": 2295,
+      "cells": 510,
+      "mirror_checks": 0,
+      "mirror_errors": 0,
+      "flags": {
+        "duel": 187,
+        "team": 80
+      },
+      "losses": {
+        "duel": 0.030075445816186555,
+        "team": 0.07448559670781893
+      },
+      "burst": {
+        "90": [
+          2,
+          45
+        ],
+        "120": [
+          2,
+          45
+        ],
+        "150": [
+          5,
+          45
+        ]
+      },
+      "branches": {
+        "tl_con": {
+          "duel": 54.012,
+          "team": 61.481
+        },
+        "tl_quyen": {
+          "duel": 51.852,
+          "team": 72.963
+        },
+        "cb_bong": {
+          "duel": 46.605,
+          "team": 34.074
+        },
+        "cb_chuong": {
+          "duel": 49.383,
+          "team": 72.963
+        },
+        "vd_kiem": {
+          "duel": 54.321,
+          "team": 35.556
+        },
+        "vd_khi": {
+          "duel": 43.21,
+          "team": 28.148
+        },
+        "nm_kiem": {
+          "duel": 46.296,
+          "team": 40.0
+        },
+        "nm_chuong": {
+          "duel": 48.457,
+          "team": 49.63
+        },
+        "nd_dao": {
+          "duel": 53.086,
+          "team": 20.741
+        },
+        "nd_chuong": {
+          "duel": 52.778,
+          "team": 84.444
+        }
+      }
+    },
+    "sustain": {
+      "cases": 2295,
+      "cells": 510,
+      "mirror_checks": 0,
+      "mirror_errors": 0,
+      "flags": {
+        "duel": 196,
+        "team": 83
+      },
+      "losses": {
+        "duel": 0.03305898491083676,
+        "team": 0.07604938271604939
+      },
+      "burst": {
+        "90": [
+          1,
+          45
+        ],
+        "120": [
+          2,
+          45
+        ],
+        "150": [
+          3,
+          45
+        ]
+      },
+      "branches": {
+        "tl_con": {
+          "duel": 56.481,
+          "team": 67.407
+        },
+        "tl_quyen": {
+          "duel": 53.086,
+          "team": 75.926
+        },
+        "cb_bong": {
+          "duel": 50.617,
+          "team": 41.481
+        },
+        "cb_chuong": {
+          "duel": 39.815,
+          "team": 59.259
+        },
+        "vd_kiem": {
+          "duel": 55.556,
+          "team": 45.556
+        },
+        "vd_khi": {
+          "duel": 47.531,
+          "team": 28.519
+        },
+        "nm_kiem": {
+          "duel": 35.494,
+          "team": 30.741
+        },
+        "nm_chuong": {
+          "duel": 51.235,
+          "team": 48.519
+        },
+        "nd_dao": {
+          "duel": 54.321,
+          "team": 18.889
+        },
+        "nd_chuong": {
+          "duel": 55.864,
+          "team": 83.704
+        }
+      }
+    }
+  },
+  "holdout": {
+    "baseline": {
+      "cases": 2295,
+      "cells": 510,
+      "mirror_checks": 2295,
+      "mirror_errors": 0,
+      "flags": {
+        "duel": 181,
+        "team": 81
+      },
+      "losses": {
+        "duel": 0.030812757201646092,
+        "team": 0.07016460905349794
+      },
+      "burst": {
+        "90": [
+          2,
+          45
+        ],
+        "120": [
+          2,
+          45
+        ],
+        "150": [
+          5,
+          45
+        ]
+      },
+      "branches": {
+        "tl_con": {
+          "duel": 53.395,
+          "team": 72.593
+        },
+        "tl_quyen": {
+          "duel": 50.926,
+          "team": 57.407
+        },
+        "cb_bong": {
+          "duel": 48.765,
+          "team": 38.519
+        },
+        "cb_chuong": {
+          "duel": 49.074,
+          "team": 78.148
+        },
+        "vd_kiem": {
+          "duel": 59.722,
+          "team": 29.259
+        },
+        "vd_khi": {
+          "duel": 45.062,
+          "team": 28.148
+        },
+        "nm_kiem": {
+          "duel": 44.444,
+          "team": 46.296
+        },
+        "nm_chuong": {
+          "duel": 45.833,
+          "team": 43.704
+        },
+        "nd_dao": {
+          "duel": 52.469,
+          "team": 23.704
+        },
+        "nd_chuong": {
+          "duel": 50.309,
+          "team": 82.222
+        }
+      }
+    },
+    "sustain": {
+      "cases": 2295,
+      "cells": 510,
+      "mirror_checks": 2295,
+      "mirror_errors": 0,
+      "flags": {
+        "duel": 199,
+        "team": 69
+      },
+      "losses": {
+        "duel": 0.03575102880658436,
+        "team": 0.0617283950617284
+      },
+      "burst": {
+        "90": [
+          1,
+          45
+        ],
+        "120": [
+          2,
+          45
+        ],
+        "150": [
+          3,
+          45
+        ]
+      },
+      "branches": {
+        "tl_con": {
+          "duel": 55.864,
+          "team": 74.444
+        },
+        "tl_quyen": {
+          "duel": 53.086,
+          "team": 43.333
+        },
+        "cb_bong": {
+          "duel": 51.235,
+          "team": 44.815
+        },
+        "cb_chuong": {
+          "duel": 42.901,
+          "team": 68.148
+        },
+        "vd_kiem": {
+          "duel": 60.031,
+          "team": 27.407
+        },
+        "vd_khi": {
+          "duel": 46.605,
+          "team": 35.185
+        },
+        "nm_kiem": {
+          "duel": 33.025,
+          "team": 48.148
+        },
+        "nm_chuong": {
+          "duel": 48.302,
+          "team": 54.074
+        },
+        "nd_dao": {
+          "duel": 54.938,
+          "team": 29.259
+        },
+        "nd_chuong": {
+          "duel": 54.012,
+          "team": 75.185
+        }
+      }
+    }
+  }
+}
