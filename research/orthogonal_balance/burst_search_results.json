@@ -1,0 +1,1096 @@
+{
+  "training": {
+    "baseline": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 72,
+      "loss": 0.032484567901234565,
+      "burst": {
+        "11801": [
+          5,
+          45
+        ],
+        "11802": [
+          5,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 54.63,
+        "tl_quyen": 44.444,
+        "cb_bong": 46.296,
+        "cb_chuong": 51.852,
+        "vd_kiem": 60.648,
+        "vd_khi": 45.37,
+        "nm_kiem": 44.444,
+        "nm_chuong": 53.241,
+        "nd_dao": 48.611,
+        "nd_chuong": 50.463
+      }
+    },
+    "cb0_nm1": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 68,
+      "loss": 0.03978909465020576,
+      "burst": {
+        "11801": [
+          4,
+          45
+        ],
+        "11802": [
+          4,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 57.407,
+        "tl_quyen": 50.926,
+        "cb_bong": 48.148,
+        "cb_chuong": 53.241,
+        "vd_kiem": 62.037,
+        "vd_khi": 46.296,
+        "nm_kiem": 22.222,
+        "nm_chuong": 53.241,
+        "nd_dao": 51.389,
+        "nd_chuong": 55.093
+      }
+    },
+    "cb0_nm2": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 71,
+      "loss": 0.03796296296296296,
+      "burst": {
+        "11801": [
+          4,
+          45
+        ],
+        "11802": [
+          4,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 57.407,
+        "tl_quyen": 50.926,
+        "cb_bong": 49.537,
+        "cb_chuong": 54.167,
+        "vd_kiem": 62.963,
+        "vd_khi": 45.833,
+        "nm_kiem": 24.074,
+        "nm_chuong": 49.537,
+        "nd_dao": 51.389,
+        "nd_chuong": 54.167
+      }
+    },
+    "cb0_nm3": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 69,
+      "loss": 0.040046296296296295,
+      "burst": {
+        "11801": [
+          4,
+          45
+        ],
+        "11802": [
+          4,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 57.407,
+        "tl_quyen": 50.926,
+        "cb_bong": 48.148,
+        "cb_chuong": 53.241,
+        "vd_kiem": 63.889,
+        "vd_khi": 46.296,
+        "nm_kiem": 17.593,
+        "nm_chuong": 53.241,
+        "nd_dao": 54.167,
+        "nd_chuong": 55.093
+      }
+    },
+    "cb0_nm4": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 70,
+      "loss": 0.04058641975308642,
+      "burst": {
+        "11801": [
+          4,
+          45
+        ],
+        "11802": [
+          4,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 57.407,
+        "tl_quyen": 50.926,
+        "cb_bong": 48.611,
+        "cb_chuong": 52.778,
+        "vd_kiem": 62.037,
+        "vd_khi": 45.833,
+        "nm_kiem": 18.981,
+        "nm_chuong": 55.093,
+        "nd_dao": 53.241,
+        "nd_chuong": 55.093
+      }
+    },
+    "cb1_nm0": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 71,
+      "loss": 0.036111111111111115,
+      "burst": {
+        "11801": [
+          4,
+          45
+        ],
+        "11802": [
+          4,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 58.796,
+        "tl_quyen": 43.981,
+        "cb_bong": 46.296,
+        "cb_chuong": 31.481,
+        "vd_kiem": 60.648,
+        "vd_khi": 49.074,
+        "nm_kiem": 48.611,
+        "nm_chuong": 53.704,
+        "nd_dao": 49.537,
+        "nd_chuong": 57.87
+      }
+    },
+    "cb1_nm1": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 73,
+      "loss": 0.043827160493827164,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 61.574,
+        "tl_quyen": 50.463,
+        "cb_bong": 48.148,
+        "cb_chuong": 34.722,
+        "vd_kiem": 62.037,
+        "vd_khi": 50.0,
+        "nm_kiem": 24.537,
+        "nm_chuong": 53.704,
+        "nd_dao": 52.315,
+        "nd_chuong": 62.5
+      }
+    },
+    "cb1_nm2": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 78,
+      "loss": 0.041589506172839505,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 61.574,
+        "tl_quyen": 50.463,
+        "cb_bong": 49.537,
+        "cb_chuong": 37.963,
+        "vd_kiem": 62.963,
+        "vd_khi": 49.537,
+        "nm_kiem": 24.074,
+        "nm_chuong": 50.0,
+        "nd_dao": 52.315,
+        "nd_chuong": 61.574
+      }
+    },
+    "cb1_nm3": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 73,
+      "loss": 0.04449588477366255,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 61.574,
+        "tl_quyen": 50.463,
+        "cb_bong": 48.148,
+        "cb_chuong": 37.037,
+        "vd_kiem": 63.889,
+        "vd_khi": 50.0,
+        "nm_kiem": 17.593,
+        "nm_chuong": 53.704,
+        "nd_dao": 55.093,
+        "nd_chuong": 62.5
+      }
+    },
+    "cb1_nm4": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 75,
+      "loss": 0.04539609053497942,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 61.574,
+        "tl_quyen": 50.463,
+        "cb_bong": 48.611,
+        "cb_chuong": 37.037,
+        "vd_kiem": 62.037,
+        "vd_khi": 49.537,
+        "nm_kiem": 18.519,
+        "nm_chuong": 55.556,
+        "nd_dao": 54.167,
+        "nd_chuong": 62.5
+      }
+    },
+    "cb2_nm0": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 77,
+      "loss": 0.04184670781893004,
+      "burst": {
+        "11801": [
+          4,
+          45
+        ],
+        "11802": [
+          4,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 61.111,
+        "tl_quyen": 43.519,
+        "cb_bong": 47.222,
+        "cb_chuong": 21.759,
+        "vd_kiem": 60.648,
+        "vd_khi": 50.0,
+        "nm_kiem": 51.852,
+        "nm_chuong": 55.556,
+        "nd_dao": 48.611,
+        "nd_chuong": 59.722
+      }
+    },
+    "cb2_nm1": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 73,
+      "loss": 0.04652777777777778,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 63.889,
+        "tl_quyen": 50.0,
+        "cb_bong": 49.074,
+        "cb_chuong": 26.852,
+        "vd_kiem": 62.037,
+        "vd_khi": 50.926,
+        "nm_kiem": 25.926,
+        "nm_chuong": 55.556,
+        "nd_dao": 51.389,
+        "nd_chuong": 64.352
+      }
+    },
+    "cb2_nm2": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 75,
+      "loss": 0.044804526748971195,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 63.889,
+        "tl_quyen": 50.0,
+        "cb_bong": 50.463,
+        "cb_chuong": 25.926,
+        "vd_kiem": 62.963,
+        "vd_khi": 50.463,
+        "nm_kiem": 29.63,
+        "nm_chuong": 51.852,
+        "nd_dao": 51.389,
+        "nd_chuong": 63.426
+      }
+    },
+    "cb2_nm3": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 76,
+      "loss": 0.04657921810699588,
+      "burst": {
+        "11801": [
+          2,
+          45
+        ],
+        "11802": [
+          2,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 63.889,
+        "tl_quyen": 50.0,
+        "cb_bong": 49.074,
+        "cb_chuong": 28.704,
+        "vd_kiem": 63.889,
+        "vd_khi": 50.926,
+        "nm_kiem": 19.444,
+        "nm_chuong": 55.556,
+        "nd_dao": 54.167,
+        "nd_chuong": 64.352
+      }
+    },
+    "cb2_nm4": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 76,
+      "loss": 0.0477880658436214,
+      "burst": {
+        "11801": [
+          2,
+          45
+        ],
+        "11802": [
+          2,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 63.889,
+        "tl_quyen": 50.0,
+        "cb_bong": 49.537,
+        "cb_chuong": 26.852,
+        "vd_kiem": 62.037,
+        "vd_khi": 50.463,
+        "nm_kiem": 22.222,
+        "nm_chuong": 57.407,
+        "nd_dao": 53.241,
+        "nd_chuong": 64.352
+      }
+    },
+    "cb3_nm0": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 77,
+      "loss": 0.04205246913580247,
+      "burst": {
+        "11801": [
+          4,
+          45
+        ],
+        "11802": [
+          4,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 61.111,
+        "tl_quyen": 43.519,
+        "cb_bong": 47.222,
+        "cb_chuong": 20.833,
+        "vd_kiem": 60.648,
+        "vd_khi": 50.0,
+        "nm_kiem": 51.852,
+        "nm_chuong": 56.481,
+        "nd_dao": 48.611,
+        "nd_chuong": 59.722
+      }
+    },
+    "cb3_nm1": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 73,
+      "loss": 0.04735082304526749,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 63.889,
+        "tl_quyen": 50.0,
+        "cb_bong": 49.074,
+        "cb_chuong": 24.074,
+        "vd_kiem": 62.037,
+        "vd_khi": 50.926,
+        "nm_kiem": 27.778,
+        "nm_chuong": 56.481,
+        "nd_dao": 51.389,
+        "nd_chuong": 64.352
+      }
+    },
+    "cb3_nm2": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 75,
+      "loss": 0.04562757201646091,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 63.889,
+        "tl_quyen": 50.0,
+        "cb_bong": 50.463,
+        "cb_chuong": 23.148,
+        "vd_kiem": 62.963,
+        "vd_khi": 50.463,
+        "nm_kiem": 31.481,
+        "nm_chuong": 52.778,
+        "nd_dao": 51.389,
+        "nd_chuong": 63.426
+      }
+    },
+    "cb3_nm3": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 75,
+      "loss": 0.04704218106995885,
+      "burst": {
+        "11801": [
+          2,
+          45
+        ],
+        "11802": [
+          2,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 63.889,
+        "tl_quyen": 50.0,
+        "cb_bong": 49.074,
+        "cb_chuong": 29.167,
+        "vd_kiem": 63.889,
+        "vd_khi": 50.926,
+        "nm_kiem": 18.056,
+        "nm_chuong": 56.481,
+        "nd_dao": 54.167,
+        "nd_chuong": 64.352
+      }
+    },
+    "cb3_nm4": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 76,
+      "loss": 0.04799382716049383,
+      "burst": {
+        "11801": [
+          2,
+          45
+        ],
+        "11802": [
+          2,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 63.889,
+        "tl_quyen": 50.0,
+        "cb_bong": 49.537,
+        "cb_chuong": 25.926,
+        "vd_kiem": 62.037,
+        "vd_khi": 50.463,
+        "nm_kiem": 22.222,
+        "nm_chuong": 58.333,
+        "nd_dao": 53.241,
+        "nd_chuong": 64.352
+      }
+    },
+    "cb4_nm0": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 72,
+      "loss": 0.03652263374485597,
+      "burst": {
+        "11801": [
+          4,
+          45
+        ],
+        "11802": [
+          4,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 59.722,
+        "tl_quyen": 44.907,
+        "cb_bong": 47.222,
+        "cb_chuong": 25.0,
+        "vd_kiem": 60.648,
+        "vd_khi": 49.074,
+        "nm_kiem": 49.537,
+        "nm_chuong": 54.63,
+        "nd_dao": 49.537,
+        "nd_chuong": 59.722
+      }
+    },
+    "cb4_nm1": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 70,
+      "loss": 0.04295267489711934,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 62.5,
+        "tl_quyen": 51.389,
+        "cb_bong": 49.074,
+        "cb_chuong": 27.315,
+        "vd_kiem": 62.037,
+        "vd_khi": 50.0,
+        "nm_kiem": 26.389,
+        "nm_chuong": 54.63,
+        "nd_dao": 52.315,
+        "nd_chuong": 64.352
+      }
+    },
+    "cb4_nm2": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 75,
+      "loss": 0.04092078189300412,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 62.5,
+        "tl_quyen": 51.389,
+        "cb_bong": 50.463,
+        "cb_chuong": 32.407,
+        "vd_kiem": 62.963,
+        "vd_khi": 49.537,
+        "nm_kiem": 24.074,
+        "nm_chuong": 50.926,
+        "nd_dao": 52.315,
+        "nd_chuong": 63.426
+      }
+    },
+    "cb4_nm3": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 71,
+      "loss": 0.0440843621399177,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 62.5,
+        "tl_quyen": 51.389,
+        "cb_bong": 49.074,
+        "cb_chuong": 31.481,
+        "vd_kiem": 63.889,
+        "vd_khi": 50.0,
+        "nm_kiem": 17.593,
+        "nm_chuong": 54.63,
+        "nd_dao": 55.093,
+        "nd_chuong": 64.352
+      }
+    },
+    "cb4_nm4": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 72,
+      "loss": 0.04483024691358025,
+      "burst": {
+        "11801": [
+          3,
+          45
+        ],
+        "11802": [
+          3,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 62.5,
+        "tl_quyen": 51.389,
+        "cb_bong": 49.537,
+        "cb_chuong": 31.481,
+        "vd_kiem": 62.037,
+        "vd_khi": 49.537,
+        "nm_kiem": 18.519,
+        "nm_chuong": 56.481,
+        "nd_dao": 54.167,
+        "nd_chuong": 64.352
+      }
+    }
+  },
+  "params": {
+    "baseline": {
+      "cb_chuong": [
+        0,
+        0,
+        12
+      ],
+      "nm_kiem": [
+        0,
+        0,
+        12
+      ]
+    },
+    "cb0_nm1": {
+      "cb_chuong": [
+        0,
+        0,
+        12
+      ],
+      "nm_kiem": [
+        0.2,
+        1.2,
+        10
+      ]
+    },
+    "cb0_nm2": {
+      "cb_chuong": [
+        0,
+        0,
+        12
+      ],
+      "nm_kiem": [
+        0.3,
+        1.6,
+        9.5
+      ]
+    },
+    "cb0_nm3": {
+      "cb_chuong": [
+        0,
+        0,
+        12
+      ],
+      "nm_kiem": [
+        0.25,
+        2,
+        9
+      ]
+    },
+    "cb0_nm4": {
+      "cb_chuong": [
+        0,
+        0,
+        12
+      ],
+      "nm_kiem": [
+        0.2,
+        1.8,
+        10.5
+      ]
+    },
+    "cb1_nm0": {
+      "cb_chuong": [
+        0.3,
+        1.4,
+        10
+      ],
+      "nm_kiem": [
+        0,
+        0,
+        12
+      ]
+    },
+    "cb1_nm1": {
+      "cb_chuong": [
+        0.3,
+        1.4,
+        10
+      ],
+      "nm_kiem": [
+        0.2,
+        1.2,
+        10
+      ]
+    },
+    "cb1_nm2": {
+      "cb_chuong": [
+        0.3,
+        1.4,
+        10
+      ],
+      "nm_kiem": [
+        0.3,
+        1.6,
+        9.5
+      ]
+    },
+    "cb1_nm3": {
+      "cb_chuong": [
+        0.3,
+        1.4,
+        10
+      ],
+      "nm_kiem": [
+        0.25,
+        2,
+        9
+      ]
+    },
+    "cb1_nm4": {
+      "cb_chuong": [
+        0.3,
+        1.4,
+        10
+      ],
+      "nm_kiem": [
+        0.2,
+        1.8,
+        10.5
+      ]
+    },
+    "cb2_nm0": {
+      "cb_chuong": [
+        0.4,
+        2,
+        9.5
+      ],
+      "nm_kiem": [
+        0,
+        0,
+        12
+      ]
+    },
+    "cb2_nm1": {
+      "cb_chuong": [
+        0.4,
+        2,
+        9.5
+      ],
+      "nm_kiem": [
+        0.2,
+        1.2,
+        10
+      ]
+    },
+    "cb2_nm2": {
+      "cb_chuong": [
+        0.4,
+        2,
+        9.5
+      ],
+      "nm_kiem": [
+        0.3,
+        1.6,
+        9.5
+      ]
+    },
+    "cb2_nm3": {
+      "cb_chuong": [
+        0.4,
+        2,
+        9.5
+      ],
+      "nm_kiem": [
+        0.25,
+        2,
+        9
+      ]
+    },
+    "cb2_nm4": {
+      "cb_chuong": [
+        0.4,
+        2,
+        9.5
+      ],
+      "nm_kiem": [
+        0.2,
+        1.8,
+        10.5
+      ]
+    },
+    "cb3_nm0": {
+      "cb_chuong": [
+        0.5,
+        2,
+        9
+      ],
+      "nm_kiem": [
+        0,
+        0,
+        12
+      ]
+    },
+    "cb3_nm1": {
+      "cb_chuong": [
+        0.5,
+        2,
+        9
+      ],
+      "nm_kiem": [
+        0.2,
+        1.2,
+        10
+      ]
+    },
+    "cb3_nm2": {
+      "cb_chuong": [
+        0.5,
+        2,
+        9
+      ],
+      "nm_kiem": [
+        0.3,
+        1.6,
+        9.5
+      ]
+    },
+    "cb3_nm3": {
+      "cb_chuong": [
+        0.5,
+        2,
+        9
+      ],
+      "nm_kiem": [
+        0.25,
+        2,
+        9
+      ]
+    },
+    "cb3_nm4": {
+      "cb_chuong": [
+        0.5,
+        2,
+        9
+      ],
+      "nm_kiem": [
+        0.2,
+        1.8,
+        10.5
+      ]
+    },
+    "cb4_nm0": {
+      "cb_chuong": [
+        0.4,
+        1.4,
+        10.5
+      ],
+      "nm_kiem": [
+        0,
+        0,
+        12
+      ]
+    },
+    "cb4_nm1": {
+      "cb_chuong": [
+        0.4,
+        1.4,
+        10.5
+      ],
+      "nm_kiem": [
+        0.2,
+        1.2,
+        10
+      ]
+    },
+    "cb4_nm2": {
+      "cb_chuong": [
+        0.4,
+        1.4,
+        10.5
+      ],
+      "nm_kiem": [
+        0.3,
+        1.6,
+        9.5
+      ]
+    },
+    "cb4_nm3": {
+      "cb_chuong": [
+        0.4,
+        1.4,
+        10.5
+      ],
+      "nm_kiem": [
+        0.25,
+        2,
+        9
+      ]
+    },
+    "cb4_nm4": {
+      "cb_chuong": [
+        0.4,
+        1.4,
+        10.5
+      ],
+      "nm_kiem": [
+        0.2,
+        1.8,
+        10.5
+      ]
+    }
+  },
+  "chosen": "cb3_nm3",
+  "train_gate": false,
+  "training_physical": 9336,
+  "status": "research_only",
+  "holdout": {
+    "baseline": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 68,
+      "loss": 0.031828703703703706,
+      "burst": {
+        "11901": [
+          5,
+          45
+        ],
+        "11902": [
+          5,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 50.926,
+        "tl_quyen": 43.519,
+        "cb_bong": 42.593,
+        "cb_chuong": 53.241,
+        "vd_kiem": 60.88,
+        "vd_khi": 50.0,
+        "nm_kiem": 45.37,
+        "nm_chuong": 53.009,
+        "nd_dao": 51.852,
+        "nd_chuong": 48.611
+      }
+    },
+    "cb3_nm3": {
+      "cases": 1080,
+      "cells": 120,
+      "flags": 71,
+      "loss": 0.04503600823045267,
+      "burst": {
+        "11901": [
+          2,
+          45
+        ],
+        "11902": [
+          2,
+          45
+        ]
+      },
+      "mirror_errors": 0,
+      "branches": {
+        "tl_con": 56.944,
+        "tl_quyen": 48.148,
+        "cb_bong": 49.074,
+        "cb_chuong": 29.63,
+        "vd_kiem": 63.426,
+        "vd_khi": 53.704,
+        "nm_kiem": 21.065,
+        "nm_chuong": 57.176,
+        "nd_dao": 57.407,
+        "nd_chuong": 63.426
+      }
+    }
+  },
+  "holdout_physical": 4320
+}
