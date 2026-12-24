@@ -9,16 +9,16 @@ permissions:
   contents: read
 concurrency:
   group: combat-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   simulation:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - name: Run paired simulations
@@ -26,36 +26,65 @@ jobs:
           set -o pipefail
           rm -f research_baseline.json research_trial.json
           python -u tools/audit_v03.py 2>&1 | tee combat.log
-      - name: Compare profiles
+      - name: Compare profiles and preserve results in job log
+        if: ${{ !cancelled() }}
         run: |
           python - <<'PY'
-          import os,json
+          import os, json, math
           from pathlib import Path
-          out=['# Combat v0.3 — research only',os.environ['GITHUB_SHA']]
+          levels={1,30,60,90,120,150}
+          branches=set('tl_con tl_quyen cb_bong cb_chuong vd_kiem vd_khi nm_kiem nm_chuong nd_dao nd_chuong'.split())
+          builds=set('preset offense guard precision agile balanced'.split())
+          expected={f'{l}:{b}:0:{e}:{k}' for l in levels for b in branches for e in (0,1) for k in builds}
+          expected|={f'{l}:{b}:{s}:1:preset' for l in levels for b in branches for s in range(1,6)}
+          out=['# Combat v0.3 — research only',f"Commit: `{os.environ['GITHUB_SHA']}`", 'Release gate: BLOCKED (research; not production approval).']
           flags=[]
-          for tag in ['baseline','trial']:
-              d=json.loads(Path('research_'+tag+'.json').read_text())
-              if d['mirror_errors'] or len(d['results'])!=1020: raise ValueError(tag)
+          errors=[]
+          for tag in ('baseline','trial'):
               out.append('## '+tag)
-              for level,n in d['preset_short_per_270'].items():
-                  out.append(f'- Level {level}: {n}/270 within 5s')
-                  if n>13.5: flags.append([tag,'burst',level,n])
+              path=Path('research_'+tag+'.json')
+              if not path.exists():
+                  errors.append(tag+': missing report')
+                  out.append('Incomplete — report not generated.')
+                  continue
+              d=json.loads(path.read_text())
+              print('REPORT_META '+json.dumps([tag,{k:v for k,v in d.items() if k!='results'}],separators=(',',':')))
+              for key,v in sorted(d['results'].items()):
+                  print('REPORT_CELL '+json.dumps([tag,key,v],separators=(',',':')))
+              if d['mirror_errors']!=0 or set(d['results'])!=expected:
+                  errors.append(tag+': mirror/coverage mismatch')
+              out.append(f"- Coverage: {len(d['results'])}/1020 cells; mirror errors: {d['mirror_errors']}")
+              burst=d['preset_short_per_270']
+              if set(map(int,burst))!=levels:
+                  errors.append(tag+': incomplete burst coverage')
+              for level in sorted(levels):
+                  n=burst.get(str(level))
+                  if not isinstance(n,int) or not 0<=n<=270:
+                      errors.append(f'{tag}: invalid burst count level {level}')
+                      continue
+                  out.append(f'- Level {level}: {n}/270 within 5s ({100*n/270:.2f}%)')
+                  if n>13.5: flags.append([tag,'burst',str(level),n])
               for key,(n,p,short,draw) in d['results'].items():
+                  if n!=54 or not all(math.isfinite(x) for x in (p,short,draw)) or not (0<=p<=n and 0<=short<=n and 0<=draw<=n):
+                      errors.append(f'{tag}: invalid cell {key}')
+                      continue
                   limit=30 if key.split(':')[2]!='0' else 35
                   score=100*p/n
                   if not limit<=score<=100-limit: flags.append([tag,'score',key,round(score,2)])
-              out.append('Flags: '+str(sum(f[0]==tag for f in flags)))
+              selected=[f for f in flags if f[0]==tag]
+              out.append(f'- Balance flags: {len(selected)}')
+              scores=[f for f in selected if f[1]=='score']
+              if scores:
+                  out.append('| Level:branch:slot:elements:build | Score (%) |')
+                  out.append('|---|---:|')
+                  for _,_,key,score in sorted(scores,key=lambda f:abs(f[3]-50),reverse=True)[:20]:
+                      out.append(f'| {key} | {score:.2f} |')
           Path('flags.json').write_text(json.dumps(flags,indent=2))
+          for flag in flags:
+              print('REPORT_FLAG '+json.dumps(flag,separators=(',',':')))
+          out.append('Full report: open the log of this step and search REPORT_META, REPORT_CELL and REPORT_FLAG. No Artifact storage required.')
+          out.append('Technical validation: '+('FAILED — '+ '; '.join(errors) if errors else 'PASS'))
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print(*out,sep='\n',file=f)
-          if flags: print('::warning::Balance outliers detected. Inspect flags.json; not approved for release.')
+          if flags: print('::warning::Balance outliers detected; not approved for release.')
+          if errors: raise SystemExit('Incomplete or invalid simulation: '+ '; '.join(errors))
           PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: combat-${{ github.run_id }}-${{ github.run_attempt }}
-          retention-days: 14
-          path: |
-            research_baseline.json
-            research_trial.json
-            flags.json
-            combat.log
