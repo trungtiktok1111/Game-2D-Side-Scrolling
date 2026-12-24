@@ -1,0 +1,30 @@
+name: Potential growth +6 vs +10
+on:
+  push:
+    paths: ['research/potential10/**', '.github/workflows/potential10.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: potential10-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    name: Potential +${{ matrix.rate }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        rate: [6, 10]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Run paired full audit
+        run: |
+          set -o pipefail
+          python -u research/potential10/audit.py --rate ${{ matrix.rate }} --workers 4
