@@ -1,0 +1,61 @@
+name: Combat audit
+on:
+  push:
+    paths: ['data/combat/**', 'tools/**', '.github/workflows/combat.yml']
+  pull_request:
+    paths: ['data/combat/**', 'tools/**', '.github/workflows/combat.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: combat-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run paired simulations
+        run: |
+          set -o pipefail
+          rm -f research_baseline.json research_trial.json
+          python -u tools/audit_v03.py 2>&1 | tee combat.log
+      - name: Compare profiles
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          out=['# Combat v0.3 — research only',os.environ['GITHUB_SHA']]
+          flags=[]
+          for tag in ['baseline','trial']:
+              d=json.loads(Path('research_'+tag+'.json').read_text())
+              if d['mirror_errors'] or len(d['results'])!=1020: raise ValueError(tag)
+              out.append('## '+tag)
+              for level,n in d['preset_short_per_270'].items():
+                  out.append(f'- Level {level}: {n}/270 within 5s')
+                  if n>13.5: flags.append([tag,'burst',level,n])
+              for key,(n,p,short,draw) in d['results'].items():
+                  limit=30 if key.split(':')[2]!='0' else 35
+                  score=100*p/n
+                  if not limit<=score<=100-limit: flags.append([tag,'score',key,round(score,2)])
+              out.append('Flags: '+str(sum(f[0]==tag for f in flags)))
+          Path('flags.json').write_text(json.dumps(flags,indent=2))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print(*out,sep='\n',file=f)
+          if flags: print('::warning::Balance outliers detected. Inspect flags.json; not approved for release.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combat-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          path: |
+            research_baseline.json
+            research_trial.json
+            flags.json
+            combat.log
