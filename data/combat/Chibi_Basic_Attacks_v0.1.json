@@ -1,0 +1,3183 @@
+{
+  "schema_version": "0.1-draft",
+  "project": "Game-2D-Side-Scrolling",
+  "date": "2026-12-24",
+  "master_schema_version": "1.1-draft",
+  "sources": [
+    "Bo_vo_cong_10_nhanh_v0.4.docx",
+    "He_thong_suc_manh_nhan_vat_chinh_v0.2.docx",
+    "Combat_Stats_Master_v1.1.json"
+  ],
+  "rules": {
+    "status": "Dự thảo tham số riêng cho game; đã kiểm số học, chưa duyệt/kiểm thử thực chiến.",
+    "level_growth": "C(L) = 100 + 0.2*(L-1), percent; 1<=L<=150; một đường liên tục, không đột phá tầng. Hệ số mới là đề xuất, tách khỏi ngân sách tiềm năng; không tự cộng thuộc tính.",
+    "damage_pipeline": "Dùng Master F02–F07. Hit roll khi đòn chạm; crit và ngũ hành nhân raw trước phòng; xuyên/phá phòng theo Master khi có; làm tròn half-up đúng một lần trước lá chắn. Không ép min damage. Một đòn một hit một mục tiêu.",
+    "speed": "Rate=max(0,1+(attack_speed_bonus-attack_slow)/100). Khi rate=0 không xuất đòn; khi rate>0 chia thời gian windup/recovery/interval cho rate, giữ tốc độ đạn độc lập; chỉ bắt đầu nhịp kế khi interval đã hết và trạng thái giao tranh cho phép.",
+    "range": "u là đơn vị gameplay, 1u quy ước bằng bề ngang chuẩn một nhân vật đứng. Khoảng cách ngang tuyệt đối giữa mốc chân. 1.25u gần, 4u xa; chưa quy đổi pixel.",
+    "targeting": "AI chọn địch sống hợp lệ gần nhất theo khoảng cách ngang; nếu bằng nhau dùng ID ổn định. Giữ mục tiêu khi hợp lệ; đổi khi chết/mất hợp lệ; không chọn hàng sau xuyên tuyến; đòn cơ bản không xuyên mục tiêu, không gây lan. Di chuyển chỉ khi mục tiêu ngoài tầm; không tự lùi thả diều. Đòn tầm xa khóa mục tiêu, đạn không chuyển hướng sang mục tiêu khác; không va chạm phụ/không xuyên để gây sát thương nhiều địch. Chạm mục tiêu đang sống hợp lệ thì mới roll hit.",
+    "commitment": "Đòn cận kiểm tra tầm lúc bắt đầu và lúc chạm; đòn xa kiểm tra lúc bắt đầu và lúc phóng, sau đó đạn bay theo mục tiêu; nếu chết hoặc mất hợp lệ thì hủy. Nếu hụt tầm trước gây sát thương/phóng: mất lượt nhịp đã bắt đầu, không hồi tức thời; khi đạn đã phóng, không thêm giới hạn tầm lúc chạm. Chi tiết va chạm/chướng ngại và quyền ưu tiên skill chờ AI.",
+    "secondary": "Không có heal, độc, khống chế, phản thương, multi-hit, xuyên mục tiêu, lan mặc định. Ngũ Độc chỉ kích hoạt cơ chế lưu độc từ bổ trợ nếu đòn trúng (độc riêng có quy tắc miễn thương cần duyệt); không tự cộng DOT. Nga Mi Chưởng chỉ hồi sinh lực bằng Cam Lộ Hồi Xuân.",
+    "baseline": "Không trang bị, không skill, không bạo kích, không hệ số Ngũ Hành, không buff/debuff; HP mục tiêu đủ lớn để đo DPS lý thuyết, không tính overkill.",
+    "not_claimed": "Không phải kết quả mô phỏng giao tranh hoặc thắng/thua. Chưa cân bằng thời gian tiếp cận, vị trí, skill, ngũ hành, AI và tổ đội; không gán lực chiến cứng."
+  },
+  "attacks": [
+    {
+      "id": "tl_con",
+      "branch": "Thiếu Lâm Côn",
+      "element": "Kim",
+      "attack_name": "Vi Đà Côn",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.2,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Vung/thúc côn",
+      "passive_dependency": null
+    },
+    {
+      "id": "tl_quyen",
+      "branch": "Thiếu Lâm Quyền",
+      "element": "Kim",
+      "attack_name": "Phục Hổ Quyền",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.2,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Tung quyền, nội kình tại chạm",
+      "passive_dependency": null
+    },
+    {
+      "id": "cb_bong",
+      "branch": "Cái Bang Bổng",
+      "element": "Hỏa",
+      "attack_name": "Du Long Bổng",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.2,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Quét/thúc bổng",
+      "passive_dependency": null
+    },
+    {
+      "id": "cb_chuong",
+      "branch": "Cái Bang Chưởng",
+      "element": "Hỏa",
+      "attack_name": "Hỏa Long Chưởng",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "range_type": "ranged",
+      "range_vi": "Xa",
+      "range_u": 4,
+      "base_interval_s": 1.2,
+      "windup_s": 0.45,
+      "recovery_s": 0.75,
+      "projectile_speed_u_per_s": 10,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Luồng Hỏa chưởng",
+      "passive_dependency": null
+    },
+    {
+      "id": "vd_kiem",
+      "branch": "Võ Đang Kiếm",
+      "element": "Thổ",
+      "attack_name": "Tùng Phong Kiếm",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.2,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Chém/đâm kiếm",
+      "passive_dependency": null
+    },
+    {
+      "id": "vd_khi",
+      "branch": "Võ Đang Khí",
+      "element": "Thổ",
+      "attack_name": "Vân Thủy Miên Chưởng",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.2,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Chưởng lực sát thân",
+      "passive_dependency": null
+    },
+    {
+      "id": "nm_kiem",
+      "branch": "Nga Mi Kiếm",
+      "element": "Thủy",
+      "attack_name": "Lạc Hoa Phi Kiếm",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "range_type": "ranged",
+      "range_vi": "Xa",
+      "range_u": 4,
+      "base_interval_s": 1.2,
+      "windup_s": 0.45,
+      "recovery_s": 0.75,
+      "projectile_speed_u_per_s": 10,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Kiếm ảnh lao tới địch",
+      "passive_dependency": null
+    },
+    {
+      "id": "nm_chuong",
+      "branch": "Nga Mi Chưởng",
+      "element": "Thủy",
+      "attack_name": "Lưu Ly Phi Chưởng",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "range_type": "ranged",
+      "range_vi": "Xa",
+      "range_u": 4,
+      "base_interval_s": 1.2,
+      "windup_s": 0.45,
+      "recovery_s": 0.75,
+      "projectile_speed_u_per_s": 10,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Chưởng quang xanh lam",
+      "passive_dependency": null
+    },
+    {
+      "id": "nd_dao",
+      "branch": "Ngũ Độc Đao",
+      "element": "Mộc",
+      "attack_name": "Huyết Xà Đao",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.2,
+      "windup_s": 0.35,
+      "recovery_s": 0.85,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Chém đao",
+      "passive_dependency": "Bách Độc Hộ Thể"
+    },
+    {
+      "id": "nd_chuong",
+      "branch": "Ngũ Độc Chưởng",
+      "element": "Mộc",
+      "attack_name": "Hắc Phong Độc Chưởng",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "range_type": "ranged",
+      "range_vi": "Xa",
+      "range_u": 4,
+      "base_interval_s": 1.2,
+      "windup_s": 0.45,
+      "recovery_s": 0.75,
+      "projectile_speed_u_per_s": 10,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Luồng độc chưởng",
+      "passive_dependency": "Vạn Độc Bất Xâm"
+    }
+  ],
+  "neutral_reference_build": {
+    "allocation": "A=floor(34%B); external=internal=floor(10%B); evasion=accuracy_points=floor(8%B); vitality=B-A-2def-2dex; inactive attack=0; reference fixture only",
+    "levels": [
+      {
+        "level": 1,
+        "pool": 100,
+        "vitality": 30,
+        "max_hp": 300,
+        "active_attack": 34,
+        "inactive_attack": 0,
+        "external_defense": 10,
+        "internal_defense": 10,
+        "evasion": 8,
+        "accuracy_points": 8,
+        "accuracy_total": 108,
+        "coefficient_percent": 100.0,
+        "raw_hit": 34.0,
+        "damage_per_hit": 24,
+        "hit_probability_percent": 100,
+        "expected_damage_per_attack": 24.0,
+        "expected_dps": 20.0
+      },
+      {
+        "level": 30,
+        "pool": 274,
+        "vitality": 85,
+        "max_hp": 850,
+        "active_attack": 93,
+        "inactive_attack": 0,
+        "external_defense": 27,
+        "internal_defense": 27,
+        "evasion": 21,
+        "accuracy_points": 21,
+        "accuracy_total": 121,
+        "coefficient_percent": 105.8,
+        "raw_hit": 98.394,
+        "damage_per_hit": 71,
+        "hit_probability_percent": 100,
+        "expected_damage_per_attack": 71.0,
+        "expected_dps": 59.166666666666664
+      },
+      {
+        "level": 60,
+        "pool": 454,
+        "vitality": 138,
+        "max_hp": 1380,
+        "active_attack": 154,
+        "inactive_attack": 0,
+        "external_defense": 45,
+        "internal_defense": 45,
+        "evasion": 36,
+        "accuracy_points": 36,
+        "accuracy_total": 136,
+        "coefficient_percent": 111.8,
+        "raw_hit": 172.172,
+        "damage_per_hit": 127,
+        "hit_probability_percent": 100,
+        "expected_damage_per_attack": 127.0,
+        "expected_dps": 105.83333333333333
+      },
+      {
+        "level": 90,
+        "pool": 634,
+        "vitality": 193,
+        "max_hp": 1930,
+        "active_attack": 215,
+        "inactive_attack": 0,
+        "external_defense": 63,
+        "internal_defense": 63,
+        "evasion": 50,
+        "accuracy_points": 50,
+        "accuracy_total": 150,
+        "coefficient_percent": 117.8,
+        "raw_hit": 253.27,
+        "damage_per_hit": 190,
+        "hit_probability_percent": 100,
+        "expected_damage_per_attack": 190.0,
+        "expected_dps": 158.33333333333334
+      },
+      {
+        "level": 120,
+        "pool": 814,
+        "vitality": 246,
+        "max_hp": 2460,
+        "active_attack": 276,
+        "inactive_attack": 0,
+        "external_defense": 81,
+        "internal_defense": 81,
+        "evasion": 65,
+        "accuracy_points": 65,
+        "accuracy_total": 165,
+        "coefficient_percent": 123.8,
+        "raw_hit": 341.688,
+        "damage_per_hit": 261,
+        "hit_probability_percent": 100,
+        "expected_damage_per_attack": 261.0,
+        "expected_dps": 217.5
+      },
+      {
+        "level": 150,
+        "pool": 994,
+        "vitality": 301,
+        "max_hp": 3010,
+        "active_attack": 337,
+        "inactive_attack": 0,
+        "external_defense": 99,
+        "internal_defense": 99,
+        "evasion": 79,
+        "accuracy_points": 79,
+        "accuracy_total": 179,
+        "coefficient_percent": 129.8,
+        "raw_hit": 437.426,
+        "damage_per_hit": 338,
+        "hit_probability_percent": 100,
+        "expected_damage_per_attack": 338.0,
+        "expected_dps": 281.6666666666667
+      }
+    ]
+  },
+  "tests": {
+    "pair_comparisons": [
+      {
+        "level": 1,
+        "a": "tl_con",
+        "b": "tl_con",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_con",
+        "b": "tl_quyen",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_con",
+        "b": "cb_bong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_con",
+        "b": "cb_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_con",
+        "b": "vd_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_con",
+        "b": "vd_khi",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_con",
+        "b": "nm_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_con",
+        "b": "nm_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_con",
+        "b": "nd_dao",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_con",
+        "b": "nd_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_quyen",
+        "b": "tl_quyen",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_quyen",
+        "b": "cb_bong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_quyen",
+        "b": "cb_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_quyen",
+        "b": "vd_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_quyen",
+        "b": "vd_khi",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_quyen",
+        "b": "nm_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_quyen",
+        "b": "nm_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_quyen",
+        "b": "nd_dao",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "tl_quyen",
+        "b": "nd_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_bong",
+        "b": "cb_bong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_bong",
+        "b": "cb_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_bong",
+        "b": "vd_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_bong",
+        "b": "vd_khi",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_bong",
+        "b": "nm_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_bong",
+        "b": "nm_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_bong",
+        "b": "nd_dao",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_bong",
+        "b": "nd_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_chuong",
+        "b": "cb_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_chuong",
+        "b": "vd_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_chuong",
+        "b": "vd_khi",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_chuong",
+        "b": "nm_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_chuong",
+        "b": "nm_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_chuong",
+        "b": "nd_dao",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "cb_chuong",
+        "b": "nd_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_kiem",
+        "b": "vd_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_kiem",
+        "b": "vd_khi",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_kiem",
+        "b": "nm_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_kiem",
+        "b": "nm_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_kiem",
+        "b": "nd_dao",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_kiem",
+        "b": "nd_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_khi",
+        "b": "vd_khi",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_khi",
+        "b": "nm_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_khi",
+        "b": "nm_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_khi",
+        "b": "nd_dao",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "vd_khi",
+        "b": "nd_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "nm_kiem",
+        "b": "nm_kiem",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "nm_kiem",
+        "b": "nm_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "nm_kiem",
+        "b": "nd_dao",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "nm_kiem",
+        "b": "nd_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "nm_chuong",
+        "b": "nm_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "nm_chuong",
+        "b": "nd_dao",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "nm_chuong",
+        "b": "nd_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "nd_dao",
+        "b": "nd_dao",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "nd_dao",
+        "b": "nd_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 1,
+        "a": "nd_chuong",
+        "b": "nd_chuong",
+        "dps_a": 20.0,
+        "dps_b": 20.0,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_con",
+        "b": "tl_con",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_con",
+        "b": "tl_quyen",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_con",
+        "b": "cb_bong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_con",
+        "b": "cb_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_con",
+        "b": "vd_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_con",
+        "b": "vd_khi",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_con",
+        "b": "nm_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_con",
+        "b": "nm_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_con",
+        "b": "nd_dao",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_con",
+        "b": "nd_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_quyen",
+        "b": "tl_quyen",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_quyen",
+        "b": "cb_bong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_quyen",
+        "b": "cb_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_quyen",
+        "b": "vd_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_quyen",
+        "b": "vd_khi",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_quyen",
+        "b": "nm_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_quyen",
+        "b": "nm_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_quyen",
+        "b": "nd_dao",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "tl_quyen",
+        "b": "nd_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_bong",
+        "b": "cb_bong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_bong",
+        "b": "cb_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_bong",
+        "b": "vd_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_bong",
+        "b": "vd_khi",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_bong",
+        "b": "nm_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_bong",
+        "b": "nm_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_bong",
+        "b": "nd_dao",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_bong",
+        "b": "nd_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_chuong",
+        "b": "cb_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_chuong",
+        "b": "vd_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_chuong",
+        "b": "vd_khi",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_chuong",
+        "b": "nm_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_chuong",
+        "b": "nm_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_chuong",
+        "b": "nd_dao",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "cb_chuong",
+        "b": "nd_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_kiem",
+        "b": "vd_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_kiem",
+        "b": "vd_khi",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_kiem",
+        "b": "nm_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_kiem",
+        "b": "nm_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_kiem",
+        "b": "nd_dao",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_kiem",
+        "b": "nd_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_khi",
+        "b": "vd_khi",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_khi",
+        "b": "nm_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_khi",
+        "b": "nm_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_khi",
+        "b": "nd_dao",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "vd_khi",
+        "b": "nd_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "nm_kiem",
+        "b": "nm_kiem",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "nm_kiem",
+        "b": "nm_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "nm_kiem",
+        "b": "nd_dao",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "nm_kiem",
+        "b": "nd_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "nm_chuong",
+        "b": "nm_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "nm_chuong",
+        "b": "nd_dao",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "nm_chuong",
+        "b": "nd_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "nd_dao",
+        "b": "nd_dao",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "nd_dao",
+        "b": "nd_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 30,
+        "a": "nd_chuong",
+        "b": "nd_chuong",
+        "dps_a": 59.166666666666664,
+        "dps_b": 59.166666666666664,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_con",
+        "b": "tl_con",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_con",
+        "b": "tl_quyen",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_con",
+        "b": "cb_bong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_con",
+        "b": "cb_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_con",
+        "b": "vd_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_con",
+        "b": "vd_khi",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_con",
+        "b": "nm_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_con",
+        "b": "nm_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_con",
+        "b": "nd_dao",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_con",
+        "b": "nd_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_quyen",
+        "b": "tl_quyen",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_quyen",
+        "b": "cb_bong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_quyen",
+        "b": "cb_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_quyen",
+        "b": "vd_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_quyen",
+        "b": "vd_khi",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_quyen",
+        "b": "nm_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_quyen",
+        "b": "nm_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_quyen",
+        "b": "nd_dao",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "tl_quyen",
+        "b": "nd_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_bong",
+        "b": "cb_bong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_bong",
+        "b": "cb_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_bong",
+        "b": "vd_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_bong",
+        "b": "vd_khi",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_bong",
+        "b": "nm_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_bong",
+        "b": "nm_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_bong",
+        "b": "nd_dao",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_bong",
+        "b": "nd_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_chuong",
+        "b": "cb_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_chuong",
+        "b": "vd_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_chuong",
+        "b": "vd_khi",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_chuong",
+        "b": "nm_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_chuong",
+        "b": "nm_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_chuong",
+        "b": "nd_dao",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "cb_chuong",
+        "b": "nd_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_kiem",
+        "b": "vd_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_kiem",
+        "b": "vd_khi",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_kiem",
+        "b": "nm_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_kiem",
+        "b": "nm_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_kiem",
+        "b": "nd_dao",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_kiem",
+        "b": "nd_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_khi",
+        "b": "vd_khi",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_khi",
+        "b": "nm_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_khi",
+        "b": "nm_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_khi",
+        "b": "nd_dao",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "vd_khi",
+        "b": "nd_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "nm_kiem",
+        "b": "nm_kiem",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "nm_kiem",
+        "b": "nm_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "nm_kiem",
+        "b": "nd_dao",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "nm_kiem",
+        "b": "nd_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "nm_chuong",
+        "b": "nm_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "nm_chuong",
+        "b": "nd_dao",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "nm_chuong",
+        "b": "nd_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "nd_dao",
+        "b": "nd_dao",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "nd_dao",
+        "b": "nd_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 60,
+        "a": "nd_chuong",
+        "b": "nd_chuong",
+        "dps_a": 105.83333333333333,
+        "dps_b": 105.83333333333333,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_con",
+        "b": "tl_con",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_con",
+        "b": "tl_quyen",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_con",
+        "b": "cb_bong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_con",
+        "b": "cb_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_con",
+        "b": "vd_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_con",
+        "b": "vd_khi",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_con",
+        "b": "nm_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_con",
+        "b": "nm_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_con",
+        "b": "nd_dao",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_con",
+        "b": "nd_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_quyen",
+        "b": "tl_quyen",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_quyen",
+        "b": "cb_bong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_quyen",
+        "b": "cb_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_quyen",
+        "b": "vd_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_quyen",
+        "b": "vd_khi",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_quyen",
+        "b": "nm_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_quyen",
+        "b": "nm_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_quyen",
+        "b": "nd_dao",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "tl_quyen",
+        "b": "nd_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_bong",
+        "b": "cb_bong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_bong",
+        "b": "cb_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_bong",
+        "b": "vd_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_bong",
+        "b": "vd_khi",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_bong",
+        "b": "nm_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_bong",
+        "b": "nm_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_bong",
+        "b": "nd_dao",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_bong",
+        "b": "nd_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_chuong",
+        "b": "cb_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_chuong",
+        "b": "vd_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_chuong",
+        "b": "vd_khi",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_chuong",
+        "b": "nm_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_chuong",
+        "b": "nm_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_chuong",
+        "b": "nd_dao",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "cb_chuong",
+        "b": "nd_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_kiem",
+        "b": "vd_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_kiem",
+        "b": "vd_khi",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_kiem",
+        "b": "nm_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_kiem",
+        "b": "nm_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_kiem",
+        "b": "nd_dao",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_kiem",
+        "b": "nd_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_khi",
+        "b": "vd_khi",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_khi",
+        "b": "nm_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_khi",
+        "b": "nm_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_khi",
+        "b": "nd_dao",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "vd_khi",
+        "b": "nd_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "nm_kiem",
+        "b": "nm_kiem",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "nm_kiem",
+        "b": "nm_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "nm_kiem",
+        "b": "nd_dao",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "nm_kiem",
+        "b": "nd_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "nm_chuong",
+        "b": "nm_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "nm_chuong",
+        "b": "nd_dao",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "nm_chuong",
+        "b": "nd_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "nd_dao",
+        "b": "nd_dao",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "nd_dao",
+        "b": "nd_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 90,
+        "a": "nd_chuong",
+        "b": "nd_chuong",
+        "dps_a": 158.33333333333334,
+        "dps_b": 158.33333333333334,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_con",
+        "b": "tl_con",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_con",
+        "b": "tl_quyen",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_con",
+        "b": "cb_bong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_con",
+        "b": "cb_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_con",
+        "b": "vd_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_con",
+        "b": "vd_khi",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_con",
+        "b": "nm_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_con",
+        "b": "nm_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_con",
+        "b": "nd_dao",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_con",
+        "b": "nd_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_quyen",
+        "b": "tl_quyen",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_quyen",
+        "b": "cb_bong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_quyen",
+        "b": "cb_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_quyen",
+        "b": "vd_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_quyen",
+        "b": "vd_khi",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_quyen",
+        "b": "nm_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_quyen",
+        "b": "nm_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_quyen",
+        "b": "nd_dao",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "tl_quyen",
+        "b": "nd_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_bong",
+        "b": "cb_bong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_bong",
+        "b": "cb_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_bong",
+        "b": "vd_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_bong",
+        "b": "vd_khi",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_bong",
+        "b": "nm_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_bong",
+        "b": "nm_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_bong",
+        "b": "nd_dao",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_bong",
+        "b": "nd_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_chuong",
+        "b": "cb_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_chuong",
+        "b": "vd_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_chuong",
+        "b": "vd_khi",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_chuong",
+        "b": "nm_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_chuong",
+        "b": "nm_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_chuong",
+        "b": "nd_dao",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "cb_chuong",
+        "b": "nd_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_kiem",
+        "b": "vd_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_kiem",
+        "b": "vd_khi",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_kiem",
+        "b": "nm_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_kiem",
+        "b": "nm_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_kiem",
+        "b": "nd_dao",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_kiem",
+        "b": "nd_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_khi",
+        "b": "vd_khi",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_khi",
+        "b": "nm_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_khi",
+        "b": "nm_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_khi",
+        "b": "nd_dao",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "vd_khi",
+        "b": "nd_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "nm_kiem",
+        "b": "nm_kiem",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "nm_kiem",
+        "b": "nm_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "nm_kiem",
+        "b": "nd_dao",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "nm_kiem",
+        "b": "nd_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "nm_chuong",
+        "b": "nm_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "nm_chuong",
+        "b": "nd_dao",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "nm_chuong",
+        "b": "nd_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "nd_dao",
+        "b": "nd_dao",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "nd_dao",
+        "b": "nd_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 120,
+        "a": "nd_chuong",
+        "b": "nd_chuong",
+        "dps_a": 217.5,
+        "dps_b": 217.5,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_con",
+        "b": "tl_con",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_con",
+        "b": "tl_quyen",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_con",
+        "b": "cb_bong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_con",
+        "b": "cb_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_con",
+        "b": "vd_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_con",
+        "b": "vd_khi",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_con",
+        "b": "nm_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_con",
+        "b": "nm_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_con",
+        "b": "nd_dao",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_con",
+        "b": "nd_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_quyen",
+        "b": "tl_quyen",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_quyen",
+        "b": "cb_bong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_quyen",
+        "b": "cb_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_quyen",
+        "b": "vd_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_quyen",
+        "b": "vd_khi",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_quyen",
+        "b": "nm_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_quyen",
+        "b": "nm_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_quyen",
+        "b": "nd_dao",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "tl_quyen",
+        "b": "nd_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_bong",
+        "b": "cb_bong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_bong",
+        "b": "cb_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_bong",
+        "b": "vd_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_bong",
+        "b": "vd_khi",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_bong",
+        "b": "nm_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_bong",
+        "b": "nm_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_bong",
+        "b": "nd_dao",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_bong",
+        "b": "nd_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_chuong",
+        "b": "cb_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_chuong",
+        "b": "vd_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_chuong",
+        "b": "vd_khi",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_chuong",
+        "b": "nm_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_chuong",
+        "b": "nm_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_chuong",
+        "b": "nd_dao",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "cb_chuong",
+        "b": "nd_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_kiem",
+        "b": "vd_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_kiem",
+        "b": "vd_khi",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_kiem",
+        "b": "nm_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_kiem",
+        "b": "nm_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_kiem",
+        "b": "nd_dao",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_kiem",
+        "b": "nd_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_khi",
+        "b": "vd_khi",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_khi",
+        "b": "nm_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_khi",
+        "b": "nm_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_khi",
+        "b": "nd_dao",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "vd_khi",
+        "b": "nd_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "nm_kiem",
+        "b": "nm_kiem",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "nm_kiem",
+        "b": "nm_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "nm_kiem",
+        "b": "nd_dao",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "nm_kiem",
+        "b": "nd_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "nm_chuong",
+        "b": "nm_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "nm_chuong",
+        "b": "nd_dao",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "nm_chuong",
+        "b": "nd_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "nd_dao",
+        "b": "nd_dao",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "nd_dao",
+        "b": "nd_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      },
+      {
+        "level": 150,
+        "a": "nd_chuong",
+        "b": "nd_chuong",
+        "dps_a": 281.6666666666667,
+        "dps_b": 281.6666666666667,
+        "difference": 0
+      }
+    ],
+    "pair_count": 330,
+    "zero_difference_count": 330,
+    "boundary_vectors": [
+      {
+        "description": "31 công; không thủ, không né",
+        "level": 1,
+        "attack": 31,
+        "defense": 0,
+        "accuracy": 100,
+        "evasion": 0,
+        "conditional_hit_damage": 31,
+        "hit_probability_percent": 100,
+        "expected_damage": 31.0,
+        "expected_dps": 25.833333333333332
+      },
+      {
+        "description": "31 công; 10 phòng",
+        "level": 1,
+        "attack": 31,
+        "defense": 10,
+        "accuracy": 100,
+        "evasion": 0,
+        "conditional_hit_damage": 21,
+        "hit_probability_percent": 100,
+        "expected_damage": 21.0,
+        "expected_dps": 17.5
+      },
+      {
+        "description": "31 công; 31 phòng",
+        "level": 1,
+        "attack": 31,
+        "defense": 31,
+        "accuracy": 100,
+        "evasion": 0,
+        "conditional_hit_damage": 0,
+        "hit_probability_percent": 100,
+        "expected_damage": 0.0,
+        "expected_dps": 0.0
+      },
+      {
+        "description": "31 công; 40 phòng",
+        "level": 1,
+        "attack": 31,
+        "defense": 40,
+        "accuracy": 100,
+        "evasion": 0,
+        "conditional_hit_damage": 0,
+        "hit_probability_percent": 100,
+        "expected_damage": 0.0,
+        "expected_dps": 0.0
+      },
+      {
+        "description": "Chính xác 120; thân pháp 100",
+        "level": 1,
+        "attack": 31,
+        "defense": 0,
+        "accuracy": 120,
+        "evasion": 100,
+        "conditional_hit_damage": 31,
+        "hit_probability_percent": 20,
+        "expected_damage": 6.2,
+        "expected_dps": 5.166666666666667
+      },
+      {
+        "description": "Chính xác 100; thân pháp 100",
+        "level": 1,
+        "attack": 31,
+        "defense": 0,
+        "accuracy": 100,
+        "evasion": 100,
+        "conditional_hit_damage": 31,
+        "hit_probability_percent": 0,
+        "expected_damage": 0.0,
+        "expected_dps": 0.0
+      },
+      {
+        "description": "Chính xác 160; thân pháp 20",
+        "level": 1,
+        "attack": 31,
+        "defense": 0,
+        "accuracy": 160,
+        "evasion": 20,
+        "conditional_hit_damage": 31,
+        "hit_probability_percent": 100,
+        "expected_damage": 31.0,
+        "expected_dps": 25.833333333333332
+      },
+      {
+        "description": "Cấp 150; 31 công; 10 phòng",
+        "level": 150,
+        "attack": 31,
+        "defense": 10,
+        "accuracy": 100,
+        "evasion": 0,
+        "conditional_hit_damage": 30,
+        "hit_probability_percent": 100,
+        "expected_damage": 30.0,
+        "expected_dps": 25.0
+      },
+      {
+        "description": "Cấp 30; làm tròn một lần",
+        "level": 30,
+        "attack": 35,
+        "defense": 10,
+        "accuracy": 100,
+        "evasion": 0,
+        "conditional_hit_damage": 27,
+        "hit_probability_percent": 100,
+        "expected_damage": 27.0,
+        "expected_dps": 22.5
+      }
+    ],
+    "monotonic_grid_checks": 60042,
+    "modifier_checks": {
+      "crit_150_percent_damage": 37,
+      "element_120_percent_damage": 27,
+      "amp_25_percent_block_5_damage": 21
+    },
+    "stationary_dummy": {
+      "starting_distance_u": 4,
+      "approach_speed_u_per_s": 3,
+      "timing": [
+        {
+          "id": "tl_con",
+          "approach_s": 0.9166666666666666,
+          "flight_s": 0.0,
+          "first_hit_s": 1.2666666666666666
+        },
+        {
+          "id": "tl_quyen",
+          "approach_s": 0.9166666666666666,
+          "flight_s": 0.0,
+          "first_hit_s": 1.2666666666666666
+        },
+        {
+          "id": "cb_bong",
+          "approach_s": 0.9166666666666666,
+          "flight_s": 0.0,
+          "first_hit_s": 1.2666666666666666
+        },
+        {
+          "id": "cb_chuong",
+          "approach_s": 0.0,
+          "flight_s": 0.4,
+          "first_hit_s": 0.85
+        },
+        {
+          "id": "vd_kiem",
+          "approach_s": 0.9166666666666666,
+          "flight_s": 0.0,
+          "first_hit_s": 1.2666666666666666
+        },
+        {
+          "id": "vd_khi",
+          "approach_s": 0.9166666666666666,
+          "flight_s": 0.0,
+          "first_hit_s": 1.2666666666666666
+        },
+        {
+          "id": "nm_kiem",
+          "approach_s": 0.0,
+          "flight_s": 0.4,
+          "first_hit_s": 0.85
+        },
+        {
+          "id": "nm_chuong",
+          "approach_s": 0.0,
+          "flight_s": 0.4,
+          "first_hit_s": 0.85
+        },
+        {
+          "id": "nd_dao",
+          "approach_s": 0.9166666666666666,
+          "flight_s": 0.0,
+          "first_hit_s": 1.2666666666666666
+        },
+        {
+          "id": "nd_chuong",
+          "approach_s": 0.0,
+          "flight_s": 0.4,
+          "first_hit_s": 0.85
+        }
+      ]
+    },
+    "limitations": "Không phải kết quả mô phỏng giao tranh hoặc thắng/thua. Chưa cân bằng thời gian tiếp cận, vị trí, skill, ngũ hành, AI và tổ đội; không gán lực chiến cứng."
+  }
+}
