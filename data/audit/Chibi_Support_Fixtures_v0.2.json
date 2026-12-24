@@ -1,0 +1,1150 @@
+{
+  "checks": [
+    {
+      "branch": "tl_con",
+      "level": 1,
+      "case": "shield create",
+      "actual": 38,
+      "expected": 38,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 1,
+      "case": "shield absorbs",
+      "actual": 340,
+      "expected": 340,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 30,
+      "case": "shield create",
+      "actual": 121,
+      "expected": 121,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 30,
+      "case": "shield absorbs",
+      "actual": 930,
+      "expected": 930,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 60,
+      "case": "shield create",
+      "actual": 224,
+      "expected": 224,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 60,
+      "case": "shield absorbs",
+      "actual": 1540,
+      "expected": 1540,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 90,
+      "case": "shield create",
+      "actual": 349,
+      "expected": 349,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 90,
+      "case": "shield absorbs",
+      "actual": 2160,
+      "expected": 2160,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 120,
+      "case": "shield create",
+      "actual": 519,
+      "expected": 519,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 120,
+      "case": "shield absorbs",
+      "actual": 2770,
+      "expected": 2770,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 150,
+      "case": "shield create",
+      "actual": 729,
+      "expected": 729,
+      "pass": true
+    },
+    {
+      "branch": "tl_con",
+      "level": 150,
+      "case": "shield absorbs",
+      "actual": 3380,
+      "expected": 3380,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 1,
+      "case": "first damage reduction",
+      "actual": 5.18,
+      "expected": 5.18,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 1,
+      "case": "guard reduction",
+      "actual": 5.18,
+      "expected": 5.18,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 30,
+      "case": "first damage reduction",
+      "actual": 6.2633600000000005,
+      "expected": 6.2633600000000005,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 30,
+      "case": "guard reduction",
+      "actual": 10.960880000000001,
+      "expected": 10.960880000000001,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 60,
+      "case": "first damage reduction",
+      "actual": 7.445880000000001,
+      "expected": 7.445880000000001,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 60,
+      "case": "guard reduction",
+      "actual": 13.23712,
+      "expected": 13.23712,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 90,
+      "case": "first damage reduction",
+      "actual": 8.7172,
+      "expected": 8.7172,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 90,
+      "case": "guard reduction",
+      "actual": 15.69096,
+      "expected": 15.69096,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 120,
+      "case": "first damage reduction",
+      "actual": 10.07732,
+      "expected": 10.07732,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 120,
+      "case": "guard reduction",
+      "actual": 18.322400000000002,
+      "expected": 18.322400000000002,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 150,
+      "case": "first damage reduction",
+      "actual": 11.526240000000001,
+      "expected": 11.526240000000001,
+      "pass": true
+    },
+    {
+      "branch": "tl_quyen",
+      "level": 150,
+      "case": "guard reduction",
+      "actual": 21.13144,
+      "expected": 21.13144,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 1,
+      "case": "base rate",
+      "actual": 1.05,
+      "expected": 1.05,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 1,
+      "case": "flow rate",
+      "actual": 1.05,
+      "expected": 1.05,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 30,
+      "case": "base rate",
+      "actual": 1.06348,
+      "expected": 1.06348,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 30,
+      "case": "flow rate",
+      "actual": 1.11638,
+      "expected": 1.11638,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 60,
+      "case": "base rate",
+      "actual": 1.07826,
+      "expected": 1.07826,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 60,
+      "case": "flow rate",
+      "actual": 1.14534,
+      "expected": 1.14534,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 90,
+      "case": "base rate",
+      "actual": 1.09424,
+      "expected": 1.09424,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 90,
+      "case": "flow rate",
+      "actual": 1.1766999999999999,
+      "expected": 1.1766999999999999,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 120,
+      "case": "base rate",
+      "actual": 1.11142,
+      "expected": 1.11142,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 120,
+      "case": "flow rate",
+      "actual": 1.28474,
+      "expected": 1.28474,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 150,
+      "case": "base rate",
+      "actual": 1.1298,
+      "expected": 1.1298,
+      "pass": true
+    },
+    {
+      "branch": "cb_bong",
+      "level": 150,
+      "case": "flow rate",
+      "actual": 1.33748,
+      "expected": 1.33748,
+      "pass": true
+    },
+    {
+      "branch": "cb_chuong",
+      "level": 1,
+      "case": "safe attack buff",
+      "actual": 44.5875,
+      "expected": 44.5875,
+      "pass": true
+    },
+    {
+      "branch": "cb_chuong",
+      "level": 30,
+      "case": "safe attack buff",
+      "actual": 123.84959999999998,
+      "expected": 123.84959999999998,
+      "pass": true
+    },
+    {
+      "branch": "cb_chuong",
+      "level": 60,
+      "case": "safe attack buff",
+      "actual": 209.39415,
+      "expected": 209.39415,
+      "pass": true
+    },
+    {
+      "branch": "cb_chuong",
+      "level": 90,
+      "case": "safe attack buff",
+      "actual": 298.285,
+      "expected": 298.285,
+      "pass": true
+    },
+    {
+      "branch": "cb_chuong",
+      "level": 120,
+      "case": "safe attack buff",
+      "actual": 390.85515000000004,
+      "expected": 390.85515000000004,
+      "pass": true
+    },
+    {
+      "branch": "cb_chuong",
+      "level": 120,
+      "case": "full safe buff",
+      "actual": 416.6984,
+      "expected": 416.6984,
+      "pass": true
+    },
+    {
+      "branch": "cb_chuong",
+      "level": 150,
+      "case": "safe attack buff",
+      "actual": 486.2429,
+      "expected": 486.2429,
+      "pass": true
+    },
+    {
+      "branch": "cb_chuong",
+      "level": 150,
+      "case": "full safe buff",
+      "actual": 525.86435,
+      "expected": 525.86435,
+      "pass": true
+    },
+    {
+      "branch": "vd_kiem",
+      "level": 1,
+      "case": "basic evasion changes real hit roll",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "vd_kiem",
+      "level": 1,
+      "case": "early active excluded from passive evasion",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "vd_kiem",
+      "level": 30,
+      "case": "basic evasion changes real hit roll",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "vd_kiem",
+      "level": 30,
+      "case": "early active excluded from passive evasion",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "vd_kiem",
+      "level": 60,
+      "case": "basic evasion changes real hit roll",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "vd_kiem",
+      "level": 90,
+      "case": "basic evasion changes real hit roll",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "vd_kiem",
+      "level": 120,
+      "case": "basic evasion changes real hit roll",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "vd_kiem",
+      "level": 150,
+      "case": "basic evasion changes real hit roll",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 1,
+      "case": "first active reduction",
+      "actual": 7.0,
+      "expected": 7.0,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 1,
+      "case": "normal excluded from support",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 1,
+      "case": "flow extra reduction",
+      "actual": 7.0,
+      "expected": 7.0,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 30,
+      "case": "first active reduction",
+      "actual": 8.464,
+      "expected": 8.464,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 30,
+      "case": "normal excluded from support",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 30,
+      "case": "flow extra reduction",
+      "actual": 14.812000000000001,
+      "expected": 14.812000000000001,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 60,
+      "case": "first active reduction",
+      "actual": 10.062000000000001,
+      "expected": 10.062000000000001,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 60,
+      "case": "normal excluded from support",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 60,
+      "case": "flow extra reduction",
+      "actual": 17.888,
+      "expected": 17.888,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 90,
+      "case": "first active reduction",
+      "actual": 11.78,
+      "expected": 11.78,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 90,
+      "case": "normal excluded from support",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 90,
+      "case": "flow extra reduction",
+      "actual": 21.204,
+      "expected": 21.204,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 120,
+      "case": "first active reduction",
+      "actual": 13.618,
+      "expected": 13.618,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 120,
+      "case": "normal excluded from support",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 120,
+      "case": "flow extra reduction",
+      "actual": 24.759999999999998,
+      "expected": 24.759999999999998,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 150,
+      "case": "first active reduction",
+      "actual": 15.576,
+      "expected": 15.576,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 150,
+      "case": "normal excluded from support",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "branch": "vd_khi",
+      "level": 150,
+      "case": "flow extra reduction",
+      "actual": 28.556,
+      "expected": 28.556,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 1,
+      "case": "cleanse hard control first",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 1,
+      "case": "auto reaction begins cooldown",
+      "actual": 12000,
+      "expected": 12000,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 30,
+      "case": "cleanse hard control first",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 30,
+      "case": "auto reaction begins cooldown",
+      "actual": 12000,
+      "expected": 12000,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 60,
+      "case": "cleanse hard control first",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 60,
+      "case": "auto reaction begins cooldown",
+      "actual": 12000,
+      "expected": 12000,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 90,
+      "case": "cleanse hard control first",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 90,
+      "case": "auto reaction begins cooldown",
+      "actual": 12000,
+      "expected": 12000,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 90,
+      "case": "same kind resistance",
+      "actual": 17.669999999999998,
+      "expected": 17.669999999999998,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 120,
+      "case": "cleanse hard control first",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 120,
+      "case": "auto reaction begins cooldown",
+      "actual": 12000,
+      "expected": 12000,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 120,
+      "case": "same kind resistance",
+      "actual": 22.284,
+      "expected": 22.284,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 150,
+      "case": "cleanse hard control first",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 150,
+      "case": "auto reaction begins cooldown",
+      "actual": 12000,
+      "expected": 12000,
+      "pass": true
+    },
+    {
+      "branch": "nm_kiem",
+      "level": 150,
+      "case": "same kind resistance",
+      "actual": 25.96,
+      "expected": 25.96,
+      "pass": true
+    },
+    {
+      "branch": "nm_chuong",
+      "level": 1,
+      "case": "direct healing",
+      "actual": 27,
+      "expected": 27,
+      "pass": true
+    },
+    {
+      "branch": "nm_chuong",
+      "level": 30,
+      "case": "direct healing",
+      "actual": 84,
+      "expected": 84,
+      "pass": true
+    },
+    {
+      "branch": "nm_chuong",
+      "level": 60,
+      "case": "direct healing",
+      "actual": 155,
+      "expected": 155,
+      "pass": true
+    },
+    {
+      "branch": "nm_chuong",
+      "level": 60,
+      "case": "HoT total snapshot",
+      "actual": 45,
+      "expected": 45,
+      "pass": true
+    },
+    {
+      "branch": "nm_chuong",
+      "level": 90,
+      "case": "direct healing",
+      "actual": 242,
+      "expected": 242,
+      "pass": true
+    },
+    {
+      "branch": "nm_chuong",
+      "level": 90,
+      "case": "HoT total snapshot",
+      "actual": 84,
+      "expected": 84,
+      "pass": true
+    },
+    {
+      "branch": "nm_chuong",
+      "level": 120,
+      "case": "direct healing",
+      "actual": 348,
+      "expected": 348,
+      "pass": true
+    },
+    {
+      "branch": "nm_chuong",
+      "level": 120,
+      "case": "HoT total snapshot",
+      "actual": 139,
+      "expected": 139,
+      "pass": true
+    },
+    {
+      "branch": "nm_chuong",
+      "level": 150,
+      "case": "direct healing",
+      "actual": 486,
+      "expected": 486,
+      "pass": true
+    },
+    {
+      "branch": "nm_chuong",
+      "level": 150,
+      "case": "HoT total snapshot",
+      "actual": 211,
+      "expected": 211,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 1,
+      "case": "poison snapshot total",
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 1,
+      "case": "partition ticks preserves total",
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 1,
+      "case": "poison stack cap",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 1,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 30,
+      "case": "poison snapshot total",
+      "actual": 19,
+      "expected": 19,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 30,
+      "case": "partition ticks preserves total",
+      "actual": 19,
+      "expected": 19,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 30,
+      "case": "poison stack cap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 30,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 60,
+      "case": "poison snapshot total",
+      "actual": 45,
+      "expected": 45,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 60,
+      "case": "partition ticks preserves total",
+      "actual": 45,
+      "expected": 45,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 60,
+      "case": "poison stack cap",
+      "actual": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 60,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 90,
+      "case": "poison snapshot total",
+      "actual": 72,
+      "expected": 72,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 90,
+      "case": "partition ticks preserves total",
+      "actual": 72,
+      "expected": 72,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 90,
+      "case": "poison stack cap",
+      "actual": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 90,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 120,
+      "case": "poison snapshot total",
+      "actual": 126,
+      "expected": 126,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 120,
+      "case": "partition ticks preserves total",
+      "actual": 126,
+      "expected": 126,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 120,
+      "case": "poison stack cap",
+      "actual": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 120,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 150,
+      "case": "poison snapshot total",
+      "actual": 184,
+      "expected": 184,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 150,
+      "case": "partition ticks preserves total",
+      "actual": 184,
+      "expected": 184,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 150,
+      "case": "poison stack cap",
+      "actual": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "branch": "nd_dao",
+      "level": 150,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 1,
+      "case": "poison snapshot total",
+      "actual": 24,
+      "expected": 24,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 1,
+      "case": "partition ticks preserves total",
+      "actual": 24,
+      "expected": 24,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 1,
+      "case": "poison stack cap",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 1,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 30,
+      "case": "poison snapshot total",
+      "actual": 77,
+      "expected": 77,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 30,
+      "case": "partition ticks preserves total",
+      "actual": 77,
+      "expected": 77,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 30,
+      "case": "poison stack cap",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 30,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 60,
+      "case": "poison snapshot total",
+      "actual": 186,
+      "expected": 186,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 60,
+      "case": "partition ticks preserves total",
+      "actual": 186,
+      "expected": 186,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 60,
+      "case": "poison stack cap",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 60,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 90,
+      "case": "poison snapshot total",
+      "actual": 354,
+      "expected": 354,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 90,
+      "case": "partition ticks preserves total",
+      "actual": 354,
+      "expected": 354,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 90,
+      "case": "poison stack cap",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 90,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 120,
+      "case": "poison snapshot total",
+      "actual": 514,
+      "expected": 514,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 120,
+      "case": "partition ticks preserves total",
+      "actual": 514,
+      "expected": 514,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 120,
+      "case": "poison stack cap",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 120,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 150,
+      "case": "poison snapshot total",
+      "actual": 824,
+      "expected": 824,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 150,
+      "case": "partition ticks preserves total",
+      "actual": 824,
+      "expected": 824,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 150,
+      "case": "poison stack cap",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "branch": "nd_chuong",
+      "level": 150,
+      "case": "full poison resistance",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    }
+  ],
+  "total": 143,
+  "failures": 0
+}

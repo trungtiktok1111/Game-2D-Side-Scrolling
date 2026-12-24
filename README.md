@@ -4,6 +4,8 @@ Dự án game thẻ bài võ hiệp, góc nhìn ngang side-scrolling và chiến
 
 ## Hồ sơ hiện hành
 
+**Cập nhật v0.19 — 24/12/2026:** Đã hiệu chỉnh mô hình cân bằng, chưa khóa hệ số sản xuất. [Phụ lục hồ sơ v0.19](docs/game-design/Ho_so_game_vo_hiep_Chibi_2D_v0.19.md) · [Báo cáo hiệu chỉnh v0.2](docs/game-design/Bao_cao_hieu_chinh_can_bang_Chibi_v0.2.md) · [Cổng duyệt](data/audit/Chibi_Combat_Release_Gate_v0.2.json).
+
 | Tài liệu | Phiên bản | Trạng thái |
 | --- | --- | --- |
 | [Hồ sơ thiết kế game](docs/game-design/Ho_so_game_vo_hiep_Chibi_2D_v0.18.docx) | v0.18 | Quyết định đã chốt và kế hoạch |
@@ -45,11 +47,18 @@ Dự án game thẻ bài võ hiệp, góc nhìn ngang side-scrolling và chiến
 - Công/thủ và Chính xác/Thân pháp đối kháng trực tiếp. Có thể miễn sát thương hoặc né hoàn toàn.
 - 6 tầng võ công ở cấp 1, 30, 60, 90, 120, 150.
 
+## Cân bằng v0.2
+
+- [Hệ số ứng viên](data/combat/Chibi_Combat_Balance_Profile_v0.2.json) và [dữ liệu đã giải hệ số](data/combat/Chibi_Combat_Resolved_v0.2.json) (không áp dụng profile lần thứ hai).
+- [Audit đối chứng](data/audit/Chibi_Combat_Balance_Audit_v0.2.json), [cấp trung gian/trung lập](data/audit/Chibi_Intermediate_Neutral_Audit_v0.2.json), [sàng lọc đội độc](data/audit/Chibi_Poison_Formation_Audit_v0.2.json), [xác nhận đội độc](data/audit/Chibi_Poison_Formation_Confirmation_v0.2.json), [fixture bổ trợ](data/audit/Chibi_Support_Fixtures_v0.2.json).
+- [Simulator v0.2](tools/combat_simulator_v02.py), [audit tái lập](tools/audit_balance_v02.py), [cổng duyệt fail-closed](tools/check_balance_release_v02.py).
+- 13.464 trận đối chứng; 8.910 trận mở rộng; 2.070 trận kiểm đội độc; 342 fixture. Cổng phát hành **BLOCKED**: bộc phát, một số vị trí đội hình, chẩn đoán trung lập, chưa tích hợp runtime và chưa duyệt hệ số.
+
 ## Việc tiếp theo
 
-1. Kiểm định độc lập từng võ công/tầng, hình học, trạng thái và thứ tự event của mô hình v0.1.
-2. Hiệu chỉnh thử v0.2 trên bản sao hệ số: thời lượng giao tranh, sát thương bộc phát, độc, bảo hộ, hồi máu và ngưỡng kháng. Giữ 7 thuộc tính, 100 điểm tự do, +6 mỗi cấp và 10 HP/Sinh khí.
-3. Chạy lại 1v1/5v5 với nhiều seed, hoán vị vị trí, nhiều build; chỉ cập nhật hệ số chính sau khi duyệt.
-4. Hoàn thiện lực chiến, hiệp khách thẻ bài, trang bị và gameplay thực.
+1. Giải quyết các trường hợp còn lệch và thử nghiệm gameplay thật; không phá khả năng miễn/né 100%.
+2. Chỉ khóa profile sau khi cổng duyệt hợp lệ và chủ dự án duyệt.
+3. Hoàn thiện lực chiến, hiệp khách thẻ bài, trang bị và gameplay thực; kiểm nghiệm tích hợp.
+
 
 Đã có chương trình mô phỏng nghiên cứu, chưa có game chạy hoặc gameplay hoàn chỉnh. Chạy audit tích hợp: `python tools/run_balance_audit.py --data-dir data/combat --out-dir audit-output`. Dùng `--quick` để thử nhanh. Cả hai báo cáo không phải chứng nhận cân bằng cuối. Chạy kiểm toán số học: `python tools/validate_active_attacks.py --active data/combat/Chibi_Active_Attacks_v0.1.json --basic data/combat/Chibi_Basic_Attacks_v0.2.json`. Kiểm toán bổ trợ: `python tools/validate_support_skills.py data/combat/Chibi_Support_Skills_v0.1.json data/combat/Chibi_Basic_Attacks_v0.2.json`. Kiểm toán preset: `python tools/validate_potential_presets.py --data-dir data/combat`. Kiểm toán Ngũ Hành: `python tools/validate_five_elements.py --data-dir data/combat`. Kiểm toán AI: `python tools/validate_combat_ai.py --data-dir data/combat`. README trỏ đến tài liệu hiện hành; các bản trước được giữ trong Library hoặc lịch sử Git.

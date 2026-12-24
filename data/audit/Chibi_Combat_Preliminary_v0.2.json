@@ -1,0 +1,185 @@
+{
+  "schema_version": "0.2-candidate",
+  "status": "research_candidate_not_approved",
+  "basic_interval_s": {
+    "tl_con": 1.4836,
+    "tl_quyen": 1.6094,
+    "cb_bong": 1.4425,
+    "cb_chuong": 1.4111,
+    "vd_kiem": 1.6051,
+    "vd_khi": 1.4155,
+    "nm_kiem": 1.4244,
+    "nm_chuong": 1.4603,
+    "nd_dao": 1.667,
+    "nd_chuong": 1.5061
+  },
+  "active_scale": {
+    "tl_con": [
+      0.838543,
+      0.789957,
+      0.721122,
+      0.753759,
+      0.703707,
+      0.626558
+    ],
+    "tl_quyen": [
+      1.121793,
+      0.935169,
+      0.831581,
+      0.797115,
+      0.636639,
+      0.523863
+    ],
+    "cb_bong": [
+      0.863849,
+      0.873077,
+      0.820488,
+      0.773221,
+      0.644646,
+      0.656338
+    ],
+    "cb_chuong": [
+      0.714781,
+      0.769569,
+      0.754061,
+      0.947068,
+      0.775291,
+      0.833603
+    ],
+    "vd_kiem": [
+      1.350903,
+      1.061964,
+      0.673834,
+      0.688812,
+      0.672925,
+      0.627127
+    ],
+    "vd_khi": [
+      0.875404,
+      0.757099,
+      0.91005,
+      0.843865,
+      0.775239,
+      0.719684
+    ],
+    "nm_kiem": [
+      0.978625,
+      0.864379,
+      0.751701,
+      0.806078,
+      0.817166,
+      0.690385
+    ],
+    "nm_chuong": [
+      0.958213,
+      0.850748,
+      0.68596,
+      0.780377,
+      0.658583,
+      0.590136
+    ],
+    "nd_dao": [
+      1.103838,
+      0.848579,
+      0.637774,
+      0.611884,
+      0.589124,
+      0.549547
+    ],
+    "nd_chuong": [
+      0.576323,
+      0.602132,
+      0.657109,
+      0.784827,
+      0.746066,
+      0.791411
+    ]
+  },
+  "support_scale": {
+    "tl_con": 1.05,
+    "tl_quyen": 0.74,
+    "cb_bong": 1,
+    "cb_chuong": 1.25,
+    "vd_kiem": 0.65,
+    "vd_khi": 1,
+    "nm_kiem": 1,
+    "nm_chuong": 0.62,
+    "nd_dao": 0.9,
+    "nd_chuong": 1.6
+  },
+  "active_damage_keys": [
+    "coef",
+    "side_coef",
+    "fallback_coef",
+    "fallback_per_missing",
+    "fallback_cap"
+  ],
+  "support_fields": {
+    "tl_con": [
+      "target_hp_pct",
+      "caster_atk_pct"
+    ],
+    "tl_quyen": [
+      "base_reduce_pp",
+      "guard_reduce_pp",
+      "heavy_reduce_pp",
+      "crowd_reduce_pp",
+      "low_reduce_pp",
+      "extreme_reduce_pp"
+    ],
+    "cb_bong": [
+      "base_speed_pp",
+      "flow_speed_pp",
+      "recover_speed_pp"
+    ],
+    "cb_chuong": [
+      "base_inner_buff_pct",
+      "full_inner_extra_pct"
+    ],
+    "vd_kiem": [
+      "base_evasion_pp",
+      "flow_evasion_pp",
+      "low_evasion_pp"
+    ],
+    "vd_khi": [
+      "base_skill_reduce_pp",
+      "flow_reduce_pp",
+      "heavy_reduce_pp",
+      "multi_reduce_pp",
+      "extreme_reduce_pp"
+    ],
+    "nm_kiem": [
+      "same_kind_resist_pp"
+    ],
+    "nm_chuong": [
+      "target_hp_pct",
+      "caster_atk_pct",
+      "hot_hp_pct",
+      "hot_atk_pct",
+      "reserve_hp_pct",
+      "reserve_atk_pct"
+    ],
+    "nd_dao": [
+      "per_tick_atk_pct"
+    ],
+    "nd_chuong": [
+      "per_tick_atk_pct"
+    ]
+  },
+  "rules": {
+    "core_unchanged": true,
+    "active_overlay": "Multiply listed coefficient fields of each tier once; preserve event topology, range, cooldown, cast lock and status effects. Scale(L) from master once after overlay.",
+    "basic_overlay": "Scale interval and both phases proportionally; base hit 100%, growth and range unchanged.",
+    "support_overlay": "Multiply listed values once, preserve duration, activation, caps and special effects.",
+    "approval": "Candidate, not final production profile."
+  },
+  "base_source_sha256": {
+    "Combat_Stats_Master_v1.1.json": "840cb0b4b5f80863bd314e11934dd5c1145accbeb517631113de75ae738e2351",
+    "Chibi_Basic_Attacks_v0.2.json": "5bcf7576c165e3c9a017741cb111fc4d1eeeb31cc7a908841d9a1daee08757e3",
+    "Chibi_Active_Attacks_v0.1.json": "42fd9db34212cfb9a68aad4d3d0961f4150b8bfb18e35917a9ca5f8e8e891ddb",
+    "Chibi_Support_Skills_v0.1.json": "6cccb4d85be576cef8e243863a44a7b478969a587cd99eaa5d16e80efc8db4d7",
+    "Chibi_Potential_Presets_v0.1.json": "a4319d7ffc9ad4d103b5793b4fa0582fcd4fbe10b8dcafe28a9d6c62ed648184",
+    "Chibi_Five_Elements_v0.1.json": "4e4b1fbb645966166381c00810222a7f78471bdcd619d9935e00838397e7cebc",
+    "Chibi_Combat_AI_v0.1.json": "f60602b4b52774c1211dd0960b5a0cf0b430fec05d84a725e95aab41f0fdc41b"
+  }
+}

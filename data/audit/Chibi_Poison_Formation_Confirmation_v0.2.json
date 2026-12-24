@@ -1,0 +1,38 @@
+{
+  "seeds": [
+    2401,
+    2402,
+    2403,
+    2404,
+    2405,
+    2406
+  ],
+  "result": {
+    "original": {
+      "roster": [
+        "nd_dao",
+        "nd_chuong",
+        "nd_dao",
+        "nm_chuong",
+        "tl_con"
+      ],
+      "n": 180,
+      "wins": 45,
+      "draws": 0,
+      "score_pct": 25.0
+    },
+    "selected": {
+      "roster": [
+        "nm_chuong",
+        "nd_dao",
+        "nd_chuong",
+        "tl_con",
+        "nd_dao"
+      ],
+      "n": 180,
+      "wins": 85,
+      "draws": 0,
+      "score_pct": 47.22
+    }
+  }
+}

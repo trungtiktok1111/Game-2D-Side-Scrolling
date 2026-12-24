@@ -1,0 +1,2905 @@
+{
+  "schema_version": "0.2-resolved",
+  "status": "research_candidate_not_approved",
+  "source_sha256": {
+    "Combat_Stats_Master_v1.1.json": "840cb0b4b5f80863bd314e11934dd5c1145accbeb517631113de75ae738e2351",
+    "Chibi_Basic_Attacks_v0.2.json": "5bcf7576c165e3c9a017741cb111fc4d1eeeb31cc7a908841d9a1daee08757e3",
+    "Chibi_Active_Attacks_v0.1.json": "42fd9db34212cfb9a68aad4d3d0961f4150b8bfb18e35917a9ca5f8e8e891ddb",
+    "Chibi_Support_Skills_v0.1.json": "6cccb4d85be576cef8e243863a44a7b478969a587cd99eaa5d16e80efc8db4d7",
+    "Chibi_Potential_Presets_v0.1.json": "a4319d7ffc9ad4d103b5793b4fa0582fcd4fbe10b8dcafe28a9d6c62ed648184",
+    "Chibi_Five_Elements_v0.1.json": "4e4b1fbb645966166381c00810222a7f78471bdcd619d9935e00838397e7cebc",
+    "Chibi_Combat_AI_v0.1.json": "f60602b4b52774c1211dd0960b5a0cf0b430fec05d84a725e95aab41f0fdc41b"
+  },
+  "profile_sha256": "75e93813c3cfebc9e84818ef8f1f5b6c9845babdce8fc016d63a879d4fe142e2",
+  "usage": "Fully resolved coefficients. DO NOT apply overlay again. Level growth applied in combat exactly once. Other combat data from source unchanged.",
+  "basic": [
+    {
+      "id": "tl_con",
+      "branch": "Thiếu Lâm Côn",
+      "element": "Kim",
+      "attack_name": "Vi Đà Côn",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.4836,
+      "windup_s": 0.432717,
+      "recovery_s": 1.050883,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Vung/thúc côn",
+      "passive_dependency": null
+    },
+    {
+      "id": "tl_quyen",
+      "branch": "Thiếu Lâm Quyền",
+      "element": "Kim",
+      "attack_name": "Phục Hổ Quyền",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.6094,
+      "windup_s": 0.469408,
+      "recovery_s": 1.139992,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Tung quyền, nội kình tại chạm",
+      "passive_dependency": null
+    },
+    {
+      "id": "cb_bong",
+      "branch": "Cái Bang Bổng",
+      "element": "Hỏa",
+      "attack_name": "Du Long Bổng",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.4425,
+      "windup_s": 0.420729,
+      "recovery_s": 1.021771,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Quét/thúc bổng",
+      "passive_dependency": null
+    },
+    {
+      "id": "cb_chuong",
+      "branch": "Cái Bang Chưởng",
+      "element": "Hỏa",
+      "attack_name": "Hỏa Long Chưởng",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "range_type": "ranged",
+      "range_vi": "Xa",
+      "range_u": 4,
+      "base_interval_s": 1.4111,
+      "windup_s": 0.529163,
+      "recovery_s": 0.881938,
+      "projectile_speed_u_per_s": 10,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Luồng Hỏa chưởng",
+      "passive_dependency": null
+    },
+    {
+      "id": "vd_kiem",
+      "branch": "Võ Đang Kiếm",
+      "element": "Thổ",
+      "attack_name": "Tùng Phong Kiếm",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.6051,
+      "windup_s": 0.468154,
+      "recovery_s": 1.136946,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Chém/đâm kiếm",
+      "passive_dependency": null
+    },
+    {
+      "id": "vd_khi",
+      "branch": "Võ Đang Khí",
+      "element": "Thổ",
+      "attack_name": "Vân Thủy Miên Chưởng",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "range_type": "ranged",
+      "range_vi": "Xa",
+      "range_u": 4,
+      "base_interval_s": 1.4155,
+      "windup_s": 0.530813,
+      "recovery_s": 0.884688,
+      "projectile_speed_u_per_s": 10,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Luồng chưởng lực nội công phóng xa",
+      "passive_dependency": null
+    },
+    {
+      "id": "nm_kiem",
+      "branch": "Nga Mi Kiếm",
+      "element": "Thủy",
+      "attack_name": "Lạc Hoa Phi Kiếm",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "range_type": "ranged",
+      "range_vi": "Xa",
+      "range_u": 4,
+      "base_interval_s": 1.4244,
+      "windup_s": 0.53415,
+      "recovery_s": 0.89025,
+      "projectile_speed_u_per_s": 10,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Kiếm ảnh lao tới địch",
+      "passive_dependency": null
+    },
+    {
+      "id": "nm_chuong",
+      "branch": "Nga Mi Chưởng",
+      "element": "Thủy",
+      "attack_name": "Lưu Ly Phi Chưởng",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "range_type": "ranged",
+      "range_vi": "Xa",
+      "range_u": 4,
+      "base_interval_s": 1.4603,
+      "windup_s": 0.547613,
+      "recovery_s": 0.912687,
+      "projectile_speed_u_per_s": 10,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Chưởng quang xanh lam",
+      "passive_dependency": null
+    },
+    {
+      "id": "nd_dao",
+      "branch": "Ngũ Độc Đao",
+      "element": "Mộc",
+      "attack_name": "Huyết Xà Đao",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "range_type": "melee",
+      "range_vi": "Gần",
+      "range_u": 1.25,
+      "base_interval_s": 1.667,
+      "windup_s": 0.486208,
+      "recovery_s": 1.180792,
+      "projectile_speed_u_per_s": null,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Chém đao",
+      "passive_dependency": "Bách Độc Hộ Thể"
+    },
+    {
+      "id": "nd_chuong",
+      "branch": "Ngũ Độc Chưởng",
+      "element": "Mộc",
+      "attack_name": "Hắc Phong Độc Chưởng",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "range_type": "ranged",
+      "range_vi": "Xa",
+      "range_u": 4,
+      "base_interval_s": 1.5061,
+      "windup_s": 0.564787,
+      "recovery_s": 0.941312,
+      "projectile_speed_u_per_s": 10,
+      "hit_count": 1,
+      "max_targets": 1,
+      "base_hit_coefficient_percent": 100,
+      "coefficient_growth_percentage_points_per_level": 0.2,
+      "animation": "Luồng độc chưởng",
+      "passive_dependency": "Vạn Độc Bất Xâm"
+    }
+  ],
+  "active": [
+    {
+      "id": "tl_con",
+      "branch": "Thiếu Lâm Côn",
+      "element": "Kim",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "basic_range": "melee",
+      "skill": "Phạn Âm Phục Ma Côn",
+      "range_type": "ranged",
+      "range_u": 5,
+      "cast_lock_s": 1.2,
+      "cooldown_s": 12,
+      "projectile_speed_u_s": 12,
+      "poison_trigger_once_per_target": false,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 192.86489,
+              "time_s": 0.35,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 236.9871,
+              "time_s": 0.35,
+              "side_coef": 69.516216,
+              "cap": 3,
+              "radius_u": 0.95,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 219.94221,
+              "time_s": 0.35,
+              "side_coef": 63.458736,
+              "cap": 3,
+              "radius_u": 0.95,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 68.50659,
+              "time_s": 0.25,
+              "side_coef": 28.84488,
+              "cap": 3,
+              "radius_u": 1.0,
+              "after": "prev_arrival",
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 233.66529,
+              "time_s": 0.35,
+              "side_coef": 69.345828,
+              "cap": 3,
+              "radius_u": 0.95,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 79.144695,
+              "time_s": 0.25,
+              "side_coef": 33.165396,
+              "cap": 3,
+              "radius_u": 1,
+              "after": "prev_arrival",
+              "id": 2
+            },
+            {
+              "mode": "rear",
+              "coef": 113.06385,
+              "time_s": 0.22,
+              "fallback_coef": 64.069515,
+              "after": "prev_arrival",
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 221.667705,
+              "time_s": 0.35,
+              "side_coef": 67.555872,
+              "cap": 3,
+              "radius_u": 1,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 77.40777,
+              "time_s": 0.25,
+              "side_coef": 33.777936,
+              "cap": 3,
+              "radius_u": 1.1,
+              "after": "prev_arrival",
+              "id": 2
+            },
+            {
+              "mode": "rear",
+              "coef": 109.074585,
+              "time_s": 0.22,
+              "fallback_coef": 63.33363,
+              "after": "prev_arrival",
+              "id": 3
+            },
+            {
+              "mode": "between",
+              "coef": 63.33363,
+              "time_s": 0.18,
+              "cap": 3,
+              "fallback_coef": 52.778025,
+              "width_u": 0.65,
+              "after": "prev_arrival",
+              "id": 4
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 200.49856,
+              "time_s": 0.35,
+              "side_coef": 62.6558,
+              "cap": 3,
+              "radius_u": 1,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 72.05417,
+              "time_s": 0.25,
+              "side_coef": 32.581016,
+              "cap": 3,
+              "radius_u": 1.1,
+              "after": "prev_arrival",
+              "id": 2
+            },
+            {
+              "mode": "rear",
+              "coef": 100.24928,
+              "time_s": 0.22,
+              "fallback_coef": 59.52301,
+              "after": "prev_arrival",
+              "id": 3
+            },
+            {
+              "mode": "between",
+              "coef": 59.52301,
+              "time_s": 0.18,
+              "cap": 3,
+              "fallback_coef": 50.12464,
+              "width_u": 0.65,
+              "after": "prev_arrival",
+              "id": 4
+            },
+            {
+              "mode": "area",
+              "coef": 72.05417,
+              "time_s": 0.22,
+              "side_coef": 32.581016,
+              "cap": 3,
+              "radius_u": 1.2,
+              "after": "prev_arrival",
+              "center": "midpoint_if_rear_else_main",
+              "id": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_quyen",
+      "branch": "Thiếu Lâm Quyền",
+      "element": "Kim",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "basic_range": "melee",
+      "skill": "Kim Cang Phá Sơn Quyền",
+      "range_type": "melee",
+      "range_u": 1.25,
+      "cast_lock_s": 1.2,
+      "cooldown_s": 12,
+      "projectile_speed_u_s": null,
+      "poison_trigger_once_per_target": false,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 269.23032,
+              "time_s": 0.45,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 93.5169,
+              "time_s": 0.35,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 224.44056,
+              "time_s": 0.85,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 99.78972,
+              "time_s": 0.35,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 224.52687,
+              "time_s": 0.85,
+              "side_coef": 66.52648,
+              "cap": 3,
+              "radius_u": 0.85,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 103.62495,
+              "time_s": 0.35,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 227.177775,
+              "time_s": 0.8,
+              "side_coef": 70.14612,
+              "cap": 3,
+              "radius_u": 0.9,
+              "status": {
+                "kind": "stun",
+                "value": 1,
+                "duration_s": 0.8,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 85.946265,
+              "time_s": 0.3,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 184.62531,
+              "time_s": 0.65,
+              "side_coef": 58.570788,
+              "cap": 3,
+              "radius_u": 0.9,
+              "status": {
+                "kind": "stun",
+                "value": 1,
+                "duration_s": 0.8,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 66.847095,
+              "time_s": 1.08,
+              "side_coef": 30.558672,
+              "cap": 3,
+              "radius_u": 1.0,
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 73.34082,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 52.3863,
+              "time_s": 0.5,
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 162.39753,
+              "time_s": 0.75,
+              "side_coef": 52.3863,
+              "cap": 4,
+              "radius_u": 1,
+              "status": {
+                "kind": "stun",
+                "value": 1,
+                "duration_s": 1.0,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 3
+            },
+            {
+              "mode": "area",
+              "coef": 57.62493,
+              "time_s": 1.1,
+              "side_coef": 27.240876,
+              "cap": 4,
+              "radius_u": 1.1,
+              "id": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cb_bong",
+      "branch": "Cái Bang Bổng",
+      "element": "Hỏa",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "basic_range": "melee",
+      "skill": "Phong Quyển Tàn Vân Bổng",
+      "range_type": "ranged",
+      "range_u": 6,
+      "cast_lock_s": 1.2,
+      "cooldown_s": 12,
+      "projectile_speed_u_s": 12,
+      "poison_trigger_once_per_target": false,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "events": [
+            {
+              "mode": "first_on_line",
+              "coef": 198.68527,
+              "time_s": 0.35,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "events": [
+            {
+              "mode": "first_on_line",
+              "coef": 82.942315,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "first_on_line",
+              "coef": 200.80771,
+              "time_s": 0.6,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "events": [
+            {
+              "mode": "first_on_line",
+              "coef": 77.94636,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "first_on_line",
+              "coef": 82.0488,
+              "time_s": 0.45,
+              "id": 2
+            },
+            {
+              "mode": "first_on_line",
+              "coef": 188.71224,
+              "time_s": 0.65,
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "events": [
+            {
+              "mode": "line_out",
+              "coef": 81.188205,
+              "time_s": 0.25,
+              "side_coef": 27.835956,
+              "cap": 5,
+              "id": 1
+            },
+            {
+              "mode": "line_out",
+              "coef": 88.920415,
+              "time_s": 0.45,
+              "side_coef": 30.92884,
+              "cap": 5,
+              "id": 2
+            },
+            {
+              "mode": "line_out",
+              "coef": 185.57304,
+              "time_s": 0.65,
+              "side_coef": 55.671912,
+              "cap": 5,
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "events": [
+            {
+              "mode": "line_out",
+              "coef": 70.91106,
+              "time_s": 0.25,
+              "side_coef": 23.207256,
+              "cap": 5,
+              "id": 1
+            },
+            {
+              "mode": "line_out",
+              "coef": 77.35752,
+              "time_s": 0.45,
+              "side_coef": 25.78584,
+              "cap": 5,
+              "id": 2
+            },
+            {
+              "mode": "line_out",
+              "coef": 157.93827,
+              "time_s": 0.65,
+              "side_coef": 46.414512,
+              "cap": 5,
+              "id": 3
+            },
+            {
+              "mode": "line_return",
+              "coef": 35.45553,
+              "time_s": 0.25,
+              "side_coef": 12.89292,
+              "cap": 5,
+              "paired_out": 0,
+              "id": 4
+            },
+            {
+              "mode": "line_return",
+              "coef": 38.67876,
+              "time_s": 0.45,
+              "side_coef": 14.44007,
+              "cap": 5,
+              "paired_out": 1,
+              "id": 5
+            },
+            {
+              "mode": "line_return",
+              "coef": 41.90199,
+              "time_s": 0.65,
+              "side_coef": 15.471504,
+              "cap": 5,
+              "paired_out": 2,
+              "id": 6
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "events": [
+            {
+              "mode": "line_out",
+              "coef": 75.47887,
+              "time_s": 0.25,
+              "side_coef": 26.25352,
+              "cap": 5,
+              "id": 1
+            },
+            {
+              "mode": "line_out",
+              "coef": 82.04225,
+              "time_s": 0.45,
+              "side_coef": 28.878872,
+              "cap": 5,
+              "id": 2
+            },
+            {
+              "mode": "line_out",
+              "coef": 164.0845,
+              "time_s": 0.65,
+              "side_coef": 49.881688,
+              "cap": 5,
+              "id": 3
+            },
+            {
+              "mode": "line_return",
+              "coef": 39.38028,
+              "time_s": 0.25,
+              "side_coef": 14.701971,
+              "cap": 5,
+              "paired_out": 0,
+              "id": 4
+            },
+            {
+              "mode": "line_return",
+              "coef": 42.66197,
+              "time_s": 0.45,
+              "side_coef": 15.752112,
+              "cap": 5,
+              "paired_out": 1,
+              "id": 5
+            },
+            {
+              "mode": "line_return",
+              "coef": 45.94366,
+              "time_s": 0.65,
+              "side_coef": 16.802253,
+              "cap": 5,
+              "paired_out": 2,
+              "id": 6
+            },
+            {
+              "mode": "area",
+              "coef": 78.76056,
+              "time_s": 0.15,
+              "side_coef": 28.878872,
+              "cap": 3,
+              "radius_u": 1.25,
+              "after": "all_returns",
+              "center": "cast_origin",
+              "id": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cb_chuong",
+      "branch": "Cái Bang Chưởng",
+      "element": "Hỏa",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "basic_range": "ranged",
+      "skill": "Giáng Long Thập Bát Chưởng",
+      "range_type": "ranged",
+      "range_u": 5,
+      "cast_lock_s": 1.2,
+      "cooldown_s": 12,
+      "projectile_speed_u_s": 12,
+      "poison_trigger_once_per_target": false,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 175.121345,
+              "time_s": 0.35,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 242.414235,
+              "time_s": 0.35,
+              "side_coef": 70.800348,
+              "cap": 3,
+              "radius_u": 1.05,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 75.4061,
+              "time_s": 0.3,
+              "side_coef": 30.16244,
+              "cap": 3,
+              "radius_u": 1,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 245.069825,
+              "time_s": 0.68,
+              "side_coef": 72.389856,
+              "cap": 4,
+              "radius_u": 1.25,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 108.91282,
+              "time_s": 0.3,
+              "side_coef": 45.459264,
+              "cap": 3,
+              "radius_u": 1,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 331.4738,
+              "time_s": 0.68,
+              "side_coef": 94.7068,
+              "cap": 4,
+              "radius_u": 1.3,
+              "core_radius_u": 0.45,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 93.03492,
+              "time_s": 0.25,
+              "side_coef": 40.315132,
+              "cap": 3,
+              "radius_u": 1,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 100.78783,
+              "time_s": 0.5,
+              "side_coef": 40.315132,
+              "cap": 4,
+              "radius_u": 1.25,
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 282.981215,
+              "time_s": 0.8,
+              "side_coef": 83.731428,
+              "cap": 4,
+              "radius_u": 1.45,
+              "core_radius_u": 0.5,
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 104.200375,
+              "time_s": 0.25,
+              "side_coef": 46.681768,
+              "cap": 3,
+              "radius_u": 1.1,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 116.70442,
+              "time_s": 0.5,
+              "side_coef": 46.681768,
+              "cap": 4,
+              "radius_u": 1.3,
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 320.937155,
+              "time_s": 0.85,
+              "side_coef": 96.697948,
+              "cap": 5,
+              "radius_u": 1.6,
+              "core_radius_u": 0.55,
+              "id": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vd_kiem",
+      "branch": "Võ Đang Kiếm",
+      "element": "Thổ",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "basic_range": "melee",
+      "skill": "Thiên Địa Quy Nguyên Kiếm",
+      "range_type": "melee",
+      "range_u": 1.25,
+      "cast_lock_s": 1.2,
+      "cooldown_s": 12,
+      "projectile_speed_u_s": null,
+      "poison_trigger_once_per_target": false,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 317.462205,
+              "time_s": 0.45,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 100.88658,
+              "time_s": 0.3,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 249.56154,
+              "time_s": 0.85,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 67.3834,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 158.35099,
+              "time_s": 0.5,
+              "id": 2
+            },
+            {
+              "mode": "main",
+              "coef": 165.08933,
+              "time_s": 0.9,
+              "requires_prior_hit": true,
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 72.32526,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 165.31488,
+              "time_s": 0.5,
+              "id": 2
+            },
+            {
+              "mode": "main",
+              "coef": 179.09112,
+              "time_s": 0.9,
+              "pierce_attack_pct": 10,
+              "pierce_cap_def_pct": 20,
+              "requires_prior_hit": true,
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 74.02175,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 164.866625,
+              "time_s": 0.5,
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 188.419,
+              "time_s": 0.92,
+              "side_coef": 45.7589,
+              "cap": 2,
+              "radius_u": 0.7,
+              "pierce_attack_pct": 10,
+              "pierce_cap_def_pct": 20,
+              "pierce_primary_only": true,
+              "requires_prior_hit": true,
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 75.25524,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 159.917385,
+              "time_s": 0.5,
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 200.68064,
+              "time_s": 0.92,
+              "side_coef": 47.661652,
+              "cap": 2,
+              "radius_u": 0.8,
+              "pierce_attack_pct": 15,
+              "pierce_cap_def_pct": 25,
+              "pierce_primary_only": true,
+              "requires_prior_hit": true,
+              "id": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vd_khi",
+      "branch": "Võ Đang Khí",
+      "element": "Thổ",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "basic_range": "ranged",
+      "skill": "Âm Dương Chấn Càn Khôn",
+      "range_type": "ranged",
+      "range_u": 5,
+      "cast_lock_s": 1.2,
+      "cooldown_s": 12,
+      "projectile_speed_u_s": 12,
+      "poison_trigger_once_per_target": false,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 196.9659,
+              "time_s": 0.35,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 68.13891,
+              "time_s": 0.3,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 170.347275,
+              "time_s": 0.65,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 95.55525,
+              "time_s": 0.3,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 222.96225,
+              "time_s": 0.65,
+              "side_coef": 65.5236,
+              "cap": 3,
+              "radius_u": 1.0,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 97.044475,
+              "time_s": 0.3,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 227.84355,
+              "time_s": 0.65,
+              "side_coef": 67.5092,
+              "cap": 3,
+              "radius_u": 1.1,
+              "status": {
+                "kind": "normal_attack_slow_pct",
+                "value": 20,
+                "duration_s": 2.0,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 93.02868,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 213.190725,
+              "time_s": 0.55,
+              "side_coef": 65.120076,
+              "cap": 3,
+              "radius_u": 1.1,
+              "status": {
+                "kind": "normal_attack_slow_pct",
+                "value": 20,
+                "duration_s": 2.0,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 81.400095,
+              "time_s": 0.25,
+              "side_coef": 40.312428,
+              "cap": 3,
+              "radius_u": 1.2,
+              "after": "prev_arrival",
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 93.55892,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "area",
+              "coef": 208.70836,
+              "time_s": 0.55,
+              "side_coef": 66.210928,
+              "cap": 4,
+              "radius_u": 1.2,
+              "status": {
+                "kind": "normal_attack_slow_pct",
+                "value": 25,
+                "duration_s": 2.0,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 107.9526,
+              "time_s": 0.28,
+              "side_coef": 48.938512,
+              "cap": 4,
+              "radius_u": 1.4,
+              "after": "prev_arrival",
+              "core_radius_u": 0.5,
+              "id": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nm_kiem",
+      "branch": "Nga Mi Kiếm",
+      "element": "Thủy",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "basic_range": "ranged",
+      "skill": "Nguyệt Chiếu Thanh Liên Kiếm",
+      "range_type": "ranged",
+      "range_u": 5,
+      "cast_lock_s": 1.2,
+      "cooldown_s": 12,
+      "projectile_speed_u_s": 12,
+      "poison_trigger_once_per_target": false,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 220.190625,
+              "time_s": 0.35,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 198.80717,
+              "time_s": 0.35,
+              "id": 1
+            },
+            {
+              "mode": "chain",
+              "coef": 121.01306,
+              "time_s": 0.18,
+              "fallback_per_missing": 77.79411,
+              "fallback_cap": 77.79411,
+              "hop_radius_u": 2.5,
+              "after": "prev_arrival",
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 180.40824,
+              "time_s": 0.35,
+              "id": 1
+            },
+            {
+              "mode": "chain",
+              "coef": 112.75515,
+              "time_s": 0.18,
+              "cap": 2,
+              "fallback_per_missing": 67.65309,
+              "fallback_cap": 135.30618,
+              "hop_radius_u": 2.5,
+              "after": "prev_arrival",
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 201.5195,
+              "time_s": 0.35,
+              "status": {
+                "kind": "move_slow_pct",
+                "value": 20,
+                "duration_s": 2.0,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 1
+            },
+            {
+              "mode": "chain",
+              "coef": 124.94209,
+              "time_s": 0.18,
+              "cap": 2,
+              "fallback_per_missing": 76.57741,
+              "fallback_cap": 153.15482,
+              "hop_radius_u": 2.5,
+              "after": "prev_arrival",
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 212.46316,
+              "time_s": 0.35,
+              "status": {
+                "kind": "move_slow_pct",
+                "value": 20,
+                "duration_s": 2.0,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 1
+            },
+            {
+              "mode": "chain",
+              "coef": 134.83239,
+              "time_s": 0.18,
+              "cap": 2,
+              "fallback_per_missing": 81.7166,
+              "fallback_cap": 163.4332,
+              "hop_radius_u": 2.5,
+              "after": "prev_arrival",
+              "prefer_rear": true,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 186.40395,
+              "time_s": 0.35,
+              "status": {
+                "kind": "move_slow_pct",
+                "value": 25,
+                "duration_s": 2.0,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 1
+            },
+            {
+              "mode": "chain",
+              "coef": 117.36545,
+              "time_s": 0.18,
+              "cap": 2,
+              "fallback_per_missing": 72.490425,
+              "fallback_cap": 144.98085,
+              "hop_radius_u": 2.5,
+              "after": "prev_arrival",
+              "prefer_rear": true,
+              "id": 2
+            },
+            {
+              "mode": "main",
+              "coef": 103.55775,
+              "time_s": 0.22,
+              "after": "prev_arrival",
+              "id": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nm_chuong",
+      "branch": "Nga Mi Chưởng",
+      "element": "Thủy",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "basic_range": "ranged",
+      "skill": "Phật Quang Liên Hoa Chưởng",
+      "range_type": "ranged",
+      "range_u": 5,
+      "cast_lock_s": 1.2,
+      "cooldown_s": 12,
+      "projectile_speed_u_s": 12,
+      "poison_trigger_once_per_target": false,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 196.433665,
+              "time_s": 0.35,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 178.65708,
+              "time_s": 0.35,
+              "id": 1
+            },
+            {
+              "mode": "fan",
+              "coef": 106.3435,
+              "time_s": 0.18,
+              "fallback_per_missing": 51.04488,
+              "fallback_cap": 51.04488,
+              "hop_radius_u": 2.5,
+              "after": "prev_arrival",
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 150.9112,
+              "time_s": 0.35,
+              "id": 1
+            },
+            {
+              "mode": "fan",
+              "coef": 89.1748,
+              "time_s": 0.18,
+              "cap": 2,
+              "fallback_per_missing": 44.5874,
+              "fallback_cap": 89.1748,
+              "hop_radius_u": 2.5,
+              "after": "prev_arrival",
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 175.584825,
+              "time_s": 0.35,
+              "status": {
+                "kind": "normal_accuracy_down_pp",
+                "value": 10,
+                "duration_s": 2.0,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 1
+            },
+            {
+              "mode": "fan",
+              "coef": 105.350895,
+              "time_s": 0.18,
+              "cap": 2,
+              "fallback_per_missing": 54.62639,
+              "fallback_cap": 109.25278,
+              "hop_radius_u": 2.5,
+              "after": "prev_arrival",
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 152.791256,
+              "time_s": 0.35,
+              "status": {
+                "kind": "normal_accuracy_down_pp",
+                "value": 10,
+                "duration_s": 2.0,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 1
+            },
+            {
+              "mode": "fan",
+              "coef": 92.20162,
+              "time_s": 0.18,
+              "cap": 3,
+              "fallback_per_missing": 46.10081,
+              "fallback_cap": 138.30243,
+              "hop_radius_u": 2.5,
+              "after": "prev_arrival",
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 141.63264,
+              "time_s": 0.35,
+              "status": {
+                "kind": "normal_accuracy_down_pp",
+                "value": 15,
+                "duration_s": 2.0,
+                "chance_pct": 100,
+                "target": "primary",
+                "application": "on_this_hit_positive_pre_shield_once_per_cast"
+              },
+              "id": 1
+            },
+            {
+              "mode": "fan",
+              "coef": 88.5204,
+              "time_s": 0.18,
+              "cap": 3,
+              "fallback_per_missing": 44.2602,
+              "fallback_cap": 132.7806,
+              "hop_radius_u": 2.5,
+              "after": "prev_arrival",
+              "id": 2
+            },
+            {
+              "mode": "main",
+              "coef": 56.06292,
+              "time_s": 0.2,
+              "after": "prev_arrival",
+              "id": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd_dao",
+      "branch": "Ngũ Độc Đao",
+      "element": "Mộc",
+      "damage_type": "external",
+      "damage_type_vi": "Ngoại công",
+      "basic_range": "melee",
+      "skill": "Tàn Nguyệt Đoạn Hồn Đao",
+      "range_type": "melee",
+      "range_u": 1.25,
+      "cast_lock_s": 1.2,
+      "cooldown_s": 12,
+      "projectile_speed_u_s": null,
+      "poison_trigger_once_per_target": true,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 275.9595,
+              "time_s": 0.45,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 84.8579,
+              "time_s": 0.3,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 212.14475,
+              "time_s": 0.85,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 66.96627,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 70.15514,
+              "time_s": 0.5,
+              "id": 2
+            },
+            {
+              "mode": "main",
+              "coef": 165.82124,
+              "time_s": 0.92,
+              "poison_bonus_pct": 0,
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 67.30724,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 70.36666,
+              "time_s": 0.5,
+              "id": 2
+            },
+            {
+              "mode": "main",
+              "coef": 171.32752,
+              "time_s": 0.92,
+              "poison_bonus_pct": 20,
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 67.74926,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 70.69488,
+              "time_s": 0.5,
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 176.7372,
+              "time_s": 0.92,
+              "side_coef": 100.15108,
+              "cap": 3,
+              "radius_u": 0.7,
+              "poison_bonus_pct": 20,
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "events": [
+            {
+              "mode": "main",
+              "coef": 65.94564,
+              "time_s": 0.25,
+              "id": 1
+            },
+            {
+              "mode": "main",
+              "coef": 68.693375,
+              "time_s": 0.5,
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 186.84598,
+              "time_s": 0.92,
+              "side_coef": 104.41393,
+              "cap": 3,
+              "radius_u": 0.7,
+              "poison_bonus_pct": 25,
+              "id": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd_chuong",
+      "branch": "Ngũ Độc Chưởng",
+      "element": "Mộc",
+      "damage_type": "internal",
+      "damage_type_vi": "Nội công",
+      "basic_range": "ranged",
+      "skill": "U Minh Phệ Hồn Chưởng",
+      "range_type": "ranged",
+      "range_u": 5,
+      "cast_lock_s": 1.2,
+      "cooldown_s": 12,
+      "projectile_speed_u_s": 12,
+      "poison_trigger_once_per_target": true,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 126.79106,
+              "time_s": 0.35,
+              "id": 1,
+              "side_coef": 101.432848,
+              "cap": 2,
+              "radius_u": 0.9
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 171.60762,
+              "time_s": 0.35,
+              "side_coef": 150.533,
+              "cap": 3,
+              "radius_u": 0.9,
+              "id": 1
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 206.989335,
+              "time_s": 0.35,
+              "side_coef": 172.491112,
+              "cap": 3,
+              "radius_u": 0.9,
+              "id": 1
+            },
+            {
+              "mode": "new_ring",
+              "coef": 180.704975,
+              "time_s": 0.25,
+              "cap": 3,
+              "radius_u": 1.5,
+              "inner_radius_u": 0.9,
+              "after": "prev_arrival",
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 258.99291,
+              "time_s": 0.35,
+              "side_coef": 225.637763,
+              "cap": 4,
+              "radius_u": 1.0,
+              "id": 1
+            },
+            {
+              "mode": "new_ring",
+              "coef": 233.093619,
+              "time_s": 0.25,
+              "cap": 3,
+              "radius_u": 2.0,
+              "inner_radius_u": 1,
+              "after": "prev_arrival",
+              "extend_forward": true,
+              "id": 2
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 249.93211,
+              "time_s": 0.35,
+              "side_coef": 223.8198,
+              "cap": 4,
+              "radius_u": 1.0,
+              "id": 1
+            },
+            {
+              "mode": "new_ring",
+              "coef": 224.938899,
+              "time_s": 0.25,
+              "cap": 3,
+              "radius_u": 2.0,
+              "inner_radius_u": 1,
+              "after": "prev_arrival",
+              "extend_forward": true,
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 74.6066,
+              "time_s": 0.25,
+              "side_coef": 67.14594,
+              "cap": 4,
+              "radius_u": 0.85,
+              "after": "prev_arrival",
+              "id": 3
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "events": [
+            {
+              "mode": "area",
+              "coef": 276.99385,
+              "time_s": 0.35,
+              "side_coef": 249.294465,
+              "cap": 5,
+              "radius_u": 1.05,
+              "id": 1
+            },
+            {
+              "mode": "new_ring",
+              "coef": 249.294465,
+              "time_s": 0.25,
+              "cap": 3,
+              "radius_u": 2.5,
+              "inner_radius_u": 1.05,
+              "after": "prev_arrival",
+              "extend_forward": true,
+              "id": 2
+            },
+            {
+              "mode": "area",
+              "coef": 130.582815,
+              "time_s": 0.25,
+              "side_coef": 117.524534,
+              "cap": 5,
+              "radius_u": 1,
+              "after": "prev_arrival",
+              "core_radius_u": 0.5,
+              "id": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "support": [
+    {
+      "id": "tl_con",
+      "branch": "Thiếu Lâm Côn",
+      "element": "Kim",
+      "damage_type": "external",
+      "support": "Phật Quang Phổ Chiếu",
+      "mode": "auto_cast",
+      "cooldown_s": 12,
+      "lock_s": 1.2,
+      "range_u": 5,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "target_cap": 2,
+          "target_hp_pct": 8.4,
+          "caster_atk_pct": 31.5,
+          "duration_s": 5,
+          "pushback_protect": 0,
+          "reserve_fraction_pct": 0,
+          "reserve_duration_s": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "target_cap": 3,
+          "target_hp_pct": 9.45,
+          "caster_atk_pct": 33.6,
+          "duration_s": 5.5,
+          "pushback_protect": 0,
+          "reserve_fraction_pct": 0,
+          "reserve_duration_s": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "target_cap": 3,
+          "target_hp_pct": 9.975,
+          "caster_atk_pct": 35.7,
+          "duration_s": 6,
+          "pushback_protect": 1,
+          "reserve_fraction_pct": 0,
+          "reserve_duration_s": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "target_cap": 4,
+          "target_hp_pct": 10.5,
+          "caster_atk_pct": 37.8,
+          "duration_s": 6,
+          "pushback_protect": 1,
+          "reserve_fraction_pct": 0,
+          "reserve_duration_s": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "target_cap": 5,
+          "target_hp_pct": 11.55,
+          "caster_atk_pct": 42.0,
+          "duration_s": 6.5,
+          "pushback_protect": 1,
+          "reserve_fraction_pct": 0,
+          "reserve_duration_s": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "target_cap": 5,
+          "target_hp_pct": 12.6,
+          "caster_atk_pct": 47.25,
+          "duration_s": 7,
+          "pushback_protect": 1,
+          "reserve_fraction_pct": 50,
+          "reserve_duration_s": 2
+        }
+      ]
+    },
+    {
+      "id": "tl_quyen",
+      "branch": "Thiếu Lâm Quyền",
+      "element": "Kim",
+      "damage_type": "internal",
+      "support": "Kim Cang Bất Hoại",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "base_reduce_pp": 5.18,
+          "guard_reduce_pp": 0.0,
+          "guard_duration_s": 0,
+          "heavy_reduce_pp": 0.0,
+          "heavy_cooldown_s": 0,
+          "crowd_reduce_pp": 0.0,
+          "low_reduce_pp": 0.0,
+          "low_duration_s": 0,
+          "low_cooldown_s": 0,
+          "extreme_reduce_pp": 0.0,
+          "extreme_duration_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "base_reduce_pp": 5.92,
+          "guard_reduce_pp": 4.44,
+          "guard_duration_s": 3,
+          "heavy_reduce_pp": 0.0,
+          "heavy_cooldown_s": 0,
+          "crowd_reduce_pp": 0.0,
+          "low_reduce_pp": 0.0,
+          "low_duration_s": 0,
+          "low_cooldown_s": 0,
+          "extreme_reduce_pp": 0.0,
+          "extreme_duration_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "base_reduce_pp": 6.66,
+          "guard_reduce_pp": 5.18,
+          "guard_duration_s": 3,
+          "heavy_reduce_pp": 5.92,
+          "heavy_cooldown_s": 6,
+          "crowd_reduce_pp": 0.0,
+          "low_reduce_pp": 0.0,
+          "low_duration_s": 0,
+          "low_cooldown_s": 0,
+          "extreme_reduce_pp": 0.0,
+          "extreme_duration_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "base_reduce_pp": 7.4,
+          "guard_reduce_pp": 5.92,
+          "guard_duration_s": 3.5,
+          "heavy_reduce_pp": 6.66,
+          "heavy_cooldown_s": 6,
+          "crowd_reduce_pp": 3.7,
+          "low_reduce_pp": 0.0,
+          "low_duration_s": 0,
+          "low_cooldown_s": 0,
+          "extreme_reduce_pp": 0.0,
+          "extreme_duration_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "base_reduce_pp": 8.14,
+          "guard_reduce_pp": 6.66,
+          "guard_duration_s": 3.5,
+          "heavy_reduce_pp": 7.4,
+          "heavy_cooldown_s": 6,
+          "crowd_reduce_pp": 4.44,
+          "low_reduce_pp": 5.18,
+          "low_duration_s": 4,
+          "low_cooldown_s": 12,
+          "extreme_reduce_pp": 0.0,
+          "extreme_duration_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "base_reduce_pp": 8.88,
+          "guard_reduce_pp": 7.4,
+          "guard_duration_s": 4,
+          "heavy_reduce_pp": 8.14,
+          "heavy_cooldown_s": 6,
+          "crowd_reduce_pp": 5.18,
+          "low_reduce_pp": 5.92,
+          "low_duration_s": 4,
+          "low_cooldown_s": 12,
+          "extreme_reduce_pp": 8.88,
+          "extreme_duration_s": 3,
+          "once_per_battle": 1
+        }
+      ]
+    },
+    {
+      "id": "cb_bong",
+      "branch": "Cái Bang Bổng",
+      "element": "Hỏa",
+      "damage_type": "external",
+      "support": "Hạo Nhiên Chính Khí",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "base_speed_pp": 5,
+          "flow_speed_pp": 0,
+          "flow_s": 0,
+          "slow_duration_reduce_pct": 0,
+          "stun_duration_reduce_pct": 0,
+          "recover_speed_pp": 0,
+          "recover_s": 0,
+          "recover_cd_s": 0,
+          "block_cc_once": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "base_speed_pp": 6,
+          "flow_speed_pp": 5,
+          "flow_s": 4,
+          "slow_duration_reduce_pct": 0,
+          "stun_duration_reduce_pct": 0,
+          "recover_speed_pp": 0,
+          "recover_s": 0,
+          "recover_cd_s": 0,
+          "block_cc_once": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "base_speed_pp": 7,
+          "flow_speed_pp": 6,
+          "flow_s": 4,
+          "slow_duration_reduce_pct": 15,
+          "stun_duration_reduce_pct": 0,
+          "recover_speed_pp": 0,
+          "recover_s": 0,
+          "recover_cd_s": 0,
+          "block_cc_once": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "base_speed_pp": 8,
+          "flow_speed_pp": 7,
+          "flow_s": 4,
+          "slow_duration_reduce_pct": 18,
+          "stun_duration_reduce_pct": 18,
+          "recover_speed_pp": 0,
+          "recover_s": 0,
+          "recover_cd_s": 0,
+          "block_cc_once": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "base_speed_pp": 9,
+          "flow_speed_pp": 8,
+          "flow_s": 4.5,
+          "slow_duration_reduce_pct": 20,
+          "stun_duration_reduce_pct": 20,
+          "recover_speed_pp": 6,
+          "recover_s": 2,
+          "recover_cd_s": 8,
+          "block_cc_once": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "base_speed_pp": 10,
+          "flow_speed_pp": 9,
+          "flow_s": 5,
+          "slow_duration_reduce_pct": 22,
+          "stun_duration_reduce_pct": 22,
+          "recover_speed_pp": 7,
+          "recover_s": 2.5,
+          "recover_cd_s": 8,
+          "block_cc_once": 1
+        }
+      ]
+    },
+    {
+      "id": "cb_chuong",
+      "branch": "Cái Bang Chưởng",
+      "element": "Hỏa",
+      "damage_type": "internal",
+      "support": "Cửu Dương Thần Công",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "base_inner_buff_pct": 8.75,
+          "safe_accumulate_s": 3,
+          "grace_s": 0,
+          "reacquire_s": 0,
+          "full_inner_extra_pct": 0.0,
+          "full_accumulate_s": 0,
+          "full_grace_once_s": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "base_inner_buff_pct": 10.0,
+          "safe_accumulate_s": 2.5,
+          "grace_s": 0,
+          "reacquire_s": 0,
+          "full_inner_extra_pct": 0.0,
+          "full_accumulate_s": 0,
+          "full_grace_once_s": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "base_inner_buff_pct": 11.25,
+          "safe_accumulate_s": 2.5,
+          "grace_s": 1,
+          "reacquire_s": 0,
+          "full_inner_extra_pct": 0.0,
+          "full_accumulate_s": 0,
+          "full_grace_once_s": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "base_inner_buff_pct": 12.5,
+          "safe_accumulate_s": 2.5,
+          "grace_s": 1,
+          "reacquire_s": 1,
+          "full_inner_extra_pct": 0.0,
+          "full_accumulate_s": 0,
+          "full_grace_once_s": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "base_inner_buff_pct": 13.75,
+          "safe_accumulate_s": 2.5,
+          "grace_s": 1.25,
+          "reacquire_s": 1,
+          "full_inner_extra_pct": 6.25,
+          "full_accumulate_s": 5,
+          "full_grace_once_s": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "base_inner_buff_pct": 15.0,
+          "safe_accumulate_s": 2.5,
+          "grace_s": 1.25,
+          "reacquire_s": 1,
+          "full_inner_extra_pct": 7.5,
+          "full_accumulate_s": 5,
+          "full_grace_once_s": 2.5
+        }
+      ]
+    },
+    {
+      "id": "vd_kiem",
+      "branch": "Võ Đang Kiếm",
+      "element": "Thổ",
+      "damage_type": "external",
+      "support": "Vân Hành Vô Tích",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "base_evasion_pp": 3.25,
+          "flow_evasion_pp": 0.0,
+          "flow_s": 0,
+          "skill_evade_enabled": 0,
+          "dodge_recovery_reduce_pct": 0,
+          "low_evasion_pp": 0.0,
+          "low_s": 0,
+          "low_cd_s": 0,
+          "guaranteed_evade_once": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "base_evasion_pp": 3.9,
+          "flow_evasion_pp": 2.6,
+          "flow_s": 3,
+          "skill_evade_enabled": 0,
+          "dodge_recovery_reduce_pct": 0,
+          "low_evasion_pp": 0.0,
+          "low_s": 0,
+          "low_cd_s": 0,
+          "guaranteed_evade_once": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "base_evasion_pp": 4.55,
+          "flow_evasion_pp": 3.25,
+          "flow_s": 3,
+          "skill_evade_enabled": 1,
+          "dodge_recovery_reduce_pct": 0,
+          "low_evasion_pp": 0.0,
+          "low_s": 0,
+          "low_cd_s": 0,
+          "guaranteed_evade_once": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "base_evasion_pp": 5.2,
+          "flow_evasion_pp": 3.9,
+          "flow_s": 3.5,
+          "skill_evade_enabled": 1,
+          "dodge_recovery_reduce_pct": 40,
+          "low_evasion_pp": 0.0,
+          "low_s": 0,
+          "low_cd_s": 0,
+          "guaranteed_evade_once": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "base_evasion_pp": 5.85,
+          "flow_evasion_pp": 4.55,
+          "flow_s": 3.5,
+          "skill_evade_enabled": 1,
+          "dodge_recovery_reduce_pct": 45,
+          "low_evasion_pp": 5.2,
+          "low_s": 4,
+          "low_cd_s": 12,
+          "guaranteed_evade_once": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "base_evasion_pp": 6.5,
+          "flow_evasion_pp": 5.2,
+          "flow_s": 4,
+          "skill_evade_enabled": 1,
+          "dodge_recovery_reduce_pct": 50,
+          "low_evasion_pp": 6.5,
+          "low_s": 4,
+          "low_cd_s": 12,
+          "guaranteed_evade_once": 1
+        }
+      ]
+    },
+    {
+      "id": "vd_khi",
+      "branch": "Võ Đang Khí",
+      "element": "Thổ",
+      "damage_type": "internal",
+      "support": "Trung Hòa Vạn Tượng",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "base_skill_reduce_pp": 7,
+          "flow_reduce_pp": 0,
+          "flow_s": 0,
+          "heavy_reduce_pp": 0,
+          "heavy_cd_s": 0,
+          "multi_reduce_pp": 0,
+          "stagger_duration_reduce_pct": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "base_skill_reduce_pp": 8,
+          "flow_reduce_pp": 6,
+          "flow_s": 3,
+          "heavy_reduce_pp": 0,
+          "heavy_cd_s": 0,
+          "multi_reduce_pp": 0,
+          "stagger_duration_reduce_pct": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "base_skill_reduce_pp": 9,
+          "flow_reduce_pp": 7,
+          "flow_s": 3,
+          "heavy_reduce_pp": 8,
+          "heavy_cd_s": 6,
+          "multi_reduce_pp": 0,
+          "stagger_duration_reduce_pct": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "base_skill_reduce_pp": 10,
+          "flow_reduce_pp": 8,
+          "flow_s": 3.5,
+          "heavy_reduce_pp": 9,
+          "heavy_cd_s": 6,
+          "multi_reduce_pp": 5,
+          "stagger_duration_reduce_pct": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "base_skill_reduce_pp": 11,
+          "flow_reduce_pp": 9,
+          "flow_s": 3.5,
+          "heavy_reduce_pp": 10,
+          "heavy_cd_s": 6,
+          "multi_reduce_pp": 6,
+          "stagger_duration_reduce_pct": 20,
+          "extreme_reduce_pp": 0,
+          "extreme_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "base_skill_reduce_pp": 12,
+          "flow_reduce_pp": 10,
+          "flow_s": 4,
+          "heavy_reduce_pp": 11,
+          "heavy_cd_s": 6,
+          "multi_reduce_pp": 7,
+          "stagger_duration_reduce_pct": 25,
+          "extreme_reduce_pp": 15,
+          "extreme_s": 3,
+          "once_per_battle": 1
+        }
+      ]
+    },
+    {
+      "id": "nm_kiem",
+      "branch": "Nga Mi Kiếm",
+      "element": "Thủy",
+      "damage_type": "external",
+      "support": "Tịnh Tâm Vô Cấu",
+      "mode": "auto_reaction",
+      "cooldown_s": 12,
+      "lock_s": 0,
+      "range_u": 5,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "target_cap": 1,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 0,
+          "resist_s": 0,
+          "extra_remove": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "target_cap": 2,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 0,
+          "resist_s": 0,
+          "extra_remove": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "target_cap": 3,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 0,
+          "resist_s": 0,
+          "extra_remove": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "target_cap": 3,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 15,
+          "resist_s": 3,
+          "extra_remove": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "target_cap": 5,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 18,
+          "resist_s": 3.5,
+          "extra_remove": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "target_cap": 5,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 20,
+          "resist_s": 4,
+          "extra_remove": 1
+        }
+      ]
+    },
+    {
+      "id": "nm_chuong",
+      "branch": "Nga Mi Chưởng",
+      "element": "Thủy",
+      "damage_type": "internal",
+      "support": "Cam Lộ Hồi Xuân",
+      "mode": "auto_cast",
+      "cooldown_s": 12,
+      "lock_s": 1.2,
+      "range_u": 5,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "target_cap": 1,
+          "target_hp_pct": 6.2,
+          "caster_atk_pct": 18.6,
+          "hot_hp_pct": 0.0,
+          "hot_atk_pct": 0.0,
+          "hot_ticks": 0,
+          "reserve_hp_pct": 0.0,
+          "reserve_atk_pct": 0.0,
+          "reserve_s": 0,
+          "reserve_once": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "target_cap": 2,
+          "target_hp_pct": 6.51,
+          "caster_atk_pct": 20.46,
+          "hot_hp_pct": 0.0,
+          "hot_atk_pct": 0.0,
+          "hot_ticks": 0,
+          "reserve_hp_pct": 0.0,
+          "reserve_atk_pct": 0.0,
+          "reserve_s": 0,
+          "reserve_once": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "target_cap": 2,
+          "target_hp_pct": 6.82,
+          "caster_atk_pct": 22.32,
+          "hot_hp_pct": 1.86,
+          "hot_atk_pct": 7.44,
+          "hot_ticks": 3,
+          "reserve_hp_pct": 0.0,
+          "reserve_atk_pct": 0.0,
+          "reserve_s": 0,
+          "reserve_once": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "target_cap": 3,
+          "target_hp_pct": 7.13,
+          "caster_atk_pct": 24.8,
+          "hot_hp_pct": 2.48,
+          "hot_atk_pct": 8.68,
+          "hot_ticks": 3,
+          "reserve_hp_pct": 0.0,
+          "reserve_atk_pct": 0.0,
+          "reserve_s": 0,
+          "reserve_once": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "target_cap": 5,
+          "target_hp_pct": 7.44,
+          "caster_atk_pct": 27.9,
+          "hot_hp_pct": 3.1,
+          "hot_atk_pct": 9.92,
+          "hot_ticks": 3,
+          "reserve_hp_pct": 0.0,
+          "reserve_atk_pct": 0.0,
+          "reserve_s": 0,
+          "reserve_once": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "target_cap": 5,
+          "target_hp_pct": 8.06,
+          "caster_atk_pct": 31.0,
+          "hot_hp_pct": 3.72,
+          "hot_atk_pct": 11.16,
+          "hot_ticks": 3,
+          "reserve_hp_pct": 3.1,
+          "reserve_atk_pct": 12.4,
+          "reserve_s": 5,
+          "reserve_once": 1
+        }
+      ]
+    },
+    {
+      "id": "nd_dao",
+      "branch": "Ngũ Độc Đao",
+      "element": "Mộc",
+      "damage_type": "external",
+      "support": "Bách Độc Hộ Thể",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "poison_resist_pp": 8,
+          "stack_cap": 1,
+          "target_cap": 1,
+          "per_tick_atk_pct": 4.5,
+          "duration_s": 4,
+          "refresh_existing": 0,
+          "infected_direct_reduce_pp": 0,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "poison_resist_pp": 10,
+          "stack_cap": 2,
+          "target_cap": 1,
+          "per_tick_atk_pct": 4.95,
+          "duration_s": 4,
+          "refresh_existing": 0,
+          "infected_direct_reduce_pp": 0,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "poison_resist_pp": 12,
+          "stack_cap": 3,
+          "target_cap": 1,
+          "per_tick_atk_pct": 5.4,
+          "duration_s": 5,
+          "refresh_existing": 1,
+          "infected_direct_reduce_pp": 0,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "poison_resist_pp": 14,
+          "stack_cap": 3,
+          "target_cap": 1,
+          "per_tick_atk_pct": 5.85,
+          "duration_s": 5,
+          "refresh_existing": 1,
+          "infected_direct_reduce_pp": 5,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "poison_resist_pp": 16,
+          "stack_cap": 3,
+          "target_cap": 2,
+          "per_tick_atk_pct": 6.3,
+          "duration_s": 6,
+          "refresh_existing": 1,
+          "infected_direct_reduce_pp": 6,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "poison_resist_pp": 18,
+          "stack_cap": 3,
+          "target_cap": 2,
+          "per_tick_atk_pct": 7.2,
+          "duration_s": 6,
+          "refresh_existing": 1,
+          "infected_direct_reduce_pp": 7,
+          "boost_pct": 20,
+          "boost_duration_s": 3,
+          "boost_cd_s": 8
+        }
+      ]
+    },
+    {
+      "id": "nd_chuong",
+      "branch": "Ngũ Độc Chưởng",
+      "element": "Mộc",
+      "damage_type": "internal",
+      "support": "Vạn Độc Bất Xâm",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "poison_resist_pp": 8,
+          "stack_cap": 1,
+          "target_cap": 2,
+          "per_tick_atk_pct": 16.0,
+          "duration_s": 4,
+          "refresh_existing": 0,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "poison_resist_pp": 10,
+          "stack_cap": 1,
+          "target_cap": 3,
+          "per_tick_atk_pct": 17.6,
+          "duration_s": 4,
+          "refresh_existing": 0,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "poison_resist_pp": 12,
+          "stack_cap": 1,
+          "target_cap": 3,
+          "per_tick_atk_pct": 19.2,
+          "duration_s": 5,
+          "refresh_existing": 1,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "poison_resist_pp": 14,
+          "stack_cap": 1,
+          "target_cap": 4,
+          "per_tick_atk_pct": 20.8,
+          "duration_s": 6,
+          "refresh_existing": 1,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "poison_resist_pp": 16,
+          "stack_cap": 1,
+          "target_cap": 5,
+          "per_tick_atk_pct": 22.4,
+          "duration_s": 6,
+          "refresh_existing": 1,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "poison_resist_pp": 18,
+          "stack_cap": 1,
+          "target_cap": 5,
+          "per_tick_atk_pct": 24.0,
+          "duration_s": 7,
+          "refresh_existing": 1,
+          "boost_pct": 20,
+          "boost_duration_s": 3,
+          "boost_cd_s": 8
+        }
+      ]
+    }
+  ]
+}

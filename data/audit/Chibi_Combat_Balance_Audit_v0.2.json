@@ -1,0 +1,4454 @@
+{
+  "schema_version": "0.2-audit",
+  "profile_sha256": "75e93813c3cfebc9e84818ef8f1f5b6c9845babdce8fc016d63a879d4fe142e2",
+  "source_sha256": {
+    "Combat_Stats_Master_v1.1.json": "840cb0b4b5f80863bd314e11934dd5c1145accbeb517631113de75ae738e2351",
+    "Chibi_Basic_Attacks_v0.2.json": "5bcf7576c165e3c9a017741cb111fc4d1eeeb31cc7a908841d9a1daee08757e3",
+    "Chibi_Active_Attacks_v0.1.json": "42fd9db34212cfb9a68aad4d3d0961f4150b8bfb18e35917a9ca5f8e8e891ddb",
+    "Chibi_Support_Skills_v0.1.json": "6cccb4d85be576cef8e243863a44a7b478969a587cd99eaa5d16e80efc8db4d7",
+    "Chibi_Potential_Presets_v0.1.json": "a4319d7ffc9ad4d103b5793b4fa0582fcd4fbe10b8dcafe28a9d6c62ed648184",
+    "Chibi_Five_Elements_v0.1.json": "4e4b1fbb645966166381c00810222a7f78471bdcd619d9935e00838397e7cebc",
+    "Chibi_Combat_AI_v0.1.json": "f60602b4b52774c1211dd0960b5a0cf0b430fec05d84a725e95aab41f0fdc41b"
+  },
+  "holdout_seeds": [
+    1711,
+    1722,
+    1733,
+    1744,
+    1755,
+    1766,
+    1777,
+    1788,
+    1799,
+    1801,
+    1849
+  ],
+  "training_seeds": [
+    101,
+    505,
+    606,
+    811,
+    812
+  ],
+  "before": {
+    "slot_summary": [
+      {
+        "level": 1,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 6,
+        "draw": 2,
+        "score_pct": 38.889
+      },
+      {
+        "level": 1,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 10,
+        "draw": 2,
+        "score_pct": 61.111
+      },
+      {
+        "level": 1,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 12,
+        "draw": 1,
+        "score_pct": 69.444
+      },
+      {
+        "level": 1,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 5,
+        "draw": 5,
+        "score_pct": 41.667
+      },
+      {
+        "level": 1,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 11,
+        "draw": 1,
+        "score_pct": 63.889
+      },
+      {
+        "level": 1,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 8,
+        "draw": 0,
+        "score_pct": 44.444
+      },
+      {
+        "level": 1,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 11,
+        "draw": 4,
+        "score_pct": 72.222
+      },
+      {
+        "level": 1,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 6,
+        "draw": 3,
+        "score_pct": 41.667
+      },
+      {
+        "level": 1,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 11,
+        "draw": 0,
+        "score_pct": 61.111
+      },
+      {
+        "level": 1,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 0,
+        "draw": 2,
+        "score_pct": 5.556
+      },
+      {
+        "level": 30,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 6,
+        "draw": 0,
+        "score_pct": 33.333
+      },
+      {
+        "level": 30,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 10,
+        "draw": 1,
+        "score_pct": 58.333
+      },
+      {
+        "level": 30,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 9,
+        "draw": 2,
+        "score_pct": 55.556
+      },
+      {
+        "level": 30,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 5,
+        "draw": 0,
+        "score_pct": 27.778
+      },
+      {
+        "level": 30,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 14,
+        "draw": 0,
+        "score_pct": 77.778
+      },
+      {
+        "level": 30,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 5,
+        "draw": 1,
+        "score_pct": 30.556
+      },
+      {
+        "level": 30,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 12,
+        "draw": 0,
+        "score_pct": 66.667
+      },
+      {
+        "level": 30,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 11,
+        "draw": 0,
+        "score_pct": 61.111
+      },
+      {
+        "level": 30,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 9,
+        "draw": 0,
+        "score_pct": 50.0
+      },
+      {
+        "level": 30,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 7,
+        "draw": 0,
+        "score_pct": 38.889
+      },
+      {
+        "level": 60,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 7,
+        "draw": 0,
+        "score_pct": 38.889
+      },
+      {
+        "level": 60,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 10,
+        "draw": 1,
+        "score_pct": 58.333
+      },
+      {
+        "level": 60,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 8,
+        "draw": 1,
+        "score_pct": 47.222
+      },
+      {
+        "level": 60,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 3,
+        "draw": 1,
+        "score_pct": 19.444
+      },
+      {
+        "level": 60,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 12,
+        "draw": 0,
+        "score_pct": 66.667
+      },
+      {
+        "level": 60,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 11,
+        "draw": 0,
+        "score_pct": 61.111
+      },
+      {
+        "level": 60,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 11,
+        "draw": 0,
+        "score_pct": 61.111
+      },
+      {
+        "level": 60,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 8,
+        "draw": 1,
+        "score_pct": 47.222
+      },
+      {
+        "level": 60,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 8,
+        "draw": 2,
+        "score_pct": 50.0
+      },
+      {
+        "level": 60,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 8,
+        "draw": 2,
+        "score_pct": 50.0
+      },
+      {
+        "level": 90,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 7,
+        "draw": 0,
+        "score_pct": 38.889
+      },
+      {
+        "level": 90,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 10,
+        "draw": 0,
+        "score_pct": 55.556
+      },
+      {
+        "level": 90,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 7,
+        "draw": 2,
+        "score_pct": 44.444
+      },
+      {
+        "level": 90,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 5,
+        "draw": 2,
+        "score_pct": 33.333
+      },
+      {
+        "level": 90,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 10,
+        "draw": 0,
+        "score_pct": 55.556
+      },
+      {
+        "level": 90,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 6,
+        "draw": 1,
+        "score_pct": 36.111
+      },
+      {
+        "level": 90,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 10,
+        "draw": 2,
+        "score_pct": 61.111
+      },
+      {
+        "level": 90,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 13,
+        "draw": 1,
+        "score_pct": 75.0
+      },
+      {
+        "level": 90,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 5,
+        "draw": 0,
+        "score_pct": 27.778
+      },
+      {
+        "level": 90,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 12,
+        "draw": 2,
+        "score_pct": 72.222
+      },
+      {
+        "level": 120,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 4,
+        "draw": 1,
+        "score_pct": 25.0
+      },
+      {
+        "level": 120,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 13,
+        "draw": 0,
+        "score_pct": 72.222
+      },
+      {
+        "level": 120,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 7,
+        "draw": 1,
+        "score_pct": 41.667
+      },
+      {
+        "level": 120,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 11,
+        "draw": 0,
+        "score_pct": 61.111
+      },
+      {
+        "level": 120,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 7,
+        "draw": 2,
+        "score_pct": 44.444
+      },
+      {
+        "level": 120,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 9,
+        "draw": 1,
+        "score_pct": 52.778
+      },
+      {
+        "level": 120,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 10,
+        "draw": 1,
+        "score_pct": 58.333
+      },
+      {
+        "level": 120,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 13,
+        "draw": 0,
+        "score_pct": 72.222
+      },
+      {
+        "level": 120,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 4,
+        "draw": 0,
+        "score_pct": 22.222
+      },
+      {
+        "level": 120,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 9,
+        "draw": 0,
+        "score_pct": 50.0
+      },
+      {
+        "level": 150,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 7,
+        "draw": 1,
+        "score_pct": 41.667
+      },
+      {
+        "level": 150,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 10,
+        "draw": 1,
+        "score_pct": 58.333
+      },
+      {
+        "level": 150,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 9,
+        "draw": 1,
+        "score_pct": 52.778
+      },
+      {
+        "level": 150,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 8,
+        "draw": 0,
+        "score_pct": 44.444
+      },
+      {
+        "level": 150,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 7,
+        "draw": 1,
+        "score_pct": 41.667
+      },
+      {
+        "level": 150,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 6,
+        "draw": 0,
+        "score_pct": 33.333
+      },
+      {
+        "level": 150,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 10,
+        "draw": 0,
+        "score_pct": 55.556
+      },
+      {
+        "level": 150,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 9,
+        "draw": 1,
+        "score_pct": 52.778
+      },
+      {
+        "level": 150,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 10,
+        "draw": 0,
+        "score_pct": 55.556
+      },
+      {
+        "level": 150,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 11,
+        "draw": 1,
+        "score_pct": 63.889
+      }
+    ],
+    "slot_aggregate": {
+      "tl_con": 62.5,
+      "tl_quyen": 58.33,
+      "cb_bong": 36.11,
+      "cb_chuong": 60.65,
+      "vd_kiem": 46.76,
+      "vd_khi": 44.44,
+      "nm_kiem": 43.06,
+      "nm_chuong": 58.33,
+      "nd_dao": 37.96,
+      "nd_chuong": 51.85
+    },
+    "mixed": {
+      "objective": 0.014415,
+      "score_min": 0.20833333333333334,
+      "score_max": 0.8888888888888888,
+      "flag_30_70": 9,
+      "flag_35_65": 15,
+      "times": {
+        "1": 13.231,
+        "30": 11.879,
+        "60": 9.932,
+        "90": 8.948,
+        "120": 7.318,
+        "150": 5.761
+      },
+      "draws": 18,
+      "n": 1080
+    },
+    "all_count": 6732,
+    "main": {
+      "objective": 0.023167,
+      "score_min": 0.14285714285714285,
+      "score_max": 0.8452380952380952,
+      "flag_30_70": 17,
+      "flag_35_65": 28,
+      "times": {
+        "1": 16.258,
+        "30": 14.207,
+        "60": 11.541,
+        "90": 10.502,
+        "120": 8.763,
+        "150": 7.273
+      },
+      "draws": 101,
+      "n": 3780
+    },
+    "main_by_branch": [
+      {
+        "level": 1,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 56,
+        "draw": 0,
+        "score_pct": 44.444,
+        "win_pct": 44.444,
+        "ms_mean": 15538
+      },
+      {
+        "level": 1,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 73,
+        "draw": 20,
+        "score_pct": 65.873,
+        "win_pct": 57.937,
+        "ms_mean": 15134
+      },
+      {
+        "level": 1,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 70,
+        "draw": 18,
+        "score_pct": 62.698,
+        "win_pct": 55.556,
+        "ms_mean": 14616
+      },
+      {
+        "level": 1,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 46,
+        "draw": 0,
+        "score_pct": 36.508,
+        "win_pct": 36.508,
+        "ms_mean": 15122
+      },
+      {
+        "level": 1,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 80,
+        "draw": 0,
+        "score_pct": 63.492,
+        "win_pct": 63.492,
+        "ms_mean": 18681
+      },
+      {
+        "level": 1,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 53,
+        "draw": 4,
+        "score_pct": 43.651,
+        "win_pct": 42.063,
+        "ms_mean": 15568
+      },
+      {
+        "level": 1,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 65,
+        "draw": 2,
+        "score_pct": 52.381,
+        "win_pct": 51.587,
+        "ms_mean": 18483
+      },
+      {
+        "level": 1,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 55,
+        "draw": 8,
+        "score_pct": 46.825,
+        "win_pct": 43.651,
+        "ms_mean": 17149
+      },
+      {
+        "level": 1,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 69,
+        "draw": 6,
+        "score_pct": 57.143,
+        "win_pct": 54.762,
+        "ms_mean": 16444
+      },
+      {
+        "level": 1,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 31,
+        "draw": 6,
+        "score_pct": 26.984,
+        "win_pct": 24.603,
+        "ms_mean": 15849
+      },
+      {
+        "level": 30,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 58,
+        "draw": 0,
+        "score_pct": 46.032,
+        "win_pct": 46.032,
+        "ms_mean": 13145
+      },
+      {
+        "level": 30,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 49,
+        "draw": 15,
+        "score_pct": 44.841,
+        "win_pct": 38.889,
+        "ms_mean": 13191
+      },
+      {
+        "level": 30,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 60,
+        "draw": 15,
+        "score_pct": 53.571,
+        "win_pct": 47.619,
+        "ms_mean": 12634
+      },
+      {
+        "level": 30,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 85,
+        "draw": 0,
+        "score_pct": 67.46,
+        "win_pct": 67.46,
+        "ms_mean": 13082
+      },
+      {
+        "level": 30,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 67,
+        "draw": 0,
+        "score_pct": 53.175,
+        "win_pct": 53.175,
+        "ms_mean": 16486
+      },
+      {
+        "level": 30,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 42,
+        "draw": 5,
+        "score_pct": 35.317,
+        "win_pct": 33.333,
+        "ms_mean": 13231
+      },
+      {
+        "level": 30,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 49,
+        "draw": 0,
+        "score_pct": 38.889,
+        "win_pct": 38.889,
+        "ms_mean": 16306
+      },
+      {
+        "level": 30,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 83,
+        "draw": 1,
+        "score_pct": 66.27,
+        "win_pct": 65.873,
+        "ms_mean": 15800
+      },
+      {
+        "level": 30,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 64,
+        "draw": 5,
+        "score_pct": 52.778,
+        "win_pct": 50.794,
+        "ms_mean": 14020
+      },
+      {
+        "level": 30,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 52,
+        "draw": 1,
+        "score_pct": 41.667,
+        "win_pct": 41.27,
+        "ms_mean": 14179
+      },
+      {
+        "level": 60,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 42,
+        "draw": 0,
+        "score_pct": 33.333,
+        "win_pct": 33.333,
+        "ms_mean": 10510
+      },
+      {
+        "level": 60,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 49,
+        "draw": 7,
+        "score_pct": 41.667,
+        "win_pct": 38.889,
+        "ms_mean": 10509
+      },
+      {
+        "level": 60,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 38,
+        "draw": 5,
+        "score_pct": 32.143,
+        "win_pct": 30.159,
+        "ms_mean": 10557
+      },
+      {
+        "level": 60,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 98,
+        "draw": 2,
+        "score_pct": 78.571,
+        "win_pct": 77.778,
+        "ms_mean": 10330
+      },
+      {
+        "level": 60,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 80,
+        "draw": 0,
+        "score_pct": 63.492,
+        "win_pct": 63.492,
+        "ms_mean": 13476
+      },
+      {
+        "level": 60,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 43,
+        "draw": 5,
+        "score_pct": 36.111,
+        "win_pct": 34.127,
+        "ms_mean": 10460
+      },
+      {
+        "level": 60,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 34,
+        "draw": 0,
+        "score_pct": 26.984,
+        "win_pct": 26.984,
+        "ms_mean": 13505
+      },
+      {
+        "level": 60,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 87,
+        "draw": 5,
+        "score_pct": 71.032,
+        "win_pct": 69.048,
+        "ms_mean": 13559
+      },
+      {
+        "level": 60,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 37,
+        "draw": 7,
+        "score_pct": 32.143,
+        "win_pct": 29.365,
+        "ms_mean": 12136
+      },
+      {
+        "level": 60,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 103,
+        "draw": 7,
+        "score_pct": 84.524,
+        "win_pct": 81.746,
+        "ms_mean": 10371
+      },
+      {
+        "level": 90,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 59,
+        "draw": 0,
+        "score_pct": 46.825,
+        "win_pct": 46.825,
+        "ms_mean": 9492
+      },
+      {
+        "level": 90,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 33,
+        "draw": 0,
+        "score_pct": 26.19,
+        "win_pct": 26.19,
+        "ms_mean": 9439
+      },
+      {
+        "level": 90,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 25,
+        "draw": 2,
+        "score_pct": 20.635,
+        "win_pct": 19.841,
+        "ms_mean": 9322
+      },
+      {
+        "level": 90,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 98,
+        "draw": 0,
+        "score_pct": 77.778,
+        "win_pct": 77.778,
+        "ms_mean": 9336
+      },
+      {
+        "level": 90,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 66,
+        "draw": 0,
+        "score_pct": 52.381,
+        "win_pct": 52.381,
+        "ms_mean": 12594
+      },
+      {
+        "level": 90,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 44,
+        "draw": 2,
+        "score_pct": 35.714,
+        "win_pct": 34.921,
+        "ms_mean": 9282
+      },
+      {
+        "level": 90,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 50,
+        "draw": 0,
+        "score_pct": 39.683,
+        "win_pct": 39.683,
+        "ms_mean": 12093
+      },
+      {
+        "level": 90,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 100,
+        "draw": 0,
+        "score_pct": 79.365,
+        "win_pct": 79.365,
+        "ms_mean": 12579
+      },
+      {
+        "level": 90,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 57,
+        "draw": 0,
+        "score_pct": 45.238,
+        "win_pct": 45.238,
+        "ms_mean": 11269
+      },
+      {
+        "level": 90,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 96,
+        "draw": 0,
+        "score_pct": 76.19,
+        "win_pct": 76.19,
+        "ms_mean": 9610
+      },
+      {
+        "level": 120,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 81,
+        "draw": 0,
+        "score_pct": 64.286,
+        "win_pct": 64.286,
+        "ms_mean": 7349
+      },
+      {
+        "level": 120,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 35,
+        "draw": 9,
+        "score_pct": 31.349,
+        "win_pct": 27.778,
+        "ms_mean": 7340
+      },
+      {
+        "level": 120,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 23,
+        "draw": 9,
+        "score_pct": 21.825,
+        "win_pct": 18.254,
+        "ms_mean": 7633
+      },
+      {
+        "level": 120,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 82,
+        "draw": 2,
+        "score_pct": 65.873,
+        "win_pct": 65.079,
+        "ms_mean": 8066
+      },
+      {
+        "level": 120,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 76,
+        "draw": 0,
+        "score_pct": 60.317,
+        "win_pct": 60.317,
+        "ms_mean": 10550
+      },
+      {
+        "level": 120,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 27,
+        "draw": 18,
+        "score_pct": 28.571,
+        "win_pct": 21.429,
+        "ms_mean": 7952
+      },
+      {
+        "level": 120,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 41,
+        "draw": 0,
+        "score_pct": 32.54,
+        "win_pct": 32.54,
+        "ms_mean": 10102
+      },
+      {
+        "level": 120,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 103,
+        "draw": 0,
+        "score_pct": 81.746,
+        "win_pct": 81.746,
+        "ms_mean": 10614
+      },
+      {
+        "level": 120,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 58,
+        "draw": 0,
+        "score_pct": 46.032,
+        "win_pct": 46.032,
+        "ms_mean": 9701
+      },
+      {
+        "level": 120,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 84,
+        "draw": 2,
+        "score_pct": 67.46,
+        "win_pct": 66.667,
+        "ms_mean": 8320
+      },
+      {
+        "level": 150,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 77,
+        "draw": 0,
+        "score_pct": 61.111,
+        "win_pct": 61.111,
+        "ms_mean": 6356
+      },
+      {
+        "level": 150,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 23,
+        "draw": 2,
+        "score_pct": 19.048,
+        "win_pct": 18.254,
+        "ms_mean": 5891
+      },
+      {
+        "level": 150,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 17,
+        "draw": 2,
+        "score_pct": 14.286,
+        "win_pct": 13.492,
+        "ms_mean": 6016
+      },
+      {
+        "level": 150,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 69,
+        "draw": 3,
+        "score_pct": 55.952,
+        "win_pct": 54.762,
+        "ms_mean": 6883
+      },
+      {
+        "level": 150,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 80,
+        "draw": 2,
+        "score_pct": 64.286,
+        "win_pct": 63.492,
+        "ms_mean": 8271
+      },
+      {
+        "level": 150,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 62,
+        "draw": 2,
+        "score_pct": 50.0,
+        "win_pct": 49.206,
+        "ms_mean": 5946
+      },
+      {
+        "level": 150,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 43,
+        "draw": 0,
+        "score_pct": 34.127,
+        "win_pct": 34.127,
+        "ms_mean": 8572
+      },
+      {
+        "level": 150,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 104,
+        "draw": 0,
+        "score_pct": 82.54,
+        "win_pct": 82.54,
+        "ms_mean": 9021
+      },
+      {
+        "level": 150,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 57,
+        "draw": 0,
+        "score_pct": 45.238,
+        "win_pct": 45.238,
+        "ms_mean": 8606
+      },
+      {
+        "level": 150,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 91,
+        "draw": 3,
+        "score_pct": 73.413,
+        "win_pct": 72.222,
+        "ms_mean": 7162
+      }
+    ],
+    "by_build": {
+      "preset": {
+        "objective": 0.034966,
+        "score_min": 0.0,
+        "score_max": 0.9074074074074074,
+        "flag_30_70": 27,
+        "flag_35_65": 36,
+        "times": {
+          "1": 12.782,
+          "30": 11.518,
+          "60": 9.469,
+          "90": 8.56,
+          "120": 7.157,
+          "150": 5.776
+        },
+        "draws": 18,
+        "n": 810
+      },
+      "balanced": {
+        "objective": 0.031263,
+        "score_min": 0.1111111111111111,
+        "score_max": 0.8888888888888888,
+        "flag_30_70": 22,
+        "flag_35_65": 34,
+        "times": {
+          "1": 12.677,
+          "30": 11.266,
+          "60": 9.384,
+          "90": 8.3,
+          "120": 6.62,
+          "150": 4.818
+        },
+        "draws": 27,
+        "n": 810
+      },
+      "offense": {
+        "objective": 0.040867,
+        "score_min": 0.05555555555555555,
+        "score_max": 1.0,
+        "flag_30_70": 24,
+        "flag_35_65": 38,
+        "times": {
+          "1": 6.652,
+          "30": 5.664,
+          "60": 3.839,
+          "90": 3.157,
+          "120": 2.402,
+          "150": 2.242
+        },
+        "draws": 24,
+        "n": 540
+      },
+      "guard": {
+        "objective": 0.021694,
+        "score_min": 0.16666666666666666,
+        "score_max": 0.7777777777777778,
+        "flag_30_70": 17,
+        "flag_35_65": 34,
+        "times": {
+          "1": 42.127,
+          "30": 34.638,
+          "60": 27.275,
+          "90": 24.186,
+          "120": 20.189,
+          "150": 17.234
+        },
+        "draws": 4,
+        "n": 540
+      },
+      "agile": {
+        "objective": 0.027026,
+        "score_min": 0.16666666666666666,
+        "score_max": 0.9166666666666666,
+        "flag_30_70": 18,
+        "flag_35_65": 32,
+        "times": {
+          "1": 13.951,
+          "30": 13.211,
+          "60": 11.652,
+          "90": 12.111,
+          "120": 11.016,
+          "150": 10.176
+        },
+        "draws": 10,
+        "n": 540
+      },
+      "precision": {
+        "objective": 0.032984,
+        "score_min": 0.1111111111111111,
+        "score_max": 1.0,
+        "flag_30_70": 24,
+        "flag_35_65": 36,
+        "times": {
+          "1": 12.892,
+          "30": 11.763,
+          "60": 9.743,
+          "90": 8.766,
+          "120": 7.067,
+          "150": 5.365
+        },
+        "draws": 18,
+        "n": 540
+      }
+    },
+    "neutral": {
+      "objective": 0.050466,
+      "score_min": 0.0,
+      "score_max": 1.0,
+      "flag_30_70": 31,
+      "flag_35_65": 39,
+      "times": {
+        "1": 13.228,
+        "30": 11.895,
+        "60": 9.852,
+        "90": 8.937,
+        "120": 7.476,
+        "150": 6.139
+      },
+      "draws": 13,
+      "n": 270
+    },
+    "mid": {
+      "objective": 0.027383,
+      "score_min": 0.16666666666666666,
+      "score_max": 0.8333333333333334,
+      "flag_30_70": 20,
+      "flag_35_65": 29,
+      "times": {
+        "15": 12.344,
+        "45": 11.028,
+        "75": 9.009,
+        "105": 8.114,
+        "135": 6.642
+      },
+      "draws": 9,
+      "n": 450
+    },
+    "team": {
+      "five_elements": {
+        "n": 60,
+        "wins": 29,
+        "draw": 0,
+        "score_pct": 48.33
+      },
+      "double_melee": {
+        "n": 60,
+        "wins": 34,
+        "draw": 0,
+        "score_pct": 56.67
+      },
+      "ranged": {
+        "n": 60,
+        "wins": 30,
+        "draw": 0,
+        "score_pct": 50.0
+      },
+      "poison": {
+        "n": 60,
+        "wins": 14,
+        "draw": 0,
+        "score_pct": 23.33
+      },
+      "healing": {
+        "n": 60,
+        "wins": 43,
+        "draw": 0,
+        "score_pct": 71.67
+      },
+      "burst": {
+        "n": 60,
+        "wins": 30,
+        "draw": 0,
+        "score_pct": 50.0
+      }
+    },
+    "team_random_outcomes": {
+      "elimination": 72
+    },
+    "stress": {
+      "attack": {
+        "extreme_win": 38,
+        "draw": 7,
+        "preset_win": 15
+      },
+      "evade": {
+        "preset_win": 10,
+        "draw": 50
+      },
+      "accuracy": {
+        "preset_win": 60
+      },
+      "hp": {
+        "preset_win": 60
+      },
+      "external_def": {
+        "draw": 12,
+        "preset_win": 48
+      },
+      "internal_def": {
+        "preset_win": 46,
+        "draw": 14
+      }
+    },
+    "mirror_checked": 378,
+    "mirror_failed": 0,
+    "duration": {
+      "1": {
+        "mean": 16.258,
+        "median": 13.305,
+        "under_5": 0,
+        "under_12": 203,
+        "n": 630
+      },
+      "30": {
+        "mean": 14.207,
+        "median": 11.45,
+        "under_5": 28,
+        "under_12": 331,
+        "n": 630
+      },
+      "60": {
+        "mean": 11.541,
+        "median": 9.65,
+        "under_5": 85,
+        "under_12": 434,
+        "n": 630
+      },
+      "90": {
+        "mean": 10.502,
+        "median": 8.875,
+        "under_5": 111,
+        "under_12": 457,
+        "n": 630
+      },
+      "120": {
+        "mean": 8.763,
+        "median": 7.239,
+        "under_5": 172,
+        "under_12": 489,
+        "n": 630
+      },
+      "150": {
+        "mean": 7.273,
+        "median": 5.454,
+        "under_5": 297,
+        "under_12": 494,
+        "n": 630
+      }
+    }
+  },
+  "after": {
+    "slot_summary": [
+      {
+        "level": 1,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 9,
+        "draw": 0,
+        "score_pct": 50.0
+      },
+      {
+        "level": 1,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 9,
+        "draw": 1,
+        "score_pct": 52.778
+      },
+      {
+        "level": 1,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 15,
+        "draw": 2,
+        "score_pct": 88.889
+      },
+      {
+        "level": 1,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 5,
+        "draw": 3,
+        "score_pct": 36.111
+      },
+      {
+        "level": 1,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 8,
+        "draw": 2,
+        "score_pct": 50.0
+      },
+      {
+        "level": 1,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 9,
+        "draw": 1,
+        "score_pct": 52.778
+      },
+      {
+        "level": 1,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 10,
+        "draw": 3,
+        "score_pct": 63.889
+      },
+      {
+        "level": 1,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 5,
+        "draw": 2,
+        "score_pct": 33.333
+      },
+      {
+        "level": 1,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 10,
+        "draw": 1,
+        "score_pct": 58.333
+      },
+      {
+        "level": 1,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 2,
+        "draw": 1,
+        "score_pct": 13.889
+      },
+      {
+        "level": 30,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 4,
+        "draw": 1,
+        "score_pct": 25.0
+      },
+      {
+        "level": 30,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 13,
+        "draw": 1,
+        "score_pct": 75.0
+      },
+      {
+        "level": 30,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 11,
+        "draw": 1,
+        "score_pct": 63.889
+      },
+      {
+        "level": 30,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 6,
+        "draw": 1,
+        "score_pct": 36.111
+      },
+      {
+        "level": 30,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 12,
+        "draw": 0,
+        "score_pct": 66.667
+      },
+      {
+        "level": 30,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 6,
+        "draw": 2,
+        "score_pct": 38.889
+      },
+      {
+        "level": 30,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 8,
+        "draw": 0,
+        "score_pct": 44.444
+      },
+      {
+        "level": 30,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 13,
+        "draw": 0,
+        "score_pct": 72.222
+      },
+      {
+        "level": 30,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 7,
+        "draw": 0,
+        "score_pct": 38.889
+      },
+      {
+        "level": 30,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 6,
+        "draw": 2,
+        "score_pct": 38.889
+      },
+      {
+        "level": 60,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 6,
+        "draw": 0,
+        "score_pct": 33.333
+      },
+      {
+        "level": 60,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 10,
+        "draw": 1,
+        "score_pct": 58.333
+      },
+      {
+        "level": 60,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 11,
+        "draw": 0,
+        "score_pct": 61.111
+      },
+      {
+        "level": 60,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 6,
+        "draw": 0,
+        "score_pct": 33.333
+      },
+      {
+        "level": 60,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 13,
+        "draw": 0,
+        "score_pct": 72.222
+      },
+      {
+        "level": 60,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 7,
+        "draw": 1,
+        "score_pct": 41.667
+      },
+      {
+        "level": 60,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 10,
+        "draw": 0,
+        "score_pct": 55.556
+      },
+      {
+        "level": 60,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 10,
+        "draw": 1,
+        "score_pct": 58.333
+      },
+      {
+        "level": 60,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 7,
+        "draw": 0,
+        "score_pct": 38.889
+      },
+      {
+        "level": 60,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 8,
+        "draw": 1,
+        "score_pct": 47.222
+      },
+      {
+        "level": 90,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 6,
+        "draw": 0,
+        "score_pct": 33.333
+      },
+      {
+        "level": 90,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 14,
+        "draw": 0,
+        "score_pct": 77.778
+      },
+      {
+        "level": 90,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 11,
+        "draw": 0,
+        "score_pct": 61.111
+      },
+      {
+        "level": 90,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 6,
+        "draw": 2,
+        "score_pct": 38.889
+      },
+      {
+        "level": 90,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 6,
+        "draw": 0,
+        "score_pct": 33.333
+      },
+      {
+        "level": 90,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 6,
+        "draw": 0,
+        "score_pct": 33.333
+      },
+      {
+        "level": 90,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 11,
+        "draw": 0,
+        "score_pct": 61.111
+      },
+      {
+        "level": 90,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 13,
+        "draw": 0,
+        "score_pct": 72.222
+      },
+      {
+        "level": 90,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 7,
+        "draw": 0,
+        "score_pct": 38.889
+      },
+      {
+        "level": 90,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 8,
+        "draw": 2,
+        "score_pct": 50.0
+      },
+      {
+        "level": 120,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 6,
+        "draw": 2,
+        "score_pct": 38.889
+      },
+      {
+        "level": 120,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 11,
+        "draw": 0,
+        "score_pct": 61.111
+      },
+      {
+        "level": 120,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 13,
+        "draw": 0,
+        "score_pct": 72.222
+      },
+      {
+        "level": 120,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 9,
+        "draw": 1,
+        "score_pct": 52.778
+      },
+      {
+        "level": 120,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 5,
+        "draw": 0,
+        "score_pct": 27.778
+      },
+      {
+        "level": 120,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 8,
+        "draw": 0,
+        "score_pct": 44.444
+      },
+      {
+        "level": 120,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 11,
+        "draw": 0,
+        "score_pct": 61.111
+      },
+      {
+        "level": 120,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 14,
+        "draw": 1,
+        "score_pct": 80.556
+      },
+      {
+        "level": 120,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 4,
+        "draw": 1,
+        "score_pct": 25.0
+      },
+      {
+        "level": 120,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 6,
+        "draw": 1,
+        "score_pct": 36.111
+      },
+      {
+        "level": 150,
+        "branch": "cb_bong",
+        "n": 18,
+        "wins": 10,
+        "draw": 1,
+        "score_pct": 58.333
+      },
+      {
+        "level": 150,
+        "branch": "cb_chuong",
+        "n": 18,
+        "wins": 13,
+        "draw": 1,
+        "score_pct": 75.0
+      },
+      {
+        "level": 150,
+        "branch": "nd_chuong",
+        "n": 18,
+        "wins": 13,
+        "draw": 0,
+        "score_pct": 72.222
+      },
+      {
+        "level": 150,
+        "branch": "nd_dao",
+        "n": 18,
+        "wins": 5,
+        "draw": 1,
+        "score_pct": 30.556
+      },
+      {
+        "level": 150,
+        "branch": "nm_chuong",
+        "n": 18,
+        "wins": 8,
+        "draw": 0,
+        "score_pct": 44.444
+      },
+      {
+        "level": 150,
+        "branch": "nm_kiem",
+        "n": 18,
+        "wins": 7,
+        "draw": 0,
+        "score_pct": 38.889
+      },
+      {
+        "level": 150,
+        "branch": "tl_con",
+        "n": 18,
+        "wins": 10,
+        "draw": 0,
+        "score_pct": 55.556
+      },
+      {
+        "level": 150,
+        "branch": "tl_quyen",
+        "n": 18,
+        "wins": 7,
+        "draw": 1,
+        "score_pct": 41.667
+      },
+      {
+        "level": 150,
+        "branch": "vd_khi",
+        "n": 18,
+        "wins": 9,
+        "draw": 1,
+        "score_pct": 52.778
+      },
+      {
+        "level": 150,
+        "branch": "vd_kiem",
+        "n": 18,
+        "wins": 4,
+        "draw": 3,
+        "score_pct": 30.556
+      }
+    ],
+    "slot_aggregate": {
+      "tl_con": 56.94,
+      "tl_quyen": 59.72,
+      "cb_bong": 39.81,
+      "cb_chuong": 66.67,
+      "vd_kiem": 36.11,
+      "vd_khi": 42.13,
+      "nm_kiem": 41.67,
+      "nm_chuong": 49.07,
+      "nd_dao": 37.96,
+      "nd_chuong": 69.91
+    },
+    "mixed": {
+      "objective": 0.00197,
+      "score_min": 0.3888888888888889,
+      "score_max": 0.6388888888888888,
+      "flag_30_70": 0,
+      "flag_35_65": 0,
+      "times": {
+        "1": 15.025,
+        "30": 14.046,
+        "60": 12.861,
+        "90": 11.819,
+        "120": 10.97,
+        "150": 10.196
+      },
+      "draws": 0,
+      "n": 1080
+    },
+    "all_count": 6732,
+    "main": {
+      "objective": 0.001219,
+      "score_min": 0.4126984126984127,
+      "score_max": 0.6507936507936508,
+      "flag_30_70": 0,
+      "flag_35_65": 1,
+      "times": {
+        "1": 18.959,
+        "30": 17.341,
+        "60": 15.534,
+        "90": 14.066,
+        "120": 13.068,
+        "150": 12.341
+      },
+      "draws": 2,
+      "n": 3780
+    },
+    "main_by_branch": [
+      {
+        "level": 1,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 65,
+        "draw": 0,
+        "score_pct": 51.587,
+        "win_pct": 51.587,
+        "ms_mean": 17806
+      },
+      {
+        "level": 1,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 61,
+        "draw": 0,
+        "score_pct": 48.413,
+        "win_pct": 48.413,
+        "ms_mean": 17893
+      },
+      {
+        "level": 1,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 52,
+        "draw": 0,
+        "score_pct": 41.27,
+        "win_pct": 41.27,
+        "ms_mean": 17787
+      },
+      {
+        "level": 1,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 67,
+        "draw": 0,
+        "score_pct": 53.175,
+        "win_pct": 53.175,
+        "ms_mean": 17728
+      },
+      {
+        "level": 1,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 60,
+        "draw": 2,
+        "score_pct": 48.413,
+        "win_pct": 47.619,
+        "ms_mean": 21247
+      },
+      {
+        "level": 1,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 61,
+        "draw": 0,
+        "score_pct": 48.413,
+        "win_pct": 48.413,
+        "ms_mean": 18099
+      },
+      {
+        "level": 1,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 64,
+        "draw": 2,
+        "score_pct": 51.587,
+        "win_pct": 50.794,
+        "ms_mean": 22494
+      },
+      {
+        "level": 1,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 59,
+        "draw": 0,
+        "score_pct": 46.825,
+        "win_pct": 46.825,
+        "ms_mean": 19680
+      },
+      {
+        "level": 1,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 57,
+        "draw": 0,
+        "score_pct": 45.238,
+        "win_pct": 45.238,
+        "ms_mean": 19256
+      },
+      {
+        "level": 1,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 82,
+        "draw": 0,
+        "score_pct": 65.079,
+        "win_pct": 65.079,
+        "ms_mean": 17605
+      },
+      {
+        "level": 30,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 58,
+        "draw": 0,
+        "score_pct": 46.032,
+        "win_pct": 46.032,
+        "ms_mean": 16108
+      },
+      {
+        "level": 30,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 61,
+        "draw": 0,
+        "score_pct": 48.413,
+        "win_pct": 48.413,
+        "ms_mean": 16148
+      },
+      {
+        "level": 30,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 71,
+        "draw": 0,
+        "score_pct": 56.349,
+        "win_pct": 56.349,
+        "ms_mean": 15612
+      },
+      {
+        "level": 30,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 61,
+        "draw": 0,
+        "score_pct": 48.413,
+        "win_pct": 48.413,
+        "ms_mean": 16491
+      },
+      {
+        "level": 30,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 61,
+        "draw": 0,
+        "score_pct": 48.413,
+        "win_pct": 48.413,
+        "ms_mean": 19631
+      },
+      {
+        "level": 30,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 59,
+        "draw": 0,
+        "score_pct": 46.825,
+        "win_pct": 46.825,
+        "ms_mean": 16318
+      },
+      {
+        "level": 30,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 67,
+        "draw": 0,
+        "score_pct": 53.175,
+        "win_pct": 53.175,
+        "ms_mean": 20211
+      },
+      {
+        "level": 30,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 62,
+        "draw": 0,
+        "score_pct": 49.206,
+        "win_pct": 49.206,
+        "ms_mean": 18781
+      },
+      {
+        "level": 30,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 62,
+        "draw": 0,
+        "score_pct": 49.206,
+        "win_pct": 49.206,
+        "ms_mean": 17561
+      },
+      {
+        "level": 30,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 68,
+        "draw": 0,
+        "score_pct": 53.968,
+        "win_pct": 53.968,
+        "ms_mean": 16553
+      },
+      {
+        "level": 60,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 64,
+        "draw": 0,
+        "score_pct": 50.794,
+        "win_pct": 50.794,
+        "ms_mean": 13937
+      },
+      {
+        "level": 60,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 59,
+        "draw": 0,
+        "score_pct": 46.825,
+        "win_pct": 46.825,
+        "ms_mean": 14191
+      },
+      {
+        "level": 60,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 69,
+        "draw": 0,
+        "score_pct": 54.762,
+        "win_pct": 54.762,
+        "ms_mean": 13581
+      },
+      {
+        "level": 60,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 67,
+        "draw": 0,
+        "score_pct": 53.175,
+        "win_pct": 53.175,
+        "ms_mean": 14958
+      },
+      {
+        "level": 60,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 61,
+        "draw": 0,
+        "score_pct": 48.413,
+        "win_pct": 48.413,
+        "ms_mean": 17977
+      },
+      {
+        "level": 60,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 61,
+        "draw": 0,
+        "score_pct": 48.413,
+        "win_pct": 48.413,
+        "ms_mean": 14130
+      },
+      {
+        "level": 60,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 63,
+        "draw": 0,
+        "score_pct": 50.0,
+        "win_pct": 50.0,
+        "ms_mean": 18426
+      },
+      {
+        "level": 60,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 61,
+        "draw": 0,
+        "score_pct": 48.413,
+        "win_pct": 48.413,
+        "ms_mean": 17425
+      },
+      {
+        "level": 60,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 57,
+        "draw": 0,
+        "score_pct": 45.238,
+        "win_pct": 45.238,
+        "ms_mean": 15395
+      },
+      {
+        "level": 60,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 68,
+        "draw": 0,
+        "score_pct": 53.968,
+        "win_pct": 53.968,
+        "ms_mean": 15322
+      },
+      {
+        "level": 90,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 63,
+        "draw": 0,
+        "score_pct": 50.0,
+        "win_pct": 50.0,
+        "ms_mean": 12473
+      },
+      {
+        "level": 90,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 55,
+        "draw": 0,
+        "score_pct": 43.651,
+        "win_pct": 43.651,
+        "ms_mean": 12138
+      },
+      {
+        "level": 90,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 59,
+        "draw": 0,
+        "score_pct": 46.825,
+        "win_pct": 46.825,
+        "ms_mean": 11949
+      },
+      {
+        "level": 90,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 60,
+        "draw": 0,
+        "score_pct": 47.619,
+        "win_pct": 47.619,
+        "ms_mean": 13753
+      },
+      {
+        "level": 90,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 56,
+        "draw": 0,
+        "score_pct": 44.444,
+        "win_pct": 44.444,
+        "ms_mean": 16098
+      },
+      {
+        "level": 90,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 64,
+        "draw": 0,
+        "score_pct": 50.794,
+        "win_pct": 50.794,
+        "ms_mean": 12792
+      },
+      {
+        "level": 90,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 72,
+        "draw": 0,
+        "score_pct": 57.143,
+        "win_pct": 57.143,
+        "ms_mean": 16450
+      },
+      {
+        "level": 90,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 69,
+        "draw": 0,
+        "score_pct": 54.762,
+        "win_pct": 54.762,
+        "ms_mean": 16604
+      },
+      {
+        "level": 90,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 59,
+        "draw": 0,
+        "score_pct": 46.825,
+        "win_pct": 46.825,
+        "ms_mean": 14321
+      },
+      {
+        "level": 90,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 73,
+        "draw": 0,
+        "score_pct": 57.937,
+        "win_pct": 57.937,
+        "ms_mean": 14082
+      },
+      {
+        "level": 120,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 65,
+        "draw": 0,
+        "score_pct": 51.587,
+        "win_pct": 51.587,
+        "ms_mean": 11490
+      },
+      {
+        "level": 120,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 63,
+        "draw": 0,
+        "score_pct": 50.0,
+        "win_pct": 50.0,
+        "ms_mean": 11127
+      },
+      {
+        "level": 120,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 63,
+        "draw": 0,
+        "score_pct": 50.0,
+        "win_pct": 50.0,
+        "ms_mean": 10871
+      },
+      {
+        "level": 120,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 60,
+        "draw": 0,
+        "score_pct": 47.619,
+        "win_pct": 47.619,
+        "ms_mean": 12853
+      },
+      {
+        "level": 120,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 61,
+        "draw": 0,
+        "score_pct": 48.413,
+        "win_pct": 48.413,
+        "ms_mean": 14631
+      },
+      {
+        "level": 120,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 63,
+        "draw": 0,
+        "score_pct": 50.0,
+        "win_pct": 50.0,
+        "ms_mean": 11641
+      },
+      {
+        "level": 120,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 66,
+        "draw": 0,
+        "score_pct": 52.381,
+        "win_pct": 52.381,
+        "ms_mean": 15598
+      },
+      {
+        "level": 120,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 63,
+        "draw": 0,
+        "score_pct": 50.0,
+        "win_pct": 50.0,
+        "ms_mean": 16223
+      },
+      {
+        "level": 120,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 54,
+        "draw": 0,
+        "score_pct": 42.857,
+        "win_pct": 42.857,
+        "ms_mean": 13116
+      },
+      {
+        "level": 120,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 72,
+        "draw": 0,
+        "score_pct": 57.143,
+        "win_pct": 57.143,
+        "ms_mean": 13134
+      },
+      {
+        "level": 150,
+        "branch": "cb_bong",
+        "n": 126,
+        "win": 64,
+        "draw": 0,
+        "score_pct": 50.794,
+        "win_pct": 50.794,
+        "ms_mean": 10683
+      },
+      {
+        "level": 150,
+        "branch": "cb_chuong",
+        "n": 126,
+        "win": 62,
+        "draw": 0,
+        "score_pct": 49.206,
+        "win_pct": 49.206,
+        "ms_mean": 10201
+      },
+      {
+        "level": 150,
+        "branch": "nd_chuong",
+        "n": 126,
+        "win": 59,
+        "draw": 0,
+        "score_pct": 46.825,
+        "win_pct": 46.825,
+        "ms_mean": 9649
+      },
+      {
+        "level": 150,
+        "branch": "nd_dao",
+        "n": 126,
+        "win": 61,
+        "draw": 0,
+        "score_pct": 48.413,
+        "win_pct": 48.413,
+        "ms_mean": 12069
+      },
+      {
+        "level": 150,
+        "branch": "nm_chuong",
+        "n": 126,
+        "win": 65,
+        "draw": 0,
+        "score_pct": 51.587,
+        "win_pct": 51.587,
+        "ms_mean": 14109
+      },
+      {
+        "level": 150,
+        "branch": "nm_kiem",
+        "n": 126,
+        "win": 57,
+        "draw": 0,
+        "score_pct": 45.238,
+        "win_pct": 45.238,
+        "ms_mean": 10183
+      },
+      {
+        "level": 150,
+        "branch": "tl_con",
+        "n": 126,
+        "win": 68,
+        "draw": 0,
+        "score_pct": 53.968,
+        "win_pct": 53.968,
+        "ms_mean": 15286
+      },
+      {
+        "level": 150,
+        "branch": "tl_quyen",
+        "n": 126,
+        "win": 58,
+        "draw": 0,
+        "score_pct": 46.032,
+        "win_pct": 46.032,
+        "ms_mean": 16125
+      },
+      {
+        "level": 150,
+        "branch": "vd_khi",
+        "n": 126,
+        "win": 58,
+        "draw": 0,
+        "score_pct": 46.032,
+        "win_pct": 46.032,
+        "ms_mean": 12289
+      },
+      {
+        "level": 150,
+        "branch": "vd_kiem",
+        "n": 126,
+        "win": 78,
+        "draw": 0,
+        "score_pct": 61.905,
+        "win_pct": 61.905,
+        "ms_mean": 12814
+      }
+    ],
+    "by_build": {
+      "preset": {
+        "objective": 0.011586,
+        "score_min": 0.2222222222222222,
+        "score_max": 0.8148148148148148,
+        "flag_30_70": 8,
+        "flag_35_65": 21,
+        "times": {
+          "1": 15.052,
+          "30": 13.871,
+          "60": 12.677,
+          "90": 11.537,
+          "120": 10.842,
+          "150": 10.098
+        },
+        "draws": 0,
+        "n": 810
+      },
+      "balanced": {
+        "objective": 0.005277,
+        "score_min": 0.2222222222222222,
+        "score_max": 0.6666666666666666,
+        "flag_30_70": 1,
+        "flag_35_65": 12,
+        "times": {
+          "1": 14.559,
+          "30": 13.54,
+          "60": 12.379,
+          "90": 11.314,
+          "120": 10.433,
+          "150": 9.644
+        },
+        "draws": 0,
+        "n": 810
+      },
+      "offense": {
+        "objective": 0.031592,
+        "score_min": 0.1111111111111111,
+        "score_max": 0.8888888888888888,
+        "flag_30_70": 25,
+        "flag_35_65": 43,
+        "times": {
+          "1": 7.848,
+          "30": 6.912,
+          "60": 5.897,
+          "90": 4.967,
+          "120": 4.306,
+          "150": 3.978
+        },
+        "draws": 0,
+        "n": 540
+      },
+      "guard": {
+        "objective": 0.017525,
+        "score_min": 0.2222222222222222,
+        "score_max": 0.7777777777777778,
+        "flag_30_70": 11,
+        "flag_35_65": 36,
+        "times": {
+          "1": 48.846,
+          "30": 43.258,
+          "60": 37.208,
+          "90": 31.994,
+          "120": 29.323,
+          "150": 27.041
+        },
+        "draws": 2,
+        "n": 540
+      },
+      "agile": {
+        "objective": 0.011352,
+        "score_min": 0.2777777777777778,
+        "score_max": 0.7777777777777778,
+        "flag_30_70": 12,
+        "flag_35_65": 17,
+        "times": {
+          "1": 16.762,
+          "30": 16.088,
+          "60": 15.279,
+          "90": 15.567,
+          "120": 15.242,
+          "150": 15.662
+        },
+        "draws": 0,
+        "n": 540
+      },
+      "precision": {
+        "objective": 0.007079,
+        "score_min": 0.2222222222222222,
+        "score_max": 0.6666666666666666,
+        "flag_30_70": 2,
+        "flag_35_65": 18,
+        "times": {
+          "1": 14.843,
+          "30": 14.015,
+          "60": 12.772,
+          "90": 11.659,
+          "120": 10.693,
+          "150": 10.092
+        },
+        "draws": 0,
+        "n": 540
+      }
+    },
+    "neutral": {
+      "objective": 0.01896,
+      "score_min": 0.1111111111111111,
+      "score_max": 1.0,
+      "flag_30_70": 12,
+      "flag_35_65": 28,
+      "times": {
+        "1": 15.801,
+        "30": 14.269,
+        "60": 13.093,
+        "90": 11.992,
+        "120": 11.243,
+        "150": 10.69
+      },
+      "draws": 0,
+      "n": 270
+    },
+    "mid": {
+      "objective": 0.006373,
+      "score_min": 0.3333333333333333,
+      "score_max": 0.7222222222222222,
+      "flag_30_70": 2,
+      "flag_35_65": 8,
+      "times": {
+        "15": 14.175,
+        "45": 13.236,
+        "75": 12.135,
+        "105": 11.0,
+        "135": 10.333
+      },
+      "draws": 1,
+      "n": 450
+    },
+    "team": {
+      "five_elements": {
+        "n": 60,
+        "wins": 35,
+        "draw": 0,
+        "score_pct": 58.33
+      },
+      "double_melee": {
+        "n": 60,
+        "wins": 30,
+        "draw": 0,
+        "score_pct": 50.0
+      },
+      "ranged": {
+        "n": 60,
+        "wins": 34,
+        "draw": 0,
+        "score_pct": 56.67
+      },
+      "poison": {
+        "n": 60,
+        "wins": 13,
+        "draw": 0,
+        "score_pct": 21.67
+      },
+      "healing": {
+        "n": 60,
+        "wins": 35,
+        "draw": 0,
+        "score_pct": 58.33
+      },
+      "burst": {
+        "n": 60,
+        "wins": 33,
+        "draw": 0,
+        "score_pct": 55.0
+      }
+    },
+    "team_random_outcomes": {
+      "elimination": 72
+    },
+    "stress": {
+      "attack": {
+        "extreme_win": 33,
+        "preset_win": 20,
+        "draw": 7
+      },
+      "evade": {
+        "preset_win": 10,
+        "draw": 50
+      },
+      "accuracy": {
+        "preset_win": 60
+      },
+      "hp": {
+        "preset_win": 60
+      },
+      "external_def": {
+        "draw": 23,
+        "preset_win": 37
+      },
+      "internal_def": {
+        "preset_win": 41,
+        "draw": 19
+      }
+    },
+    "mirror_checked": 378,
+    "mirror_failed": 0,
+    "duration": {
+      "1": {
+        "mean": 18.959,
+        "median": 14.385,
+        "under_5": 0,
+        "under_12": 117,
+        "n": 630
+      },
+      "30": {
+        "mean": 17.341,
+        "median": 14.075,
+        "under_5": 4,
+        "under_12": 173,
+        "n": 630
+      },
+      "60": {
+        "mean": 15.534,
+        "median": 12.958,
+        "under_5": 30,
+        "under_12": 253,
+        "n": 630
+      },
+      "90": {
+        "mean": 14.066,
+        "median": 11.793,
+        "under_5": 58,
+        "under_12": 328,
+        "n": 630
+      },
+      "120": {
+        "mean": 13.068,
+        "median": 10.609,
+        "under_5": 70,
+        "under_12": 351,
+        "n": 630
+      },
+      "150": {
+        "mean": 12.341,
+        "median": 10.205,
+        "under_5": 81,
+        "under_12": 379,
+        "n": 630
+      }
+    }
+  },
+  "fixture_checks": [
+    {
+      "name": "31 points normal vs 0 def",
+      "pass": true
+    },
+    {
+      "name": "31 vs 31 def",
+      "pass": true
+    },
+    {
+      "name": "100% reduction",
+      "pass": true
+    },
+    {
+      "name": "120 acc vs 100 evasion",
+      "pass": true
+    },
+    {
+      "name": "100 acc vs 100 evasion",
+      "pass": true
+    },
+    {
+      "name": "round half up",
+      "pass": true
+    },
+    {
+      "name": "basic growth and range tl_con",
+      "pass": true
+    },
+    {
+      "name": "tl_con tier progression 1",
+      "pass": true,
+      "detail": 192.865
+    },
+    {
+      "name": "tl_con event invariant 1",
+      "pass": true
+    },
+    {
+      "name": "tl_con stationary single-target oracle 1",
+      "pass": true,
+      "detail": {
+        "expected": 19,
+        "observed": 19
+      }
+    },
+    {
+      "name": "tl_con tier progression 30",
+      "pass": true,
+      "detail": 236.987
+    },
+    {
+      "name": "tl_con event invariant 30",
+      "pass": true
+    },
+    {
+      "name": "tl_con stationary single-target oracle 30",
+      "pass": true,
+      "detail": {
+        "expected": 25,
+        "observed": 25
+      }
+    },
+    {
+      "name": "tl_con tier progression 60",
+      "pass": true,
+      "detail": 288.449
+    },
+    {
+      "name": "tl_con event invariant 60",
+      "pass": true
+    },
+    {
+      "name": "tl_con stationary single-target oracle 60",
+      "pass": true,
+      "detail": {
+        "expected": 33,
+        "observed": 33
+      }
+    },
+    {
+      "name": "tl_con tier progression 90",
+      "pass": true,
+      "detail": 376.88
+    },
+    {
+      "name": "tl_con event invariant 90",
+      "pass": true
+    },
+    {
+      "name": "tl_con stationary single-target oracle 90",
+      "pass": true,
+      "detail": {
+        "expected": 45,
+        "observed": 45
+      }
+    },
+    {
+      "name": "tl_con tier progression 120",
+      "pass": true,
+      "detail": 415.187
+    },
+    {
+      "name": "tl_con event invariant 120",
+      "pass": true
+    },
+    {
+      "name": "tl_con stationary single-target oracle 120",
+      "pass": true,
+      "detail": {
+        "expected": 52,
+        "observed": 52
+      }
+    },
+    {
+      "name": "tl_con tier progression 150",
+      "pass": true,
+      "detail": 454.255
+    },
+    {
+      "name": "tl_con event invariant 150",
+      "pass": true
+    },
+    {
+      "name": "tl_con stationary single-target oracle 150",
+      "pass": true,
+      "detail": {
+        "expected": 59,
+        "observed": 59
+      }
+    },
+    {
+      "name": "basic growth and range tl_quyen",
+      "pass": true
+    },
+    {
+      "name": "tl_quyen tier progression 1",
+      "pass": true,
+      "detail": 269.23
+    },
+    {
+      "name": "tl_quyen event invariant 1",
+      "pass": true
+    },
+    {
+      "name": "tl_quyen stationary single-target oracle 1",
+      "pass": true,
+      "detail": {
+        "expected": 27,
+        "observed": 27
+      }
+    },
+    {
+      "name": "tl_quyen tier progression 30",
+      "pass": true,
+      "detail": 317.957
+    },
+    {
+      "name": "tl_quyen event invariant 30",
+      "pass": true
+    },
+    {
+      "name": "tl_quyen stationary single-target oracle 30",
+      "pass": true,
+      "detail": {
+        "expected": 34,
+        "observed": 34
+      }
+    },
+    {
+      "name": "tl_quyen tier progression 60",
+      "pass": true,
+      "detail": 324.317
+    },
+    {
+      "name": "tl_quyen event invariant 60",
+      "pass": true
+    },
+    {
+      "name": "tl_quyen stationary single-target oracle 60",
+      "pass": true,
+      "detail": {
+        "expected": 36,
+        "observed": 36
+      }
+    },
+    {
+      "name": "tl_quyen tier progression 90",
+      "pass": true,
+      "detail": 330.803
+    },
+    {
+      "name": "tl_quyen event invariant 90",
+      "pass": true
+    },
+    {
+      "name": "tl_quyen stationary single-target oracle 90",
+      "pass": true,
+      "detail": {
+        "expected": 39,
+        "observed": 39
+      }
+    },
+    {
+      "name": "tl_quyen tier progression 120",
+      "pass": true,
+      "detail": 337.419
+    },
+    {
+      "name": "tl_quyen event invariant 120",
+      "pass": true
+    },
+    {
+      "name": "tl_quyen stationary single-target oracle 120",
+      "pass": true,
+      "detail": {
+        "expected": 42,
+        "observed": 42
+      }
+    },
+    {
+      "name": "tl_quyen tier progression 150",
+      "pass": true,
+      "detail": 345.75
+    },
+    {
+      "name": "tl_quyen event invariant 150",
+      "pass": true
+    },
+    {
+      "name": "tl_quyen stationary single-target oracle 150",
+      "pass": true,
+      "detail": {
+        "expected": 45,
+        "observed": 45
+      }
+    },
+    {
+      "name": "basic growth and range cb_bong",
+      "pass": true
+    },
+    {
+      "name": "cb_bong tier progression 1",
+      "pass": true,
+      "detail": 198.685
+    },
+    {
+      "name": "cb_bong event invariant 1",
+      "pass": true
+    },
+    {
+      "name": "cb_bong stationary single-target oracle 1",
+      "pass": true,
+      "detail": {
+        "expected": 20,
+        "observed": 20
+      }
+    },
+    {
+      "name": "cb_bong tier progression 30",
+      "pass": true,
+      "detail": 283.75
+    },
+    {
+      "name": "cb_bong event invariant 30",
+      "pass": true
+    },
+    {
+      "name": "cb_bong stationary single-target oracle 30",
+      "pass": true,
+      "detail": {
+        "expected": 30,
+        "observed": 30
+      }
+    },
+    {
+      "name": "cb_bong tier progression 60",
+      "pass": true,
+      "detail": 348.707
+    },
+    {
+      "name": "cb_bong event invariant 60",
+      "pass": true
+    },
+    {
+      "name": "cb_bong stationary single-target oracle 60",
+      "pass": true,
+      "detail": {
+        "expected": 39,
+        "observed": 39
+      }
+    },
+    {
+      "name": "cb_bong tier progression 90",
+      "pass": true,
+      "detail": 355.682
+    },
+    {
+      "name": "cb_bong event invariant 90",
+      "pass": true
+    },
+    {
+      "name": "cb_bong stationary single-target oracle 90",
+      "pass": true,
+      "detail": {
+        "expected": 42,
+        "observed": 42
+      }
+    },
+    {
+      "name": "cb_bong tier progression 120",
+      "pass": true,
+      "detail": 422.243
+    },
+    {
+      "name": "cb_bong event invariant 120",
+      "pass": true
+    },
+    {
+      "name": "cb_bong stationary single-target oracle 120",
+      "pass": true,
+      "detail": {
+        "expected": 53,
+        "observed": 53
+      }
+    },
+    {
+      "name": "cb_bong tier progression 150",
+      "pass": true,
+      "detail": 528.352
+    },
+    {
+      "name": "cb_bong event invariant 150",
+      "pass": true
+    },
+    {
+      "name": "cb_bong stationary single-target oracle 150",
+      "pass": true,
+      "detail": {
+        "expected": 69,
+        "observed": 69
+      }
+    },
+    {
+      "name": "basic growth and range cb_chuong",
+      "pass": true
+    },
+    {
+      "name": "cb_chuong tier progression 1",
+      "pass": true,
+      "detail": 175.121
+    },
+    {
+      "name": "cb_chuong event invariant 1",
+      "pass": true
+    },
+    {
+      "name": "cb_chuong stationary single-target oracle 1",
+      "pass": true,
+      "detail": {
+        "expected": 18,
+        "observed": 18
+      }
+    },
+    {
+      "name": "cb_chuong tier progression 30",
+      "pass": true,
+      "detail": 242.414
+    },
+    {
+      "name": "cb_chuong event invariant 30",
+      "pass": true
+    },
+    {
+      "name": "cb_chuong stationary single-target oracle 30",
+      "pass": true,
+      "detail": {
+        "expected": 26,
+        "observed": 26
+      }
+    },
+    {
+      "name": "cb_chuong tier progression 60",
+      "pass": true,
+      "detail": 320.476
+    },
+    {
+      "name": "cb_chuong event invariant 60",
+      "pass": true
+    },
+    {
+      "name": "cb_chuong stationary single-target oracle 60",
+      "pass": true,
+      "detail": {
+        "expected": 35,
+        "observed": 35
+      }
+    },
+    {
+      "name": "cb_chuong tier progression 90",
+      "pass": true,
+      "detail": 440.387
+    },
+    {
+      "name": "cb_chuong event invariant 90",
+      "pass": true
+    },
+    {
+      "name": "cb_chuong stationary single-target oracle 90",
+      "pass": true,
+      "detail": {
+        "expected": 52,
+        "observed": 52
+      }
+    },
+    {
+      "name": "cb_chuong tier progression 120",
+      "pass": true,
+      "detail": 476.804
+    },
+    {
+      "name": "cb_chuong event invariant 120",
+      "pass": true
+    },
+    {
+      "name": "cb_chuong stationary single-target oracle 120",
+      "pass": true,
+      "detail": {
+        "expected": 59,
+        "observed": 59
+      }
+    },
+    {
+      "name": "cb_chuong tier progression 150",
+      "pass": true,
+      "detail": 541.842
+    },
+    {
+      "name": "cb_chuong event invariant 150",
+      "pass": true
+    },
+    {
+      "name": "cb_chuong stationary single-target oracle 150",
+      "pass": true,
+      "detail": {
+        "expected": 71,
+        "observed": 71
+      }
+    },
+    {
+      "name": "basic growth and range vd_kiem",
+      "pass": true
+    },
+    {
+      "name": "vd_kiem tier progression 1",
+      "pass": true,
+      "detail": 317.462
+    },
+    {
+      "name": "vd_kiem event invariant 1",
+      "pass": true
+    },
+    {
+      "name": "vd_kiem stationary single-target oracle 1",
+      "pass": true,
+      "detail": {
+        "expected": 32,
+        "observed": 32
+      }
+    },
+    {
+      "name": "vd_kiem tier progression 30",
+      "pass": true,
+      "detail": 350.448
+    },
+    {
+      "name": "vd_kiem event invariant 30",
+      "pass": true
+    },
+    {
+      "name": "vd_kiem stationary single-target oracle 30",
+      "pass": true,
+      "detail": {
+        "expected": 37,
+        "observed": 37
+      }
+    },
+    {
+      "name": "vd_kiem tier progression 60",
+      "pass": true,
+      "detail": 390.824
+    },
+    {
+      "name": "vd_kiem event invariant 60",
+      "pass": true
+    },
+    {
+      "name": "vd_kiem stationary single-target oracle 60",
+      "pass": true,
+      "detail": {
+        "expected": 44,
+        "observed": 44
+      }
+    },
+    {
+      "name": "vd_kiem tier progression 90",
+      "pass": true,
+      "detail": 416.731
+    },
+    {
+      "name": "vd_kiem event invariant 90",
+      "pass": true
+    },
+    {
+      "name": "vd_kiem stationary single-target oracle 90",
+      "pass": true,
+      "detail": {
+        "expected": 49,
+        "observed": 49
+      }
+    },
+    {
+      "name": "vd_kiem tier progression 120",
+      "pass": true,
+      "detail": 427.307
+    },
+    {
+      "name": "vd_kiem event invariant 120",
+      "pass": true
+    },
+    {
+      "name": "vd_kiem stationary single-target oracle 120",
+      "pass": true,
+      "detail": {
+        "expected": 52,
+        "observed": 52
+      }
+    },
+    {
+      "name": "vd_kiem tier progression 150",
+      "pass": true,
+      "detail": 435.853
+    },
+    {
+      "name": "vd_kiem event invariant 150",
+      "pass": true
+    },
+    {
+      "name": "vd_kiem stationary single-target oracle 150",
+      "pass": true,
+      "detail": {
+        "expected": 57,
+        "observed": 57
+      }
+    },
+    {
+      "name": "basic growth and range vd_khi",
+      "pass": true
+    },
+    {
+      "name": "vd_khi tier progression 1",
+      "pass": true,
+      "detail": 196.966
+    },
+    {
+      "name": "vd_khi event invariant 1",
+      "pass": true
+    },
+    {
+      "name": "vd_khi stationary single-target oracle 1",
+      "pass": true,
+      "detail": {
+        "expected": 20,
+        "observed": 20
+      }
+    },
+    {
+      "name": "vd_khi tier progression 30",
+      "pass": true,
+      "detail": 238.486
+    },
+    {
+      "name": "vd_khi event invariant 30",
+      "pass": true
+    },
+    {
+      "name": "vd_khi stationary single-target oracle 30",
+      "pass": true,
+      "detail": {
+        "expected": 25,
+        "observed": 25
+      }
+    },
+    {
+      "name": "vd_khi tier progression 60",
+      "pass": true,
+      "detail": 318.518
+    },
+    {
+      "name": "vd_khi event invariant 60",
+      "pass": true
+    },
+    {
+      "name": "vd_khi stationary single-target oracle 60",
+      "pass": true,
+      "detail": {
+        "expected": 36,
+        "observed": 36
+      }
+    },
+    {
+      "name": "vd_khi tier progression 90",
+      "pass": true,
+      "detail": 324.888
+    },
+    {
+      "name": "vd_khi event invariant 90",
+      "pass": true
+    },
+    {
+      "name": "vd_khi stationary single-target oracle 90",
+      "pass": true,
+      "detail": {
+        "expected": 38,
+        "observed": 38
+      }
+    },
+    {
+      "name": "vd_khi tier progression 120",
+      "pass": true,
+      "detail": 387.619
+    },
+    {
+      "name": "vd_khi event invariant 120",
+      "pass": true
+    },
+    {
+      "name": "vd_khi stationary single-target oracle 120",
+      "pass": true,
+      "detail": {
+        "expected": 48,
+        "observed": 48
+      }
+    },
+    {
+      "name": "vd_khi tier progression 150",
+      "pass": true,
+      "detail": 410.22
+    },
+    {
+      "name": "vd_khi event invariant 150",
+      "pass": true
+    },
+    {
+      "name": "vd_khi stationary single-target oracle 150",
+      "pass": true,
+      "detail": {
+        "expected": 53,
+        "observed": 53
+      }
+    },
+    {
+      "name": "basic growth and range nm_kiem",
+      "pass": true
+    },
+    {
+      "name": "nm_kiem tier progression 1",
+      "pass": true,
+      "detail": 220.191
+    },
+    {
+      "name": "nm_kiem event invariant 1",
+      "pass": true
+    },
+    {
+      "name": "nm_kiem stationary single-target oracle 1",
+      "pass": true,
+      "detail": {
+        "expected": 22,
+        "observed": 22
+      }
+    },
+    {
+      "name": "nm_kiem tier progression 30",
+      "pass": true,
+      "detail": 276.601
+    },
+    {
+      "name": "nm_kiem event invariant 30",
+      "pass": true
+    },
+    {
+      "name": "nm_kiem stationary single-target oracle 30",
+      "pass": true,
+      "detail": {
+        "expected": 29,
+        "observed": 29
+      }
+    },
+    {
+      "name": "nm_kiem tier progression 60",
+      "pass": true,
+      "detail": 315.714
+    },
+    {
+      "name": "nm_kiem event invariant 60",
+      "pass": true
+    },
+    {
+      "name": "nm_kiem stationary single-target oracle 60",
+      "pass": true,
+      "detail": {
+        "expected": 35,
+        "observed": 35
+      }
+    },
+    {
+      "name": "nm_kiem tier progression 90",
+      "pass": true,
+      "detail": 354.674
+    },
+    {
+      "name": "nm_kiem event invariant 90",
+      "pass": true
+    },
+    {
+      "name": "nm_kiem stationary single-target oracle 90",
+      "pass": true,
+      "detail": {
+        "expected": 42,
+        "observed": 42
+      }
+    },
+    {
+      "name": "nm_kiem tier progression 120",
+      "pass": true,
+      "detail": 375.896
+    },
+    {
+      "name": "nm_kiem event invariant 120",
+      "pass": true
+    },
+    {
+      "name": "nm_kiem stationary single-target oracle 120",
+      "pass": true,
+      "detail": {
+        "expected": 46,
+        "observed": 46
+      }
+    },
+    {
+      "name": "nm_kiem tier progression 150",
+      "pass": true,
+      "detail": 434.943
+    },
+    {
+      "name": "nm_kiem event invariant 150",
+      "pass": true
+    },
+    {
+      "name": "nm_kiem stationary single-target oracle 150",
+      "pass": true,
+      "detail": {
+        "expected": 56,
+        "observed": 56
+      }
+    },
+    {
+      "name": "basic growth and range nm_chuong",
+      "pass": true
+    },
+    {
+      "name": "nm_chuong tier progression 1",
+      "pass": true,
+      "detail": 196.434
+    },
+    {
+      "name": "nm_chuong event invariant 1",
+      "pass": true
+    },
+    {
+      "name": "nm_chuong stationary single-target oracle 1",
+      "pass": true,
+      "detail": {
+        "expected": 20,
+        "observed": 20
+      }
+    },
+    {
+      "name": "nm_chuong tier progression 30",
+      "pass": true,
+      "detail": 229.702
+    },
+    {
+      "name": "nm_chuong event invariant 30",
+      "pass": true
+    },
+    {
+      "name": "nm_chuong stationary single-target oracle 30",
+      "pass": true,
+      "detail": {
+        "expected": 24,
+        "observed": 24
+      }
+    },
+    {
+      "name": "nm_chuong tier progression 60",
+      "pass": true,
+      "detail": 240.086
+    },
+    {
+      "name": "nm_chuong event invariant 60",
+      "pass": true
+    },
+    {
+      "name": "nm_chuong stationary single-target oracle 60",
+      "pass": true,
+      "detail": {
+        "expected": 27,
+        "observed": 27
+      }
+    },
+    {
+      "name": "nm_chuong tier progression 90",
+      "pass": true,
+      "detail": 284.838
+    },
+    {
+      "name": "nm_chuong event invariant 90",
+      "pass": true
+    },
+    {
+      "name": "nm_chuong stationary single-target oracle 90",
+      "pass": true,
+      "detail": {
+        "expected": 34,
+        "observed": 34
+      }
+    },
+    {
+      "name": "nm_chuong tier progression 120",
+      "pass": true,
+      "detail": 291.094
+    },
+    {
+      "name": "nm_chuong event invariant 120",
+      "pass": true
+    },
+    {
+      "name": "nm_chuong stationary single-target oracle 120",
+      "pass": true,
+      "detail": {
+        "expected": 36,
+        "observed": 36
+      }
+    },
+    {
+      "name": "nm_chuong tier progression 150",
+      "pass": true,
+      "detail": 330.476
+    },
+    {
+      "name": "nm_chuong event invariant 150",
+      "pass": true
+    },
+    {
+      "name": "nm_chuong stationary single-target oracle 150",
+      "pass": true,
+      "detail": {
+        "expected": 42,
+        "observed": 42
+      }
+    },
+    {
+      "name": "basic growth and range nd_dao",
+      "pass": true
+    },
+    {
+      "name": "nd_dao tier progression 1",
+      "pass": true,
+      "detail": 275.959
+    },
+    {
+      "name": "nd_dao event invariant 1",
+      "pass": true
+    },
+    {
+      "name": "nd_dao stationary single-target oracle 1",
+      "pass": true,
+      "detail": {
+        "expected": 28,
+        "observed": 28
+      }
+    },
+    {
+      "name": "nd_dao tier progression 30",
+      "pass": true,
+      "detail": 297.003
+    },
+    {
+      "name": "nd_dao event invariant 30",
+      "pass": true
+    },
+    {
+      "name": "nd_dao stationary single-target oracle 30",
+      "pass": true,
+      "detail": {
+        "expected": 31,
+        "observed": 31
+      }
+    },
+    {
+      "name": "nd_dao tier progression 60",
+      "pass": true,
+      "detail": 302.943
+    },
+    {
+      "name": "nd_dao event invariant 60",
+      "pass": true
+    },
+    {
+      "name": "nd_dao stationary single-target oracle 60",
+      "pass": true,
+      "detail": {
+        "expected": 34,
+        "observed": 34
+      }
+    },
+    {
+      "name": "nd_dao tier progression 90",
+      "pass": true,
+      "detail": 309.001
+    },
+    {
+      "name": "nd_dao event invariant 90",
+      "pass": true
+    },
+    {
+      "name": "nd_dao stationary single-target oracle 90",
+      "pass": true,
+      "detail": {
+        "expected": 36,
+        "observed": 36
+      }
+    },
+    {
+      "name": "nd_dao tier progression 120",
+      "pass": true,
+      "detail": 315.181
+    },
+    {
+      "name": "nd_dao event invariant 120",
+      "pass": true
+    },
+    {
+      "name": "nd_dao stationary single-target oracle 120",
+      "pass": true,
+      "detail": {
+        "expected": 39,
+        "observed": 39
+      }
+    },
+    {
+      "name": "nd_dao tier progression 150",
+      "pass": true,
+      "detail": 321.485
+    },
+    {
+      "name": "nd_dao event invariant 150",
+      "pass": true
+    },
+    {
+      "name": "nd_dao stationary single-target oracle 150",
+      "pass": true,
+      "detail": {
+        "expected": 42,
+        "observed": 42
+      }
+    },
+    {
+      "name": "basic growth and range nd_chuong",
+      "pass": true
+    },
+    {
+      "name": "nd_chuong tier progression 1",
+      "pass": true,
+      "detail": 126.791
+    },
+    {
+      "name": "nd_chuong event invariant 1",
+      "pass": true
+    },
+    {
+      "name": "nd_chuong stationary single-target oracle 1",
+      "pass": true,
+      "detail": {
+        "expected": 13,
+        "observed": 13
+      }
+    },
+    {
+      "name": "nd_chuong tier progression 30",
+      "pass": true,
+      "detail": 171.608
+    },
+    {
+      "name": "nd_chuong event invariant 30",
+      "pass": true
+    },
+    {
+      "name": "nd_chuong stationary single-target oracle 30",
+      "pass": true,
+      "detail": {
+        "expected": 18,
+        "observed": 18
+      }
+    },
+    {
+      "name": "nd_chuong tier progression 60",
+      "pass": true,
+      "detail": 206.989
+    },
+    {
+      "name": "nd_chuong event invariant 60",
+      "pass": true
+    },
+    {
+      "name": "nd_chuong stationary single-target oracle 60",
+      "pass": true,
+      "detail": {
+        "expected": 23,
+        "observed": 23
+      }
+    },
+    {
+      "name": "nd_chuong tier progression 90",
+      "pass": true,
+      "detail": 258.993
+    },
+    {
+      "name": "nd_chuong event invariant 90",
+      "pass": true
+    },
+    {
+      "name": "nd_chuong stationary single-target oracle 90",
+      "pass": true,
+      "detail": {
+        "expected": 31,
+        "observed": 31
+      }
+    },
+    {
+      "name": "nd_chuong tier progression 120",
+      "pass": true,
+      "detail": 324.539
+    },
+    {
+      "name": "nd_chuong event invariant 120",
+      "pass": true
+    },
+    {
+      "name": "nd_chuong stationary single-target oracle 120",
+      "pass": true,
+      "detail": {
+        "expected": 40,
+        "observed": 40
+      }
+    },
+    {
+      "name": "nd_chuong tier progression 150",
+      "pass": true,
+      "detail": 407.577
+    },
+    {
+      "name": "nd_chuong event invariant 150",
+      "pass": true
+    },
+    {
+      "name": "nd_chuong stationary single-target oracle 150",
+      "pass": true,
+      "detail": {
+        "expected": 53,
+        "observed": 53
+      }
+    },
+    {
+      "name": "integrated 100% miss blocks poison",
+      "pass": true
+    },
+    {
+      "name": "integrated direct immunity & independent poison",
+      "pass": true
+    },
+    {
+      "name": "shield break reserve",
+      "pass": true
+    }
+  ],
+  "convergence": [
+    {
+      "level": 1,
+      "a": [
+        "cb_bong"
+      ],
+      "b": [
+        "nd_chuong"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 11791,
+      "ms_25": 11766,
+      "same_winner": true
+    },
+    {
+      "level": 1,
+      "a": [
+        "nm_chuong"
+      ],
+      "b": [
+        "tl_quyen"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 23843,
+      "ms_25": 23843,
+      "same_winner": true
+    },
+    {
+      "level": 1,
+      "a": [
+        "nm_kiem"
+      ],
+      "b": [
+        "vd_kiem"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 11793,
+      "ms_25": 11768,
+      "same_winner": true
+    },
+    {
+      "level": 1,
+      "a": [
+        "vd_khi"
+      ],
+      "b": [
+        "cb_chuong"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 13006,
+      "ms_25": 13006,
+      "same_winner": true
+    },
+    {
+      "level": 1,
+      "a": [
+        "tl_con"
+      ],
+      "b": [
+        "nd_dao"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 15321,
+      "ms_25": 15296,
+      "same_winner": true
+    },
+    {
+      "level": 30,
+      "a": [
+        "cb_bong"
+      ],
+      "b": [
+        "nd_chuong"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 9902,
+      "ms_25": 9902,
+      "same_winner": true
+    },
+    {
+      "level": 30,
+      "a": [
+        "nm_chuong"
+      ],
+      "b": [
+        "tl_quyen"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 22383,
+      "ms_25": 22383,
+      "same_winner": true
+    },
+    {
+      "level": 30,
+      "a": [
+        "nm_kiem"
+      ],
+      "b": [
+        "vd_kiem"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 10188,
+      "ms_25": 10163,
+      "same_winner": true
+    },
+    {
+      "level": 30,
+      "a": [
+        "vd_khi"
+      ],
+      "b": [
+        "cb_chuong"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 11595,
+      "ms_25": 11595,
+      "same_winner": true
+    },
+    {
+      "level": 30,
+      "a": [
+        "tl_con"
+      ],
+      "b": [
+        "nd_dao"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 18005,
+      "ms_25": 17980,
+      "same_winner": true
+    },
+    {
+      "level": 60,
+      "a": [
+        "cb_bong"
+      ],
+      "b": [
+        "nd_chuong"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 8732,
+      "ms_25": 8707,
+      "same_winner": true
+    },
+    {
+      "level": 60,
+      "a": [
+        "nm_chuong"
+      ],
+      "b": [
+        "tl_quyen"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 20923,
+      "ms_25": 20923,
+      "same_winner": true
+    },
+    {
+      "level": 60,
+      "a": [
+        "nm_kiem"
+      ],
+      "b": [
+        "vd_kiem"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 8583,
+      "ms_25": 8558,
+      "same_winner": true
+    },
+    {
+      "level": 60,
+      "a": [
+        "vd_khi"
+      ],
+      "b": [
+        "cb_chuong"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 10184,
+      "ms_25": 10184,
+      "same_winner": true
+    },
+    {
+      "level": 60,
+      "a": [
+        "tl_con"
+      ],
+      "b": [
+        "nd_dao"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 15321,
+      "ms_25": 15296,
+      "same_winner": true
+    },
+    {
+      "level": 90,
+      "a": [
+        "cb_bong"
+      ],
+      "b": [
+        "nd_chuong"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 7393,
+      "ms_25": 7368,
+      "same_winner": true
+    },
+    {
+      "level": 90,
+      "a": [
+        "nm_chuong"
+      ],
+      "b": [
+        "tl_quyen"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 19496,
+      "ms_25": 19471,
+      "same_winner": true
+    },
+    {
+      "level": 90,
+      "a": [
+        "nm_kiem"
+      ],
+      "b": [
+        "vd_kiem"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 7128,
+      "ms_25": 7103,
+      "same_winner": true
+    },
+    {
+      "level": 90,
+      "a": [
+        "vd_khi"
+      ],
+      "b": [
+        "cb_chuong"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 9115,
+      "ms_25": 9115,
+      "same_winner": true
+    },
+    {
+      "level": 90,
+      "a": [
+        "tl_con"
+      ],
+      "b": [
+        "nd_dao"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 14367,
+      "ms_25": 14363,
+      "same_winner": true
+    },
+    {
+      "level": 120,
+      "a": [
+        "cb_bong"
+      ],
+      "b": [
+        "nd_chuong"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 6759,
+      "ms_25": 6765,
+      "same_winner": true
+    },
+    {
+      "level": 120,
+      "a": [
+        "nm_chuong"
+      ],
+      "b": [
+        "tl_quyen"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 19346,
+      "ms_25": 19321,
+      "same_winner": true
+    },
+    {
+      "level": 120,
+      "a": [
+        "nm_kiem"
+      ],
+      "b": [
+        "vd_kiem"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 6981,
+      "ms_25": 6981,
+      "same_winner": true
+    },
+    {
+      "level": 120,
+      "a": [
+        "vd_khi"
+      ],
+      "b": [
+        "cb_chuong"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 7686,
+      "ms_25": 7686,
+      "same_winner": true
+    },
+    {
+      "level": 120,
+      "a": [
+        "tl_con"
+      ],
+      "b": [
+        "nd_dao"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 14117,
+      "ms_25": 14113,
+      "same_winner": true
+    },
+    {
+      "level": 150,
+      "a": [
+        "cb_bong"
+      ],
+      "b": [
+        "nd_chuong"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 5902,
+      "ms_25": 5902,
+      "same_winner": true
+    },
+    {
+      "level": 150,
+      "a": [
+        "nm_chuong"
+      ],
+      "b": [
+        "tl_quyen"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 18186,
+      "ms_25": 18161,
+      "same_winner": true
+    },
+    {
+      "level": 150,
+      "a": [
+        "nm_kiem"
+      ],
+      "b": [
+        "vd_kiem"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 5523,
+      "ms_25": 5523,
+      "same_winner": true
+    },
+    {
+      "level": 150,
+      "a": [
+        "vd_khi"
+      ],
+      "b": [
+        "cb_chuong"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 6355,
+      "ms_25": 6355,
+      "same_winner": true
+    },
+    {
+      "level": 150,
+      "a": [
+        "tl_con"
+      ],
+      "b": [
+        "nd_dao"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 14117,
+      "ms_25": 14113,
+      "same_winner": true
+    },
+    {
+      "level": 1,
+      "a": [
+        "tl_quyen",
+        "nd_dao",
+        "vd_khi",
+        "cb_chuong",
+        "nm_chuong"
+      ],
+      "b": [
+        "nd_dao",
+        "nd_chuong",
+        "nd_dao",
+        "nm_chuong",
+        "tl_con"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 26294,
+      "ms_25": 24884,
+      "same_winner": true
+    },
+    {
+      "level": 30,
+      "a": [
+        "tl_quyen",
+        "nd_dao",
+        "vd_khi",
+        "cb_chuong",
+        "nm_chuong"
+      ],
+      "b": [
+        "nd_dao",
+        "nd_chuong",
+        "nd_dao",
+        "nm_chuong",
+        "tl_con"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 21273,
+      "ms_25": 21248,
+      "same_winner": true
+    },
+    {
+      "level": 60,
+      "a": [
+        "tl_quyen",
+        "nd_dao",
+        "vd_khi",
+        "cb_chuong",
+        "nm_chuong"
+      ],
+      "b": [
+        "nd_dao",
+        "nd_chuong",
+        "nd_dao",
+        "nm_chuong",
+        "tl_con"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 25485,
+      "ms_25": 25505,
+      "same_winner": true
+    },
+    {
+      "level": 90,
+      "a": [
+        "tl_quyen",
+        "nd_dao",
+        "vd_khi",
+        "cb_chuong",
+        "nm_chuong"
+      ],
+      "b": [
+        "nd_dao",
+        "nd_chuong",
+        "nd_dao",
+        "nm_chuong",
+        "tl_con"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 27358,
+      "ms_25": 27322,
+      "same_winner": true
+    },
+    {
+      "level": 120,
+      "a": [
+        "tl_quyen",
+        "nd_dao",
+        "vd_khi",
+        "cb_chuong",
+        "nm_chuong"
+      ],
+      "b": [
+        "nd_dao",
+        "nd_chuong",
+        "nd_dao",
+        "nm_chuong",
+        "tl_con"
+      ],
+      "winner_50": 1,
+      "winner_25": 1,
+      "ms_50": 24532,
+      "ms_25": 24477,
+      "same_winner": true
+    },
+    {
+      "level": 150,
+      "a": [
+        "tl_quyen",
+        "nd_dao",
+        "vd_khi",
+        "cb_chuong",
+        "nm_chuong"
+      ],
+      "b": [
+        "nd_dao",
+        "nd_chuong",
+        "nd_dao",
+        "nm_chuong",
+        "tl_con"
+      ],
+      "winner_50": 0,
+      "winner_25": 0,
+      "ms_50": 16088,
+      "ms_25": 16088,
+      "same_winner": true
+    }
+  ],
+  "limitations": [
+    "No real players or actual card stats, 1D geometry, fixed travel estimate, sampled passive state; no claim of universal balance.",
+    "Holdout scenarios fixed in code, same before/after, no gear; 5v5 uses main kits, not card quality; results within model only.",
+    "Threshold proposal not player-approved: class aggregate score 30–70 per tier, desirable 35–65; no demand every counter matchup equal; combat average 10–26s."
+  ]
+}

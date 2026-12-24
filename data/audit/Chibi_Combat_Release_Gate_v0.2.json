@@ -1,0 +1,84 @@
+{
+  "schema_version": "0.2-release-gate",
+  "status": "BLOCKED",
+  "profile_sha256": "75e93813c3cfebc9e84818ef8f1f5b6c9845babdce8fc016d63a879d4fe142e2",
+  "checks": [
+    {
+      "check": "direct fixtures",
+      "pass": true,
+      "value": 199
+    },
+    {
+      "check": "support fixtures",
+      "pass": true,
+      "value": 143
+    },
+    {
+      "check": "mirrored sides",
+      "pass": true,
+      "value": 378
+    },
+    {
+      "check": "quantum outcome",
+      "pass": true,
+      "value": 36
+    },
+    {
+      "check": "main 30-70",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "check": "mixed build 30-70",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "check": "mid extended 35-65",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "check": "confirmed poison formation 30-70",
+      "pass": true,
+      "value": 47.22
+    },
+    {
+      "check": "main stretch 35-65",
+      "pass": false,
+      "value": 1
+    },
+    {
+      "check": "neutral diagnostic 30-70",
+      "pass": false,
+      "value": 1
+    },
+    {
+      "check": "slot diagnostics 30-70",
+      "pass": false,
+      "value": 14
+    },
+    {
+      "check": "burst screening <=5s all levels: needs design decision",
+      "pass": false,
+      "value": {
+        "1": 0,
+        "30": 4,
+        "60": 30,
+        "90": 58,
+        "120": 70,
+        "150": 81
+      }
+    },
+    {
+      "check": "production engine, equipment, cards, PvE: integration not yet tested",
+      "pass": false,
+      "value": "pending"
+    },
+    {
+      "check": "owner production approval",
+      "pass": false,
+      "value": "not approved"
+    }
+  ]
+}
