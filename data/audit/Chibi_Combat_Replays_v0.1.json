@@ -1,0 +1,3349 @@
+[
+  {
+    "left": [
+      "tl_quyen",
+      "nd_dao",
+      "vd_khi",
+      "cb_chuong",
+      "nm_chuong"
+    ],
+    "right": [
+      "cb_bong",
+      "cb_chuong",
+      "vd_kiem",
+      "nm_kiem",
+      "nd_chuong"
+    ],
+    "level": 1,
+    "battle": {
+      "winner": 1,
+      "reason": "elimination",
+      "ms": 20196,
+      "seed": 101,
+      "units": [
+        {
+          "id": "0:0",
+          "branch": "tl_quyen",
+          "hp": 0,
+          "maxhp": 360,
+          "points": [
+            36,
+            0,
+            26,
+            11,
+            11,
+            6,
+            10
+          ],
+          "taken": 360,
+          "absorbed": 0,
+          "attempts": 1,
+          "hits": 1,
+          "pre_shield": 56,
+          "damage": 56,
+          "active_damage": 56
+        },
+        {
+          "id": "0:1",
+          "branch": "nd_dao",
+          "hp": 0,
+          "maxhp": 300,
+          "points": [
+            30,
+            33,
+            0,
+            9,
+            9,
+            8,
+            11
+          ],
+          "attempts": 3,
+          "hits": 3,
+          "pre_shield": 140,
+          "damage": 99,
+          "active_damage": 47,
+          "basic_casts": 3,
+          "taken": 300,
+          "absorbed": 0,
+          "basic_damage": 50,
+          "dot_damage": 2
+        },
+        {
+          "id": "0:2",
+          "branch": "vd_khi",
+          "hp": 0,
+          "maxhp": 330,
+          "points": [
+            33,
+            0,
+            30,
+            10,
+            10,
+            7,
+            10
+          ],
+          "attempts": 8,
+          "hits": 8,
+          "pre_shield": 219,
+          "damage": 199,
+          "active_damage": 61,
+          "basic_casts": 7,
+          "basic_damage": 138,
+          "taken": 330,
+          "absorbed": 0
+        },
+        {
+          "id": "0:3",
+          "branch": "cb_chuong",
+          "hp": 0,
+          "maxhp": 240,
+          "points": [
+            24,
+            0,
+            41,
+            8,
+            8,
+            8,
+            11
+          ],
+          "attempts": 8,
+          "hits": 8,
+          "pre_shield": 325,
+          "damage": 325,
+          "active_damage": 96,
+          "basic_casts": 9,
+          "basic_damage": 229,
+          "taken": 240,
+          "absorbed": 0
+        },
+        {
+          "id": "0:4",
+          "branch": "nm_chuong",
+          "hp": 0,
+          "maxhp": 340,
+          "points": [
+            34,
+            0,
+            33,
+            8,
+            8,
+            7,
+            10
+          ],
+          "attempts": 11,
+          "hits": 11,
+          "pre_shield": 383,
+          "damage": 351,
+          "active_damage": 139,
+          "basic_casts": 11,
+          "basic_damage": 212,
+          "taken": 340,
+          "absorbed": 0
+        },
+        {
+          "id": "1:0",
+          "branch": "cb_bong",
+          "hp": 0,
+          "maxhp": 270,
+          "points": [
+            27,
+            36,
+            0,
+            9,
+            9,
+            8,
+            11
+          ],
+          "attempts": 4,
+          "hits": 4,
+          "pre_shield": 167,
+          "damage": 159,
+          "active_damage": 83,
+          "basic_casts": 4,
+          "basic_damage": 76,
+          "taken": 270,
+          "absorbed": 0
+        },
+        {
+          "id": "1:1",
+          "branch": "cb_chuong",
+          "hp": 0,
+          "maxhp": 240,
+          "points": [
+            24,
+            0,
+            41,
+            8,
+            8,
+            8,
+            11
+          ],
+          "attempts": 13,
+          "hits": 13,
+          "pre_shield": 594,
+          "damage": 571,
+          "active_damage": 206,
+          "basic_casts": 14,
+          "basic_damage": 365,
+          "taken": 240,
+          "absorbed": 0
+        },
+        {
+          "id": "1:2",
+          "branch": "vd_kiem",
+          "hp": 0,
+          "maxhp": 260,
+          "points": [
+            26,
+            32,
+            0,
+            9,
+            9,
+            13,
+            11
+          ],
+          "attempts": 1,
+          "hits": 1,
+          "pre_shield": 63,
+          "damage": 63,
+          "active_damage": 63,
+          "taken": 260,
+          "absorbed": 0
+        },
+        {
+          "id": "1:3",
+          "branch": "nm_kiem",
+          "hp": 0,
+          "maxhp": 260,
+          "points": [
+            26,
+            37,
+            0,
+            8,
+            8,
+            9,
+            12
+          ],
+          "attempts": 9,
+          "hits": 9,
+          "pre_shield": 278,
+          "damage": 278,
+          "active_damage": 67,
+          "basic_casts": 9,
+          "basic_damage": 211,
+          "taken": 260,
+          "absorbed": 0
+        },
+        {
+          "id": "1:4",
+          "branch": "nd_chuong",
+          "hp": 250,
+          "maxhp": 250,
+          "points": [
+            25,
+            0,
+            38,
+            8,
+            8,
+            9,
+            12
+          ],
+          "attempts": 13,
+          "hits": 13,
+          "pre_shield": 486,
+          "damage": 499,
+          "active_damage": 121,
+          "basic_casts": 13,
+          "basic_damage": 341,
+          "dot_damage": 37
+        }
+      ],
+      "coverage": {
+        "active_cast": 13,
+        "emit_first_on_line": 1,
+        "emit_main": 12,
+        "damage": 83,
+        "support_cast": 2,
+        "basic_cast": 70,
+        "death": 9,
+        "poison_apply": 5,
+        "poison_tick": 12
+      },
+      "events": [
+        {
+          "t_ms": 700,
+          "kind": "active_cast",
+          "s": "1:0",
+          "cast": 1
+        },
+        {
+          "t_ms": 1050,
+          "kind": "emit_first_on_line",
+          "s": "1:0",
+          "cast": 1,
+          "event": 1
+        },
+        {
+          "t_ms": 1050,
+          "kind": "active_cast",
+          "s": "1:1",
+          "cast": 2
+        },
+        {
+          "t_ms": 1400,
+          "kind": "emit_main",
+          "s": "1:1",
+          "cast": 2,
+          "event": 1
+        },
+        {
+          "t_ms": 1400,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:0",
+          "hp_loss": 83,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1400,
+          "kind": "support_cast",
+          "s": "0:4"
+        },
+        {
+          "t_ms": 1500,
+          "kind": "active_cast",
+          "s": "1:3",
+          "cast": 4
+        },
+        {
+          "t_ms": 1700,
+          "kind": "active_cast",
+          "s": "0:2",
+          "cast": 5
+        },
+        {
+          "t_ms": 1700,
+          "kind": "active_cast",
+          "s": "1:4",
+          "cast": 6
+        },
+        {
+          "t_ms": 1725,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:0",
+          "hp_loss": 102,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1850,
+          "kind": "emit_main",
+          "s": "1:3",
+          "cast": 4,
+          "event": 1
+        },
+        {
+          "t_ms": 1900,
+          "kind": "active_cast",
+          "s": "1:2",
+          "cast": 7
+        },
+        {
+          "t_ms": 1900,
+          "kind": "active_cast",
+          "s": "0:0",
+          "cast": 8
+        },
+        {
+          "t_ms": 1900,
+          "kind": "active_cast",
+          "s": "0:3",
+          "cast": 9
+        },
+        {
+          "t_ms": 2050,
+          "kind": "emit_main",
+          "s": "0:2",
+          "cast": 5,
+          "event": 1
+        },
+        {
+          "t_ms": 2050,
+          "kind": "emit_main",
+          "s": "1:4",
+          "cast": 6,
+          "event": 1
+        },
+        {
+          "t_ms": 2159,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:0",
+          "hp_loss": 67,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2250,
+          "kind": "emit_main",
+          "s": "0:3",
+          "cast": 9,
+          "event": 1
+        },
+        {
+          "t_ms": 2250,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 10
+        },
+        {
+          "t_ms": 2250,
+          "kind": "basic_cast",
+          "s": "1:0",
+          "cast": 11
+        },
+        {
+          "t_ms": 2300,
+          "kind": "active_cast",
+          "s": "0:1",
+          "cast": 12
+        },
+        {
+          "t_ms": 2350,
+          "kind": "emit_main",
+          "s": "1:2",
+          "cast": 7,
+          "event": 1
+        },
+        {
+          "t_ms": 2350,
+          "kind": "emit_main",
+          "s": "0:0",
+          "cast": 8,
+          "event": 1
+        },
+        {
+          "t_ms": 2350,
+          "kind": "damage",
+          "s": "1:2",
+          "b": "0:0",
+          "hp_loss": 63,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2350,
+          "kind": "damage",
+          "s": "0:0",
+          "b": "1:2",
+          "hp_loss": 56,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2400,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:2",
+          "hp_loss": 61,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2400,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:0",
+          "hp_loss": 45,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2400,
+          "kind": "death",
+          "unit": "0:0"
+        },
+        {
+          "t_ms": 2655,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:2",
+          "hp_loss": 96,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2700,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 13
+        },
+        {
+          "t_ms": 2750,
+          "kind": "emit_main",
+          "s": "0:1",
+          "cast": 12,
+          "event": 1
+        },
+        {
+          "t_ms": 2750,
+          "kind": "damage",
+          "s": "0:1",
+          "b": "1:2",
+          "hp_loss": 47,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2750,
+          "kind": "death",
+          "unit": "1:2"
+        },
+        {
+          "t_ms": 3000,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 14
+        },
+        {
+          "t_ms": 3050,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 15
+        },
+        {
+          "t_ms": 3443,
+          "kind": "basic_cast",
+          "s": "1:0",
+          "cast": 16
+        },
+        {
+          "t_ms": 3443,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 17
+        },
+        {
+          "t_ms": 3450,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 18
+        },
+        {
+          "t_ms": 3500,
+          "kind": "basic_cast",
+          "s": "0:1",
+          "cast": 19
+        },
+        {
+          "t_ms": 3500,
+          "kind": "active_cast",
+          "s": "0:4",
+          "cast": 20
+        },
+        {
+          "t_ms": 3510,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:1",
+          "hp_loss": 28,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 3777,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:1",
+          "hp_loss": 28,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 3850,
+          "kind": "emit_main",
+          "s": "0:4",
+          "cast": 20,
+          "event": 1
+        },
+        {
+          "t_ms": 3850,
+          "kind": "damage",
+          "s": "0:1",
+          "b": "1:0",
+          "hp_loss": 25,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 3850,
+          "kind": "poison_apply",
+          "s": "0:1",
+          "b": "1:0"
+        },
+        {
+          "t_ms": 3850,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:1",
+          "hp_loss": 30,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 3850,
+          "kind": "poison_apply",
+          "s": "1:4",
+          "b": "0:1"
+        },
+        {
+          "t_ms": 3896,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:0",
+          "hp_loss": 22,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 3900,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 21
+        },
+        {
+          "t_ms": 4145,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:1",
+          "hp_loss": 37,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 4200,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 22
+        },
+        {
+          "t_ms": 4250,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 23
+        },
+        {
+          "t_ms": 4267,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:0",
+          "hp_loss": 69,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 4289,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:0",
+          "hp_loss": 37,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 4586,
+          "kind": "basic_cast",
+          "s": "1:0",
+          "cast": 24
+        },
+        {
+          "t_ms": 4643,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 25
+        },
+        {
+          "t_ms": 4650,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 26
+        },
+        {
+          "t_ms": 4700,
+          "kind": "basic_cast",
+          "s": "0:1",
+          "cast": 27
+        },
+        {
+          "t_ms": 4710,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:1",
+          "hp_loss": 28,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 4850,
+          "kind": "damage",
+          "s": "0:1",
+          "b": "1:0",
+          "hp_loss": 1,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 4850,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 4850,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:1",
+          "hp_loss": 3,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 4850,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 4920,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:1",
+          "hp_loss": 28,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5050,
+          "kind": "damage",
+          "s": "0:1",
+          "b": "1:0",
+          "hp_loss": 25,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5050,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:1",
+          "hp_loss": 30,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5050,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 28
+        },
+        {
+          "t_ms": 5096,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:0",
+          "hp_loss": 22,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5100,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 29
+        },
+        {
+          "t_ms": 5345,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:1",
+          "hp_loss": 37,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5400,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 30
+        },
+        {
+          "t_ms": 5450,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 31
+        },
+        {
+          "t_ms": 5489,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:0",
+          "hp_loss": 37,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5729,
+          "kind": "basic_cast",
+          "s": "1:0",
+          "cast": 32
+        },
+        {
+          "t_ms": 5843,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 33
+        },
+        {
+          "t_ms": 5850,
+          "kind": "damage",
+          "s": "0:1",
+          "b": "1:0",
+          "hp_loss": 1,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 5850,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 5850,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:1",
+          "hp_loss": 3,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 5850,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 5850,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 34
+        },
+        {
+          "t_ms": 5900,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:0",
+          "hp_loss": 29,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5900,
+          "kind": "basic_cast",
+          "s": "0:1",
+          "cast": 35
+        },
+        {
+          "t_ms": 5910,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:1",
+          "hp_loss": 28,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 6063,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:1",
+          "hp_loss": 20,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 6063,
+          "kind": "death",
+          "unit": "0:1"
+        },
+        {
+          "t_ms": 6250,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 36
+        },
+        {
+          "t_ms": 6296,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:0",
+          "hp_loss": 2,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 6296,
+          "kind": "death",
+          "unit": "1:0"
+        },
+        {
+          "t_ms": 6900,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 37
+        },
+        {
+          "t_ms": 7043,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 38
+        },
+        {
+          "t_ms": 7050,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 39
+        },
+        {
+          "t_ms": 7150,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 40
+        },
+        {
+          "t_ms": 7250,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 41
+        },
+        {
+          "t_ms": 7696,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:2",
+          "hp_loss": 23,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 7696,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 42
+        },
+        {
+          "t_ms": 7893,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:1",
+          "hp_loss": 23,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 7900,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:2",
+          "hp_loss": 36,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 8000,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:2",
+          "hp_loss": 35,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 8000,
+          "kind": "poison_apply",
+          "s": "1:4",
+          "b": "0:2"
+        },
+        {
+          "t_ms": 8100,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:3",
+          "hp_loss": 31,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 8100,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 43
+        },
+        {
+          "t_ms": 8243,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 44
+        },
+        {
+          "t_ms": 8250,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 45
+        },
+        {
+          "t_ms": 8350,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 46
+        },
+        {
+          "t_ms": 8450,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 47
+        },
+        {
+          "t_ms": 8546,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:3",
+          "hp_loss": 25,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 8896,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:2",
+          "hp_loss": 23,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 8896,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 48
+        },
+        {
+          "t_ms": 9000,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:2",
+          "hp_loss": 4,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 9000,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 9093,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:1",
+          "hp_loss": 23,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 9100,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:2",
+          "hp_loss": 36,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 9200,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:2",
+          "hp_loss": 35,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 9300,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:3",
+          "hp_loss": 31,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 9300,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 49
+        },
+        {
+          "t_ms": 9443,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 50
+        },
+        {
+          "t_ms": 9450,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 51
+        },
+        {
+          "t_ms": 9550,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 52
+        },
+        {
+          "t_ms": 9650,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 53
+        },
+        {
+          "t_ms": 9746,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:3",
+          "hp_loss": 25,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 10000,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:2",
+          "hp_loss": 4,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 10000,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 10096,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:2",
+          "hp_loss": 23,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 10096,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 54
+        },
+        {
+          "t_ms": 10293,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:1",
+          "hp_loss": 23,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 10300,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:2",
+          "hp_loss": 36,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 10400,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:2",
+          "hp_loss": 35,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 10500,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:3",
+          "hp_loss": 31,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 10500,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 55
+        },
+        {
+          "t_ms": 10643,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 56
+        },
+        {
+          "t_ms": 10650,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 57
+        },
+        {
+          "t_ms": 10750,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 58
+        },
+        {
+          "t_ms": 10850,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 59
+        },
+        {
+          "t_ms": 10946,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:3",
+          "hp_loss": 25,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 11000,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:2",
+          "hp_loss": 4,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 11000,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 11296,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:2",
+          "hp_loss": 23,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 11296,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 60
+        },
+        {
+          "t_ms": 11493,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:1",
+          "hp_loss": 23,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 11500,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:2",
+          "hp_loss": 13,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 11500,
+          "kind": "death",
+          "unit": "0:2"
+        },
+        {
+          "t_ms": 11700,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:3",
+          "hp_loss": 31,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 11700,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 61
+        },
+        {
+          "t_ms": 12050,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 62
+        },
+        {
+          "t_ms": 12050,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 63
+        },
+        {
+          "t_ms": 12146,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:3",
+          "hp_loss": 25,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 12146,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 64
+        },
+        {
+          "t_ms": 12496,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 65
+        },
+        {
+          "t_ms": 12550,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:3",
+          "hp_loss": 35,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 12900,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:3",
+          "hp_loss": 38,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 12900,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:3",
+          "hp_loss": 31,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 12900,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 66
+        },
+        {
+          "t_ms": 12996,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:3",
+          "hp_loss": 32,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 12996,
+          "kind": "poison_apply",
+          "s": "1:4",
+          "b": "0:3"
+        },
+        {
+          "t_ms": 13250,
+          "kind": "active_cast",
+          "s": "1:1",
+          "cast": 67
+        },
+        {
+          "t_ms": 13250,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 68
+        },
+        {
+          "t_ms": 13346,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:3",
+          "hp_loss": 5,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 13346,
+          "kind": "death",
+          "unit": "1:3"
+        },
+        {
+          "t_ms": 13346,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 69
+        },
+        {
+          "t_ms": 13600,
+          "kind": "emit_main",
+          "s": "1:1",
+          "cast": 67,
+          "event": 1
+        },
+        {
+          "t_ms": 13696,
+          "kind": "support_cast",
+          "s": "0:4"
+        },
+        {
+          "t_ms": 13934,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:3",
+          "hp_loss": 104,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 13996,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:3",
+          "hp_loss": 4,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 13996,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 14196,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:3",
+          "hp_loss": 27,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 14196,
+          "kind": "death",
+          "unit": "0:3"
+        },
+        {
+          "t_ms": 14450,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 71
+        },
+        {
+          "t_ms": 14546,
+          "kind": "active_cast",
+          "s": "1:4",
+          "cast": 72
+        },
+        {
+          "t_ms": 14896,
+          "kind": "emit_main",
+          "s": "1:4",
+          "cast": 72,
+          "event": 1
+        },
+        {
+          "t_ms": 14896,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 73
+        },
+        {
+          "t_ms": 15230,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 76,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 15230,
+          "kind": "poison_apply",
+          "s": "1:4",
+          "b": "0:4"
+        },
+        {
+          "t_ms": 15300,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:4",
+          "hp_loss": 33,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 15650,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 74
+        },
+        {
+          "t_ms": 15746,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:1",
+          "hp_loss": 30,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 15746,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 75
+        },
+        {
+          "t_ms": 16096,
+          "kind": "active_cast",
+          "s": "0:4",
+          "cast": 76
+        },
+        {
+          "t_ms": 16230,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 3,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 16230,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 16446,
+          "kind": "emit_main",
+          "s": "0:4",
+          "cast": 76,
+          "event": 1
+        },
+        {
+          "t_ms": 16500,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:4",
+          "hp_loss": 33,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 16596,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 30,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 16780,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:1",
+          "hp_loss": 70,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 16850,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 77
+        },
+        {
+          "t_ms": 16946,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 78
+        },
+        {
+          "t_ms": 17230,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 3,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 17230,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 17296,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 79
+        },
+        {
+          "t_ms": 17700,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:4",
+          "hp_loss": 33,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 17796,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 30,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 18050,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 80
+        },
+        {
+          "t_ms": 18146,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:1",
+          "hp_loss": 30,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 18146,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 81
+        },
+        {
+          "t_ms": 18230,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 3,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 18230,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 18496,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 82
+        },
+        {
+          "t_ms": 18900,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:4",
+          "hp_loss": 33,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 18996,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 30,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 19230,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 6,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 19230,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 19250,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 83
+        },
+        {
+          "t_ms": 19346,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:1",
+          "hp_loss": 18,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 19346,
+          "kind": "death",
+          "unit": "1:1"
+        },
+        {
+          "t_ms": 19346,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 84
+        },
+        {
+          "t_ms": 19696,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 85
+        },
+        {
+          "t_ms": 20196,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 27,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 20196,
+          "kind": "death",
+          "unit": "0:4"
+        }
+      ]
+    }
+  },
+  {
+    "left": [
+      "tl_quyen",
+      "nd_dao",
+      "vd_khi",
+      "cb_chuong",
+      "nm_chuong"
+    ],
+    "right": [
+      "cb_bong",
+      "cb_chuong",
+      "vd_kiem",
+      "nm_kiem",
+      "nd_chuong"
+    ],
+    "level": 150,
+    "battle": {
+      "winner": 1,
+      "reason": "elimination",
+      "ms": 14034,
+      "seed": 101,
+      "units": [
+        {
+          "id": "0:0",
+          "branch": "tl_quyen",
+          "hp": 0,
+          "maxhp": 3580,
+          "points": [
+            358,
+            0,
+            259,
+            109,
+            109,
+            60,
+            99
+          ],
+          "taken": 3580,
+          "absorbed": 0,
+          "attempts": 2,
+          "hits": 2,
+          "pre_shield": 646,
+          "damage": 646,
+          "active_damage": 646
+        },
+        {
+          "id": "0:1",
+          "branch": "nd_dao",
+          "hp": 0,
+          "maxhp": 2980,
+          "points": [
+            298,
+            328,
+            0,
+            90,
+            89,
+            80,
+            109
+          ],
+          "taken": 2980,
+          "absorbed": 0,
+          "attempts": 1,
+          "hits": 1,
+          "pre_shield": 522,
+          "damage": 522,
+          "active_damage": 522,
+          "basic_casts": 1
+        },
+        {
+          "id": "0:2",
+          "branch": "vd_khi",
+          "hp": 0,
+          "maxhp": 3280,
+          "points": [
+            328,
+            0,
+            298,
+            100,
+            99,
+            70,
+            99
+          ],
+          "taken": 3280,
+          "absorbed": 0,
+          "attempts": 7,
+          "hits": 7,
+          "pre_shield": 3348,
+          "damage": 3244,
+          "active_damage": 2302,
+          "basic_casts": 4,
+          "basic_damage": 942
+        },
+        {
+          "id": "0:3",
+          "branch": "cb_chuong",
+          "hp": 0,
+          "maxhp": 2390,
+          "points": [
+            239,
+            0,
+            407,
+            80,
+            80,
+            79,
+            109
+          ],
+          "attempts": 7,
+          "misses": 1,
+          "hits": 6,
+          "pre_shield": 2618,
+          "damage": 2132,
+          "active_damage": 590,
+          "basic_casts": 6,
+          "basic_damage": 1542,
+          "taken": 2390,
+          "absorbed": 0
+        },
+        {
+          "id": "0:4",
+          "branch": "nm_chuong",
+          "hp": 0,
+          "maxhp": 3380,
+          "points": [
+            338,
+            0,
+            328,
+            80,
+            79,
+            70,
+            99
+          ],
+          "attempts": 7,
+          "hits": 7,
+          "pre_shield": 3354,
+          "damage": 3155,
+          "active_damage": 887,
+          "basic_casts": 7,
+          "basic_damage": 2268,
+          "taken": 3380,
+          "absorbed": 0
+        },
+        {
+          "id": "1:0",
+          "branch": "cb_bong",
+          "hp": 0,
+          "maxhp": 2680,
+          "points": [
+            268,
+            358,
+            0,
+            90,
+            89,
+            80,
+            109
+          ],
+          "attempts": 16,
+          "hits": 16,
+          "pre_shield": 3512,
+          "damage": 3512,
+          "active_damage": 3512,
+          "basic_casts": 2,
+          "taken": 2680,
+          "absorbed": 0
+        },
+        {
+          "id": "1:1",
+          "branch": "cb_chuong",
+          "hp": 531,
+          "maxhp": 2390,
+          "points": [
+            239,
+            0,
+            407,
+            80,
+            80,
+            79,
+            109
+          ],
+          "attempts": 9,
+          "hits": 9,
+          "pre_shield": 4941,
+          "damage": 4550,
+          "active_damage": 591,
+          "basic_casts": 9,
+          "basic_damage": 3959,
+          "taken": 1859,
+          "absorbed": 0
+        },
+        {
+          "id": "1:2",
+          "branch": "vd_kiem",
+          "hp": 0,
+          "maxhp": 2580,
+          "points": [
+            258,
+            318,
+            0,
+            90,
+            90,
+            129,
+            109
+          ],
+          "attempts": 2,
+          "hits": 2,
+          "pre_shield": 685,
+          "damage": 612,
+          "active_damage": 612,
+          "taken": 2580,
+          "absorbed": 0,
+          "dodges": 1
+        },
+        {
+          "id": "1:3",
+          "branch": "nm_kiem",
+          "hp": 0,
+          "maxhp": 2580,
+          "points": [
+            258,
+            368,
+            0,
+            80,
+            80,
+            89,
+            119
+          ],
+          "attempts": 6,
+          "hits": 6,
+          "pre_shield": 2975,
+          "damage": 2696,
+          "active_damage": 1458,
+          "basic_casts": 5,
+          "basic_damage": 1238,
+          "taken": 2580,
+          "absorbed": 0
+        },
+        {
+          "id": "1:4",
+          "branch": "nd_chuong",
+          "hp": 2480,
+          "maxhp": 2480,
+          "points": [
+            248,
+            0,
+            378,
+            80,
+            80,
+            89,
+            119
+          ],
+          "attempts": 9,
+          "hits": 9,
+          "pre_shield": 4002,
+          "damage": 4240,
+          "active_damage": 946,
+          "basic_casts": 9,
+          "dot_damage": 474,
+          "basic_damage": 2820
+        }
+      ],
+      "coverage": {
+        "active_cast": 11,
+        "emit_line_out": 3,
+        "emit_area": 12,
+        "damage": 71,
+        "heavy_guard": 1,
+        "emit_line_return": 3,
+        "support_cast": 2,
+        "emit_main": 10,
+        "status": 1,
+        "basic_cast": 43,
+        "emit_chain": 1,
+        "death": 8,
+        "poison_apply": 5,
+        "cleanse": 1,
+        "miss": 1,
+        "chain_fallback": 2,
+        "emit_new_ring": 1,
+        "poison_tick": 6,
+        "emit_fan": 1,
+        "poison_boost": 1
+      },
+      "events": [
+        {
+          "t_ms": 700,
+          "kind": "active_cast",
+          "s": "1:0",
+          "cast": 1
+        },
+        {
+          "t_ms": 950,
+          "kind": "emit_line_out",
+          "s": "1:0",
+          "cast": 1,
+          "event": 1
+        },
+        {
+          "t_ms": 1050,
+          "kind": "active_cast",
+          "s": "1:1",
+          "cast": 2
+        },
+        {
+          "t_ms": 1150,
+          "kind": "emit_line_out",
+          "s": "1:0",
+          "cast": 1,
+          "event": 2
+        },
+        {
+          "t_ms": 1300,
+          "kind": "emit_area",
+          "s": "1:1",
+          "cast": 2,
+          "event": 1
+        },
+        {
+          "t_ms": 1300,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:0",
+          "hp_loss": 452,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1350,
+          "kind": "emit_line_out",
+          "s": "1:0",
+          "cast": 1,
+          "event": 3
+        },
+        {
+          "t_ms": 1400,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:1",
+          "hp_loss": 149,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1450,
+          "kind": "heavy_guard"
+        },
+        {
+          "t_ms": 1450,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:0",
+          "hp_loss": 347,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1450,
+          "kind": "emit_line_return",
+          "s": "1:0",
+          "cast": 1,
+          "event": 4
+        },
+        {
+          "t_ms": 1450,
+          "kind": "support_cast",
+          "s": "0:4"
+        },
+        {
+          "t_ms": 1500,
+          "kind": "active_cast",
+          "s": "1:3",
+          "cast": 4
+        },
+        {
+          "t_ms": 1550,
+          "kind": "emit_area",
+          "s": "1:1",
+          "cast": 2,
+          "event": 2
+        },
+        {
+          "t_ms": 1550,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:1",
+          "hp_loss": 174,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1600,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:1",
+          "hp_loss": 42,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1650,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:2",
+          "hp_loss": 139,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1650,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:0",
+          "hp_loss": 938,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1650,
+          "kind": "emit_line_return",
+          "s": "1:0",
+          "cast": 1,
+          "event": 5
+        },
+        {
+          "t_ms": 1700,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:1",
+          "hp_loss": 369,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1700,
+          "kind": "active_cast",
+          "s": "0:2",
+          "cast": 5
+        },
+        {
+          "t_ms": 1700,
+          "kind": "active_cast",
+          "s": "1:4",
+          "cast": 6
+        },
+        {
+          "t_ms": 1713,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:1",
+          "hp_loss": 295,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1713,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:2",
+          "hp_loss": 30,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1763,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:0",
+          "hp_loss": 162,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1813,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:2",
+          "hp_loss": 230,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1850,
+          "kind": "emit_main",
+          "s": "1:3",
+          "cast": 4,
+          "event": 1
+        },
+        {
+          "t_ms": 1850,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:1",
+          "hp_loss": 52,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 1850,
+          "kind": "emit_line_return",
+          "s": "1:0",
+          "cast": 1,
+          "event": 6
+        },
+        {
+          "t_ms": 1900,
+          "kind": "emit_area",
+          "s": "1:1",
+          "cast": 2,
+          "event": 3
+        },
+        {
+          "t_ms": 1900,
+          "kind": "active_cast",
+          "s": "1:2",
+          "cast": 7
+        },
+        {
+          "t_ms": 1900,
+          "kind": "active_cast",
+          "s": "0:0",
+          "cast": 8
+        },
+        {
+          "t_ms": 1900,
+          "kind": "active_cast",
+          "s": "0:3",
+          "cast": 9
+        },
+        {
+          "t_ms": 1950,
+          "kind": "emit_main",
+          "s": "0:2",
+          "cast": 5,
+          "event": 1
+        },
+        {
+          "t_ms": 1950,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:2",
+          "hp_loss": 33,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2013,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:0",
+          "hp_loss": 182,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2050,
+          "kind": "emit_area",
+          "s": "1:4",
+          "cast": 6,
+          "event": 1
+        },
+        {
+          "t_ms": 2150,
+          "kind": "emit_main",
+          "s": "1:2",
+          "cast": 7,
+          "event": 1
+        },
+        {
+          "t_ms": 2150,
+          "kind": "emit_main",
+          "s": "0:0",
+          "cast": 8,
+          "event": 1
+        },
+        {
+          "t_ms": 2150,
+          "kind": "emit_area",
+          "s": "0:3",
+          "cast": 9,
+          "event": 1
+        },
+        {
+          "t_ms": 2150,
+          "kind": "damage",
+          "s": "1:2",
+          "b": "0:0",
+          "hp_loss": 260,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2150,
+          "kind": "damage",
+          "s": "0:0",
+          "b": "1:2",
+          "hp_loss": 400,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2150,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:1",
+          "hp_loss": 62,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2159,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:0",
+          "hp_loss": 736,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2159,
+          "kind": "status",
+          "unit": "0:0",
+          "status": "move_slow_pct"
+        },
+        {
+          "t_ms": 2209,
+          "kind": "damage",
+          "s": "1:0",
+          "b": "0:0",
+          "hp_loss": 151,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2250,
+          "kind": "emit_area",
+          "s": "0:2",
+          "cast": 5,
+          "event": 2
+        },
+        {
+          "t_ms": 2250,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 10
+        },
+        {
+          "t_ms": 2250,
+          "kind": "basic_cast",
+          "s": "1:0",
+          "cast": 11
+        },
+        {
+          "t_ms": 2300,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:2",
+          "hp_loss": 433,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2300,
+          "kind": "active_cast",
+          "s": "0:1",
+          "cast": 12
+        },
+        {
+          "t_ms": 2339,
+          "kind": "emit_chain",
+          "s": "1:3",
+          "cast": 4,
+          "event": 2
+        },
+        {
+          "t_ms": 2400,
+          "kind": "emit_main",
+          "s": "1:2",
+          "cast": 7,
+          "event": 2
+        },
+        {
+          "t_ms": 2400,
+          "kind": "emit_main",
+          "s": "0:0",
+          "cast": 8,
+          "event": 2
+        },
+        {
+          "t_ms": 2400,
+          "kind": "emit_area",
+          "s": "0:3",
+          "cast": 9,
+          "event": 2
+        },
+        {
+          "t_ms": 2400,
+          "kind": "damage",
+          "s": "1:2",
+          "b": "0:0",
+          "hp_loss": 352,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2400,
+          "kind": "death",
+          "unit": "0:0"
+        },
+        {
+          "t_ms": 2400,
+          "kind": "damage",
+          "s": "0:0",
+          "b": "1:2",
+          "hp_loss": 246,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2435,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:1",
+          "hp_loss": 722,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2450,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:1",
+          "hp_loss": 576,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2450,
+          "kind": "poison_apply",
+          "s": "1:4",
+          "b": "0:1"
+        },
+        {
+          "t_ms": 2500,
+          "kind": "emit_area",
+          "s": "1:0",
+          "cast": 1,
+          "event": 7
+        },
+        {
+          "t_ms": 2550,
+          "kind": "emit_main",
+          "s": "0:1",
+          "cast": 12,
+          "event": 1
+        },
+        {
+          "t_ms": 2550,
+          "kind": "damage",
+          "s": "0:1",
+          "b": "1:2",
+          "hp_loss": 522,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2550,
+          "kind": "poison_apply",
+          "s": "0:1",
+          "b": "1:2"
+        },
+        {
+          "t_ms": 2550,
+          "kind": "cleanse",
+          "s": "1:3",
+          "b": "1:2",
+          "status": "poison"
+        },
+        {
+          "t_ms": 2555,
+          "kind": "miss",
+          "s": "0:3",
+          "b": "1:2",
+          "chance": 67.02000000000001
+        },
+        {
+          "t_ms": 2555,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:0",
+          "hp_loss": 295,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2615,
+          "kind": "chain_fallback"
+        },
+        {
+          "t_ms": 2650,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:2",
+          "hp_loss": 979,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2650,
+          "kind": "death",
+          "unit": "1:2"
+        },
+        {
+          "t_ms": 2650,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:0",
+          "hp_loss": 374,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2700,
+          "kind": "emit_new_ring",
+          "s": "1:4",
+          "cast": 6,
+          "event": 2
+        },
+        {
+          "t_ms": 2700,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 13
+        },
+        {
+          "t_ms": 2805,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:0",
+          "hp_loss": 295,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2835,
+          "kind": "emit_main",
+          "s": "1:3",
+          "cast": 4,
+          "event": 3
+        },
+        {
+          "t_ms": 2930,
+          "kind": "emit_area",
+          "s": "0:2",
+          "cast": 5,
+          "event": 3
+        },
+        {
+          "t_ms": 2930,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:0",
+          "hp_loss": 516,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 2950,
+          "kind": "emit_area",
+          "s": "1:4",
+          "cast": 6,
+          "event": 3
+        },
+        {
+          "t_ms": 2950,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:1",
+          "hp_loss": 370,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 3000,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 14
+        },
+        {
+          "t_ms": 3050,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 15
+        },
+        {
+          "t_ms": 3363,
+          "kind": "basic_cast",
+          "s": "1:0",
+          "cast": 16
+        },
+        {
+          "t_ms": 3450,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:1",
+          "hp_loss": 60,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 3450,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 3450,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 17
+        },
+        {
+          "t_ms": 3450,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 18
+        },
+        {
+          "t_ms": 3500,
+          "kind": "basic_cast",
+          "s": "0:1",
+          "cast": 19
+        },
+        {
+          "t_ms": 3500,
+          "kind": "active_cast",
+          "s": "0:4",
+          "cast": 20
+        },
+        {
+          "t_ms": 3510,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:1",
+          "hp_loss": 109,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 3510,
+          "kind": "death",
+          "unit": "0:1"
+        },
+        {
+          "t_ms": 3850,
+          "kind": "emit_main",
+          "s": "0:4",
+          "cast": 20,
+          "event": 1
+        },
+        {
+          "t_ms": 3896,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:0",
+          "hp_loss": 313,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 4250,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 21
+        },
+        {
+          "t_ms": 4267,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:0",
+          "hp_loss": 887,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 4267,
+          "kind": "death",
+          "unit": "1:0"
+        },
+        {
+          "t_ms": 4447,
+          "kind": "emit_fan",
+          "s": "0:4",
+          "cast": 20,
+          "event": 2
+        },
+        {
+          "t_ms": 4447,
+          "kind": "chain_fallback"
+        },
+        {
+          "t_ms": 4647,
+          "kind": "emit_main",
+          "s": "0:4",
+          "cast": 20,
+          "event": 3
+        },
+        {
+          "t_ms": 4700,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 22
+        },
+        {
+          "t_ms": 4700,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 23
+        },
+        {
+          "t_ms": 5050,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 24
+        },
+        {
+          "t_ms": 5050,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 25
+        },
+        {
+          "t_ms": 5100,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 26
+        },
+        {
+          "t_ms": 5450,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 27
+        },
+        {
+          "t_ms": 5546,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:3",
+          "hp_loss": 507,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5550,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:2",
+          "hp_loss": 330,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5900,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:2",
+          "hp_loss": 580,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5900,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:3",
+          "hp_loss": 346,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5900,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 28
+        },
+        {
+          "t_ms": 5900,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 29
+        },
+        {
+          "t_ms": 5951,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:2",
+          "hp_loss": 489,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 5951,
+          "kind": "poison_apply",
+          "s": "1:4",
+          "b": "0:2"
+        },
+        {
+          "t_ms": 6250,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 30
+        },
+        {
+          "t_ms": 6250,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 31
+        },
+        {
+          "t_ms": 6300,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:1",
+          "hp_loss": 322,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 6300,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 32
+        },
+        {
+          "t_ms": 6650,
+          "kind": "basic_cast",
+          "s": "0:2",
+          "cast": 33
+        },
+        {
+          "t_ms": 6746,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:3",
+          "hp_loss": 507,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 6750,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:2",
+          "hp_loss": 330,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 6951,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:2",
+          "hp_loss": 88,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 6951,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 7100,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:2",
+          "hp_loss": 580,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 7100,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:3",
+          "hp_loss": 346,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 7100,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 34
+        },
+        {
+          "t_ms": 7100,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 35
+        },
+        {
+          "t_ms": 7151,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:2",
+          "hp_loss": 451,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 7151,
+          "kind": "death",
+          "unit": "0:2"
+        },
+        {
+          "t_ms": 7450,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 36
+        },
+        {
+          "t_ms": 7450,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 37
+        },
+        {
+          "t_ms": 7500,
+          "kind": "damage",
+          "s": "0:2",
+          "b": "1:1",
+          "hp_loss": 307,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 7500,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 38
+        },
+        {
+          "t_ms": 7946,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:3",
+          "hp_loss": 507,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 8296,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:3",
+          "hp_loss": 600,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 8300,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:3",
+          "hp_loss": 346,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 8300,
+          "kind": "basic_cast",
+          "s": "1:3",
+          "cast": 39
+        },
+        {
+          "t_ms": 8300,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 40
+        },
+        {
+          "t_ms": 8346,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:3",
+          "hp_loss": 431,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 8346,
+          "kind": "poison_apply",
+          "s": "1:4",
+          "b": "0:3"
+        },
+        {
+          "t_ms": 8650,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 41
+        },
+        {
+          "t_ms": 8650,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 42
+        },
+        {
+          "t_ms": 8700,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 43
+        },
+        {
+          "t_ms": 9146,
+          "kind": "damage",
+          "s": "1:3",
+          "b": "0:3",
+          "hp_loss": 469,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 9146,
+          "kind": "damage",
+          "s": "0:3",
+          "b": "1:3",
+          "hp_loss": 21,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 9146,
+          "kind": "death",
+          "unit": "1:3"
+        },
+        {
+          "t_ms": 9346,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:3",
+          "hp_loss": 77,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 9346,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 9496,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:3",
+          "hp_loss": 600,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 9500,
+          "kind": "basic_cast",
+          "s": "0:3",
+          "cast": 44
+        },
+        {
+          "t_ms": 9546,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:3",
+          "hp_loss": 213,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 9546,
+          "kind": "death",
+          "unit": "0:3"
+        },
+        {
+          "t_ms": 9850,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 45
+        },
+        {
+          "t_ms": 9850,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 46
+        },
+        {
+          "t_ms": 9900,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 47
+        },
+        {
+          "t_ms": 10700,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:4",
+          "hp_loss": 533,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 10700,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:1",
+          "hp_loss": 410,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 10751,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 412,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 10751,
+          "kind": "poison_apply",
+          "s": "1:4",
+          "b": "0:4"
+        },
+        {
+          "t_ms": 11050,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 48
+        },
+        {
+          "t_ms": 11050,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 49
+        },
+        {
+          "t_ms": 11100,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 50
+        },
+        {
+          "t_ms": 11751,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 73,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 11751,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 11900,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:4",
+          "hp_loss": 533,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 11900,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:1",
+          "hp_loss": 410,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 11951,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 412,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 11951,
+          "kind": "poison_boost"
+        },
+        {
+          "t_ms": 12250,
+          "kind": "basic_cast",
+          "s": "1:1",
+          "cast": 51
+        },
+        {
+          "t_ms": 12250,
+          "kind": "basic_cast",
+          "s": "0:4",
+          "cast": 52
+        },
+        {
+          "t_ms": 12300,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 53
+        },
+        {
+          "t_ms": 12751,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 88,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 12751,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 13100,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:4",
+          "hp_loss": 533,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 13100,
+          "kind": "damage",
+          "s": "0:4",
+          "b": "1:1",
+          "hp_loss": 410,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 13151,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 412,
+          "absorbed": 0,
+          "damage_kind": "basic"
+        },
+        {
+          "t_ms": 13450,
+          "kind": "active_cast",
+          "s": "1:1",
+          "cast": 54
+        },
+        {
+          "t_ms": 13450,
+          "kind": "support_cast",
+          "s": "0:4"
+        },
+        {
+          "t_ms": 13500,
+          "kind": "basic_cast",
+          "s": "1:4",
+          "cast": 56
+        },
+        {
+          "t_ms": 13700,
+          "kind": "emit_area",
+          "s": "1:1",
+          "cast": 54,
+          "event": 1
+        },
+        {
+          "t_ms": 13751,
+          "kind": "damage",
+          "s": "1:4",
+          "b": "0:4",
+          "hp_loss": 88,
+          "absorbed": 0,
+          "damage_kind": "dot"
+        },
+        {
+          "t_ms": 13751,
+          "kind": "poison_tick"
+        },
+        {
+          "t_ms": 13950,
+          "kind": "emit_area",
+          "s": "1:1",
+          "cast": 54,
+          "event": 2
+        },
+        {
+          "t_ms": 14034,
+          "kind": "damage",
+          "s": "1:1",
+          "b": "0:4",
+          "hp_loss": 296,
+          "absorbed": 0,
+          "damage_kind": "active"
+        },
+        {
+          "t_ms": 14034,
+          "kind": "death",
+          "unit": "0:4"
+        }
+      ]
+    }
+  }
+]
