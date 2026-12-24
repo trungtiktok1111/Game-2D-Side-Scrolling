@@ -1,0 +1,1975 @@
+{
+  "schema_version": "0.1-draft",
+  "project": "Game-2D-Side-Scrolling",
+  "status": "60 cấu hình bổ trợ dự thảo; chờ duyệt, không phải cân bằng thực chiến",
+  "sources": [
+    "Bo_vo_cong_10_nhanh_v0.5.docx",
+    "Ho_so_game_vo_hiep_Chibi_2D_v0.13.docx",
+    "Chibi_Basic_Attacks_v0.2.json",
+    "Chibi_Active_Attacks_v0.1.json",
+    "Combat_Stats_Master_v1.1.json"
+  ],
+  "rules": {
+    "tier_levels": [
+      1,
+      30,
+      60,
+      90,
+      120,
+      150
+    ],
+    "scale": "S(L)=(L+499)/500, như Basic/Active; tier lấy mốc lớn nhất không vượt cấp. Nhân S một lần vào các độ lớn gốc: coef HP/công của heal/shield/poison, các buff/debuff/giảm thương/kháng/tốc/né/duration reduction ghi bên dưới. Không nhân thời lượng, hồi, số slot, tỷ lệ của lá chắn dự trữ, tỷ lệ boost độc hoặc điều kiện ngưỡng; các giá trị thời gian cố định theo tầng. Dùng số thập phân cho pp/%, round half-up cuối HP.",
+    "scaled_fields": [
+      "target_hp_pct",
+      "caster_atk_pct",
+      "base_reduce_pp",
+      "guard_reduce_pp",
+      "heavy_reduce_pp",
+      "crowd_reduce_pp",
+      "low_reduce_pp",
+      "extreme_reduce_pp",
+      "base_speed_pp",
+      "flow_speed_pp",
+      "slow_duration_reduce_pct",
+      "stun_duration_reduce_pct",
+      "recover_speed_pp",
+      "base_inner_buff_pct",
+      "full_inner_extra_pct",
+      "base_evasion_pp",
+      "flow_evasion_pp",
+      "low_evasion_pp",
+      "dodge_recovery_reduce_pct",
+      "base_skill_reduce_pp",
+      "flow_reduce_pp",
+      "multi_reduce_pp",
+      "stagger_duration_reduce_pct",
+      "same_kind_resist_pp",
+      "hot_hp_pct",
+      "hot_atk_pct",
+      "reserve_hp_pct",
+      "reserve_atk_pct",
+      "poison_resist_pp",
+      "per_tick_atk_pct",
+      "infected_direct_reduce_pp"
+    ],
+    "combat_order": "F02 đánh trúng (nếu có né đặc biệt theo quy tắc VD Kiếm), F03 bạo kích, F04-F05 sát thương và phòng hiệu dụng, F06 giảm thương, F07 chặn/round/khiên/HP, chết, sau đó xử lý hiệu ứng hậu hit và auto reaction của địch/caster còn sống. Trạng thái đã có trước hit được tính; buff hậu hit không hồi tố. DOT có đường riêng F11, không lặp phòng/thử trúng/crit/kháng lần hai, có thể được khiên hấp thụ, sau đó HP; phản thương F08 không nhận giảm thương skill lần nữa. Không phản, liên kích hoặc lưu độc từ DOT. Event cùng timestamp sắp ổn định theo sequence; tick đã đến hạn trước event mới tại cùng thời điểm, sau đó expire. Giải trừ hủy tick chưa đến hạn.",
+    "cast": "Khiên và trị liệu là auto cast 12s hồi từ khởi, khóa hành động 1.2s, phát hiệu lực cuối 1.2s (không được dừng nhịp đang thực hiện), ưu tiên trước skill công kích khi đủ điều kiện, không dùng khi bất động cấm thi triển; bị gián đoạn trước phát mất lần dùng, không hoàn hồi. Hồi chiêu F09; tốc độ đánh không rút cast. Phản ứng Tịnh Tâm là tự động tức thời, không chiếm lock, vẫn hoạt động khi choáng trừ cờ disable_passive hoặc tử vong, không phục hồi đòn đã bị hủy. Nội lực không bật. Skill nhận mục tiêu hợp lệ trong khoảng cách ngang 5u, riêng caster luôn trong tầm; không dịch chuyển chủ động. Mục tiêu mất hợp lệ lúc phát thì bỏ slot, không hồi sinh/retarget. Buff đã áp dụng không đòi đứng trong tầm sau đó.",
+    "stack": "Mỗi buff source_id + effect_id + recipient có refresh/replace, không cộng dồn cùng nguồn. Giảm thương cùng một skill cộng các mức đang hợp lệ rồi giới hạn phần của chính skill (không cắt tổng chỉ số người chơi); F06 cộng Miễn thương và Tăng thương các nguồn, có thể miễn 100%. Kháng và thân pháp/accuracy giữ nguyên đối kháng F02/F12, không cắt tổng chỉ số. Buff cùng tên có nhiều caster trên cùng recipient: khiên cùng skill chỉ lấy phần còn lại mạnh hơn (thay nếu mới >= cũ, nếu nhỏ giữ cũ và hạn cũ); HoT cùng skill chỉ một, ưu tiên lượng mỗi tick lớn hơn, hòa ưu tiên mới; không cộng dồn buff kháng cùng skill/same kind, lấy mức lớn nhất còn hiệu lực. Hồi tức thời của nguồn khác vẫn có thể cộng, giới hạn HP thiếu. Không tạo khiên từ hồi dư.",
+    "thresholds": "Nguy cấp: HP trước hit <=30% HPmax; ngưỡng đòn lớn: sau phòng hiệu dụng trước F06 >=15% HPmax, chỉ direct hit có bản ghi trúng; Vân Hành dự báo nhát thường không crit sau phòng vì né diễn ra trước crit. Buff nguy cấp có cooldown: kích khi HP sống từ >30% xuống <=30%, hoặc nhận hit dương khi đang <=30% nếu chưa từng kích; phải thoát ngưỡng rồi mới tái trang bị, cooldown tính từ lần kích (không kích liên tục). Hệ số %, pp giữ chính xác đến khi áp công thức.",
+    "shield": "F10 base = (HPmax_target * target_hp_pct/100 + Ngoại công caster * caster_atk_pct/100)*S(L) + shield_flat_caster; nhân cường hóa hộ thể, round half-up, một khiên. Trigger auto cast khi bản thân/đồng đội sống trong tầm có sự kiện direct hit dương trước khiên trong 2s qua. Chọn caster trước và các đồng đội bị đánh gần nhất, rồi HP% thấp, ID. Nếu thiếu đồng đội chịu áp lực thì chọn sống còn lại. Khiên còn ít hơn lớp mới: thay; lớp nhỏ hơn không gia hạn. Chống đẩy lùi khi khiên còn dương trước hiệu ứng, đúng một lần mỗi người mỗi lớp chính được chấp nhận, chỉ pushback dispellable do đối phương không cờ Boss forced. T6 reserve của cast chia cho đúng một người: lớp chính mất hết vì sát thương (không phải hết hạn/giải/thay), người còn sống; lớp phụ = round_half_up(50% giá trị khởi tạo lớp chính đã áp), không hồi tố đòn gây vỡ, không chặn đẩy lùi mới, không kích dây chuyền. Nếu bị khiên lớn hơn thay thế thì mất quyền reserve của lớp cũ; cast khác không mượn reserve.",
+    "tl_quyen": "Direct normals/skills; DOT/reflection không thuộc giảm này. State guard kích hậu hit dương sau phòng, làm mới expiry từ hit hiện tại, không cộng lớp. Heavy proc trong guard đã có trước hit; một lần mỗi cooldown. Crowd trong guard, nếu >=2 nguồn địch có hit dương trong cửa sổ 2s (tính hit hiện tại) thêm một mức. Low buff theo ngưỡng chung, chỉ được cộng khi guard hoạt động. T6 nếu trước hit nguy cấp, heavy đủ điều kiện, chưa dùng trận: cực thủ kích trước F06 cho đòn đó, tồn tại 3s. Tổng giảm riêng của Kim Cang <=60pp, không cắt miễn thương trang bị hoặc các nguồn khác.",
+    "cb_bong": "Tốc đánh thường F09, luôn có base. Sau 3 đòn thường cận hoàn tất liên tiếp trong 4.5s (trúng hoặc trượt đều tính nếu trong tầm lúc tiếp xúc), kích flow, đòn thường mới trong flow làm mới; mất flow khi hết thời hạn. Reset đếm nếu rời tầm thường >1.5s hoặc bị cứng khống chế; flow đang tồn tại không mất ngay. Giảm thời lượng slow di chuyển/đánh thường khi flow, choáng từ T4 kể cả không flow, áp trực tiếp lên duration F12 một lần, không bật module kháng thời lượng toàn cục; clamp giảm riêng <=70%. Khi hết khống chế cứng hợp lệ T5+, kích flow/refresh và hồi khí tăng tốc theo cooldown, không tạo đòn mới. T6 nếu flow tồn tại trước sự kiện CC cứng hợp lệ và roll F12 thành công, chặn CC 1 lần/trận, không chặn damage hay cờ không thể chặn. Tổng tốc cộng riêng <=35pp; không giảm hồi chiêu.",
+    "cb_chuong": "An toàn nếu nearest sống >2u, bị áp sát <=1.75u, giữa hai mốc giữ trạng thái trước; lúc bắt đầu nếu ở giữa coi không an toàn; không còn địch sống thì reset. Tích liên tục safe_accumulate_s, hưởng base nội công; full sau 5s an toàn liên tục T5+. Nội công buff = công nội snapshot không gồm Cửu Dương lần hiện tại × (base+full)*S/100; cộng đúng một nguồn, không tăng trị liệu/hồi nội lực/hồi chiêu. T3 grace giữ buff hiện tại khi vừa unsafe, hết thì về 0; T4 nếu trở lại safe trước hết grace dùng reacquire_s duy trì buff, nếu không đủ thời gian thì mất buff khi grace hết; hết reacquire được base và full tích lại từ đầu lúc trở về. T6 lần đầu unsafe khi full, giữ full 2.5s thay grace (không cộng hai thời hạn), sau đó quy tắc trên. Tổng buff riêng <=30%; phần thưởng guard tuyến trước, không dịch chuyển.",
+    "vd_kiem": "Cộng thêm thân pháp pp từ Vân Hành lên hit thường T1/2, hit skill được phép né từ T3, không thay thân pháp tiềm năng. Xác suất F02 dùng tổng thân pháp; không cap né của nhân vật. Natural miss đủ điều kiện kích flow hậu miss; làm mới thời gian cùng nguồn. Không tính miss ngoài tầm, forced_hit, miss do chết, không chạy khung tọa độ. T4 giảm thời gian phục hồi động tác né nếu AI có delay thực tế (hiện chưa đặt delay base, không tạo delay mới, không bù thời gian hoặc thêm hit), áp một lần, cap giảm riêng 70%. Low buff theo ngưỡng chung. T6 nếu đang <=30% HP, lần đầu hit direct lớn không crit dự báo sau phòng >=15% HPmax, có thể né và roll tự nhiên trúng: dùng 1 charge chuyển kết quả thành miss, không roll lần hai, không dùng nếu đã tự né. Không áp DOT, forced_hit hay Boss chắc trúng, không hồi máu. Tổng né riêng <=45pp, không cắt Thân pháp tổng.",
+    "vd_khi": "Chỉ direct active attack có source_skill/cast_id; đánh thường, DOT, phản thương không hưởng. State điều hòa kích/refresh hậu hit skill trúng có after_def>0; heavy proc trong state trước hit theo cooldown. T4 chỉ từ nhịp thứ ba của cùng cast/attacker có 2 hit dương trước trong 2s, cộng một mức, không tăng theo số hit. T5 giảm thời lượng stagger hợp lệ do hit skill nếu state trước sự kiện còn hiệu lực; không phục hồi đòn đã hủy, không giảm mọi stun/Boss forced. T6 nếu trước hit HP<=30%, heavy skill hợp lệ, chưa dùng trận: cực hạn kích trước F06, giữ 3s. Tổng riêng Trung Hòa <=55pp, không giới hạn tổng miễn thương người chơi.",
+    "cleanse": "Auto reaction 12s hồi, kích khi có trạng thái dispellable hợp lệ trong phạm vi theo tier: T1 self; T2/T3 self nếu có +1/+2 đồng đội (nếu self sạch vẫn chỉ tối đa 1/2 đồng đội); T4 như T3; T5/6 tối đa 5 sống. Ưu tiên người CC cứng, rồi độc (HP% thấp), rồi giảm chỉ số, HP% thấp, ID. Trên từng người xóa 1 instance theo thứ tự stun/root/silence > poison > slow/debuff, rồi thời lượng còn dài, ID. Độc Đao từ một nguồn xóa toàn bộ lớp của nguồn đó (một instance), nguồn khác không mất. Boss nondispellable và hiệu ứng có cờ immune_cleanse không xóa. T4+ mỗi loại vừa xóa có kháng riêng trong resist_s: CC/debuff +same_kind_resist_pp*S vào F12 lần áp mới; nếu độc, +same_kind_resist_pp*S vào kháng độc F11 mới (không xóa các độc khác, không giảm lại snapshot cũ). T6 sau lượt đầu, thêm đúng 1 lần xóa trên người sống HP% thấp nhất còn trạng thái hợp lệ trong danh sách thiết lập (không yêu cầu <=30%); buff kháng cho loại xóa thêm như bình thường. Không lặp, không hồi HP, không phục hồi hành động đã bị hủy.",
+    "heal": "Trigger auto cast nếu ít nhất 1 đồng đội sống trong 5u HP<=80% HPmax và thiếu HP; lúc phát chọn tối đa cap bằng danh sách khóa ưu tiên HP% thấp, rồi áp lực; có thể chọn bảo hộ self. F10 trị liệu base=(HPmax nhận * target_hp_pct/100 + Nội công caster * caster_atk_pct/100)*S, nhân hiệu quả trị liệu (power caster - reduction recipient), round và min thiếu HP. Không heal địch/dead/full. T3+ người ưu tiên đầu nhận HoT 3 tick, 1s/tick; base tổng theo hot_hp_pct/hot_atk_pct, snapshot hiệu quả lúc áp, round tổng rồi chia q/r tick cuối; mỗi tick min HP thiếu, không carry hồi dư, không thể hồi sinh. HoT cùng skill nhiều nguồn ưu tiên tick gốc lớn nhất, so tổng/3 với cùng 3 tick; nếu mới nhỏ hơn giữ lịch cũ, nếu thay bắt đầu lịch mới (không tick tức thời). T6 danh sách người được heal chính (sống, thực sự hồi >0): trong reserve_s tính từ phát, người đầu tiên HP từ >30% xuống <=30% sau hit và còn sống nhận 1 nhịp: base=(HPmax nhận * reserve_hp_pct + công nội caster * reserve_atk_pct)/100*S, công nguồn snapshot lúc cast phát, cường hóa/giảm trị liệu xét tại reserve; 1 charge/cast. Không hồi đòn đã chết, HP trước hit <=30 không kích cho lần đó, vẫn chờ crossing tiếp theo. Chủ skill chết hủy reserve (HoT đã phát vẫn tồn tại), hai nguồn reserve cùng 1 crossing: chỉ nguồn có heal gốc cao nhất, hòa nguồn ID trước, nguồn thua không mất charge.",
+    "poison": "Ngũ Độc chỉ gửi lưu độc từ hit trực tiếp đã trúng thường/active, mỗi source+cast_id+recipient xét đúng một lần sau first eligible hit (kể cả direct=0 vì F11 khác F06); nếu miss, có thể xét hit sau; không lưu trên target chết, forced immunity. Mỗi đòn thường là cast_id riêng. Đao cap lớp mỗi địch, giới hạn địch của nguồn mới đề xuất 1 đến T4, 2 từ T5; Chưởng 1 layer/địch, cap nguồn 1/2/3/3/5/5. Duy trì active set, không tống bỏ độc cũ vì địch mới; tại cùng event ưu tiên primary, rồi địch đã nhiễm, rồi thứ tự hit/ID. Địch chết/expire/cleanse giải phóng slot. Dọn trạng thái cũ trước kiểm cap. T1/2 thêm layer khi còn chỗ, ở cap không refresh; T3+ refresh expiry cả group layer còn sống khi hit hợp lệ, thêm lớp nếu dưới cap; không reset phase. Nếu kháng độc tại lúc apply (sau cường hóa) cho F11 factor=0, hoặc boss immune, không layer mới/refresh/boost. Chưởng không tăng lớp khi refresh. T6 Đao chỉ boost nếu trước hit đã đủ 3 lớp; Chưởng nếu địch đã nhiễm trước hit; mỗi source-target ICD 8s, boost 3s, không cộng layer/refresh boost ngoài cooldown. Kháng độc cá nhân passive áp cho apply mới, snapshot theo F11.",
+    "dot": "Mỗi layer snapshot công đúng loại lúc apply, S(L), poison_amp source và poison_resist target. Raw tổng cho N=duration_s tick, period 1s: A*per_tick_atk_pct/100*S*N; factor=max(0,1+(amp−resist)/100). Round_total half-up một lần, q=total//N, remainder tick cuối. Tick đầu t_apply+1, đến expiry bao gồm tick đúng expiry, không né/crit/ngoại/nội phòng/Ngũ Hành lần nữa, không phản thương, khiên hấp thụ rồi HP. Nếu refresh (T3+) kéo dài expiry đến max(old,now+N), giữ next_tick, phase và snapshot; sau N tick lặp chu kỳ q..r (không reset khi refresh). Nếu cuối hiệu ứng không đủ trọn chu kỳ, chỉ trả tick đã đến hạn, không dồn dư hoặc catch-up. Boost T6 dùng cùng snapshot raw×(1+boost_pct/100) rồi F11 một lần, tạo lịch q/r mạnh cho tick nằm trong cửa sổ [start,end); khi hết chọn lại lịch thường đúng phase. Không nhân thêm kháng hiện thời; tăng kháng sau khi nhiễm không xóa snapshot cũ, chỉ áp độc mới. Giải độc hủy cả group nguồn, các lớp khác nguồn độc lập. Caster chết độc đã lưu còn chạy đến hạn; không có refresh mới. Không cần HP_loss dương để lưu độc, bởi kháng độc độc lập theo Master F11; 100% né ngăn hit, 100% kháng ròng lúc áp/cờ miễn ngăn độc.",
+    "benchmark": "Cùng fixture Basic v0.2, không trang bị, không Ngũ Hành/bạo, không mục tiêu di động. Chỉ tính trị liệu/khiên gốc được tạo cho đủ mục tiêu hợp lệ, không giả định sử dụng hết; giảm thương đo trên hit direct sau phòng thứ nhất/điều kiện max, không cộng chung mọi mục; DOT đo lịch mới đủ chu kỳ và tổng tick steady cap với 0 kháng, không giả định nhanh chóng đạt cap. Không phải tổng DPS thực chiến; chưa chạy AI và kỹ năng công kích/bổ trợ kết hợp."
+  },
+  "branches": [
+    {
+      "id": "tl_con",
+      "branch": "Thiếu Lâm Côn",
+      "element": "Kim",
+      "damage_type": "external",
+      "support": "Phật Quang Phổ Chiếu",
+      "mode": "auto_cast",
+      "cooldown_s": 12,
+      "lock_s": 1.2,
+      "range_u": 5,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "target_cap": 2,
+          "target_hp_pct": 8,
+          "caster_atk_pct": 30,
+          "duration_s": 5,
+          "pushback_protect": 0,
+          "reserve_fraction_pct": 0,
+          "reserve_duration_s": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "target_cap": 3,
+          "target_hp_pct": 9,
+          "caster_atk_pct": 32,
+          "duration_s": 5.5,
+          "pushback_protect": 0,
+          "reserve_fraction_pct": 0,
+          "reserve_duration_s": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "target_cap": 3,
+          "target_hp_pct": 9.5,
+          "caster_atk_pct": 34,
+          "duration_s": 6,
+          "pushback_protect": 1,
+          "reserve_fraction_pct": 0,
+          "reserve_duration_s": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "target_cap": 4,
+          "target_hp_pct": 10,
+          "caster_atk_pct": 36,
+          "duration_s": 6,
+          "pushback_protect": 1,
+          "reserve_fraction_pct": 0,
+          "reserve_duration_s": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "target_cap": 5,
+          "target_hp_pct": 11,
+          "caster_atk_pct": 40,
+          "duration_s": 6.5,
+          "pushback_protect": 1,
+          "reserve_fraction_pct": 0,
+          "reserve_duration_s": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "target_cap": 5,
+          "target_hp_pct": 12,
+          "caster_atk_pct": 45,
+          "duration_s": 7,
+          "pushback_protect": 1,
+          "reserve_fraction_pct": 50,
+          "reserve_duration_s": 2
+        }
+      ]
+    },
+    {
+      "id": "tl_quyen",
+      "branch": "Thiếu Lâm Quyền",
+      "element": "Kim",
+      "damage_type": "internal",
+      "support": "Kim Cang Bất Hoại",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "base_reduce_pp": 7,
+          "guard_reduce_pp": 0,
+          "guard_duration_s": 0,
+          "heavy_reduce_pp": 0,
+          "heavy_cooldown_s": 0,
+          "crowd_reduce_pp": 0,
+          "low_reduce_pp": 0,
+          "low_duration_s": 0,
+          "low_cooldown_s": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_duration_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "base_reduce_pp": 8,
+          "guard_reduce_pp": 6,
+          "guard_duration_s": 3,
+          "heavy_reduce_pp": 0,
+          "heavy_cooldown_s": 0,
+          "crowd_reduce_pp": 0,
+          "low_reduce_pp": 0,
+          "low_duration_s": 0,
+          "low_cooldown_s": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_duration_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "base_reduce_pp": 9,
+          "guard_reduce_pp": 7,
+          "guard_duration_s": 3,
+          "heavy_reduce_pp": 8,
+          "heavy_cooldown_s": 6,
+          "crowd_reduce_pp": 0,
+          "low_reduce_pp": 0,
+          "low_duration_s": 0,
+          "low_cooldown_s": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_duration_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "base_reduce_pp": 10,
+          "guard_reduce_pp": 8,
+          "guard_duration_s": 3.5,
+          "heavy_reduce_pp": 9,
+          "heavy_cooldown_s": 6,
+          "crowd_reduce_pp": 5,
+          "low_reduce_pp": 0,
+          "low_duration_s": 0,
+          "low_cooldown_s": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_duration_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "base_reduce_pp": 11,
+          "guard_reduce_pp": 9,
+          "guard_duration_s": 3.5,
+          "heavy_reduce_pp": 10,
+          "heavy_cooldown_s": 6,
+          "crowd_reduce_pp": 6,
+          "low_reduce_pp": 7,
+          "low_duration_s": 4,
+          "low_cooldown_s": 12,
+          "extreme_reduce_pp": 0,
+          "extreme_duration_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "base_reduce_pp": 12,
+          "guard_reduce_pp": 10,
+          "guard_duration_s": 4,
+          "heavy_reduce_pp": 11,
+          "heavy_cooldown_s": 6,
+          "crowd_reduce_pp": 7,
+          "low_reduce_pp": 8,
+          "low_duration_s": 4,
+          "low_cooldown_s": 12,
+          "extreme_reduce_pp": 12,
+          "extreme_duration_s": 3,
+          "once_per_battle": 1
+        }
+      ]
+    },
+    {
+      "id": "cb_bong",
+      "branch": "Cái Bang Bổng",
+      "element": "Hỏa",
+      "damage_type": "external",
+      "support": "Hạo Nhiên Chính Khí",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "base_speed_pp": 5,
+          "flow_speed_pp": 0,
+          "flow_s": 0,
+          "slow_duration_reduce_pct": 0,
+          "stun_duration_reduce_pct": 0,
+          "recover_speed_pp": 0,
+          "recover_s": 0,
+          "recover_cd_s": 0,
+          "block_cc_once": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "base_speed_pp": 6,
+          "flow_speed_pp": 5,
+          "flow_s": 4,
+          "slow_duration_reduce_pct": 0,
+          "stun_duration_reduce_pct": 0,
+          "recover_speed_pp": 0,
+          "recover_s": 0,
+          "recover_cd_s": 0,
+          "block_cc_once": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "base_speed_pp": 7,
+          "flow_speed_pp": 6,
+          "flow_s": 4,
+          "slow_duration_reduce_pct": 15,
+          "stun_duration_reduce_pct": 0,
+          "recover_speed_pp": 0,
+          "recover_s": 0,
+          "recover_cd_s": 0,
+          "block_cc_once": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "base_speed_pp": 8,
+          "flow_speed_pp": 7,
+          "flow_s": 4,
+          "slow_duration_reduce_pct": 18,
+          "stun_duration_reduce_pct": 18,
+          "recover_speed_pp": 0,
+          "recover_s": 0,
+          "recover_cd_s": 0,
+          "block_cc_once": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "base_speed_pp": 9,
+          "flow_speed_pp": 8,
+          "flow_s": 4.5,
+          "slow_duration_reduce_pct": 20,
+          "stun_duration_reduce_pct": 20,
+          "recover_speed_pp": 6,
+          "recover_s": 2,
+          "recover_cd_s": 8,
+          "block_cc_once": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "base_speed_pp": 10,
+          "flow_speed_pp": 9,
+          "flow_s": 5,
+          "slow_duration_reduce_pct": 22,
+          "stun_duration_reduce_pct": 22,
+          "recover_speed_pp": 7,
+          "recover_s": 2.5,
+          "recover_cd_s": 8,
+          "block_cc_once": 1
+        }
+      ]
+    },
+    {
+      "id": "cb_chuong",
+      "branch": "Cái Bang Chưởng",
+      "element": "Hỏa",
+      "damage_type": "internal",
+      "support": "Cửu Dương Thần Công",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "base_inner_buff_pct": 7,
+          "safe_accumulate_s": 3,
+          "grace_s": 0,
+          "reacquire_s": 0,
+          "full_inner_extra_pct": 0,
+          "full_accumulate_s": 0,
+          "full_grace_once_s": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "base_inner_buff_pct": 8,
+          "safe_accumulate_s": 2.5,
+          "grace_s": 0,
+          "reacquire_s": 0,
+          "full_inner_extra_pct": 0,
+          "full_accumulate_s": 0,
+          "full_grace_once_s": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "base_inner_buff_pct": 9,
+          "safe_accumulate_s": 2.5,
+          "grace_s": 1,
+          "reacquire_s": 0,
+          "full_inner_extra_pct": 0,
+          "full_accumulate_s": 0,
+          "full_grace_once_s": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "base_inner_buff_pct": 10,
+          "safe_accumulate_s": 2.5,
+          "grace_s": 1,
+          "reacquire_s": 1,
+          "full_inner_extra_pct": 0,
+          "full_accumulate_s": 0,
+          "full_grace_once_s": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "base_inner_buff_pct": 11,
+          "safe_accumulate_s": 2.5,
+          "grace_s": 1.25,
+          "reacquire_s": 1,
+          "full_inner_extra_pct": 5,
+          "full_accumulate_s": 5,
+          "full_grace_once_s": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "base_inner_buff_pct": 12,
+          "safe_accumulate_s": 2.5,
+          "grace_s": 1.25,
+          "reacquire_s": 1,
+          "full_inner_extra_pct": 6,
+          "full_accumulate_s": 5,
+          "full_grace_once_s": 2.5
+        }
+      ]
+    },
+    {
+      "id": "vd_kiem",
+      "branch": "Võ Đang Kiếm",
+      "element": "Thổ",
+      "damage_type": "external",
+      "support": "Vân Hành Vô Tích",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "base_evasion_pp": 5,
+          "flow_evasion_pp": 0,
+          "flow_s": 0,
+          "skill_evade_enabled": 0,
+          "dodge_recovery_reduce_pct": 0,
+          "low_evasion_pp": 0,
+          "low_s": 0,
+          "low_cd_s": 0,
+          "guaranteed_evade_once": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "base_evasion_pp": 6,
+          "flow_evasion_pp": 4,
+          "flow_s": 3,
+          "skill_evade_enabled": 0,
+          "dodge_recovery_reduce_pct": 0,
+          "low_evasion_pp": 0,
+          "low_s": 0,
+          "low_cd_s": 0,
+          "guaranteed_evade_once": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "base_evasion_pp": 7,
+          "flow_evasion_pp": 5,
+          "flow_s": 3,
+          "skill_evade_enabled": 1,
+          "dodge_recovery_reduce_pct": 0,
+          "low_evasion_pp": 0,
+          "low_s": 0,
+          "low_cd_s": 0,
+          "guaranteed_evade_once": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "base_evasion_pp": 8,
+          "flow_evasion_pp": 6,
+          "flow_s": 3.5,
+          "skill_evade_enabled": 1,
+          "dodge_recovery_reduce_pct": 40,
+          "low_evasion_pp": 0,
+          "low_s": 0,
+          "low_cd_s": 0,
+          "guaranteed_evade_once": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "base_evasion_pp": 9,
+          "flow_evasion_pp": 7,
+          "flow_s": 3.5,
+          "skill_evade_enabled": 1,
+          "dodge_recovery_reduce_pct": 45,
+          "low_evasion_pp": 8,
+          "low_s": 4,
+          "low_cd_s": 12,
+          "guaranteed_evade_once": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "base_evasion_pp": 10,
+          "flow_evasion_pp": 8,
+          "flow_s": 4,
+          "skill_evade_enabled": 1,
+          "dodge_recovery_reduce_pct": 50,
+          "low_evasion_pp": 10,
+          "low_s": 4,
+          "low_cd_s": 12,
+          "guaranteed_evade_once": 1
+        }
+      ]
+    },
+    {
+      "id": "vd_khi",
+      "branch": "Võ Đang Khí",
+      "element": "Thổ",
+      "damage_type": "internal",
+      "support": "Trung Hòa Vạn Tượng",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "base_skill_reduce_pp": 7,
+          "flow_reduce_pp": 0,
+          "flow_s": 0,
+          "heavy_reduce_pp": 0,
+          "heavy_cd_s": 0,
+          "multi_reduce_pp": 0,
+          "stagger_duration_reduce_pct": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "base_skill_reduce_pp": 8,
+          "flow_reduce_pp": 6,
+          "flow_s": 3,
+          "heavy_reduce_pp": 0,
+          "heavy_cd_s": 0,
+          "multi_reduce_pp": 0,
+          "stagger_duration_reduce_pct": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "base_skill_reduce_pp": 9,
+          "flow_reduce_pp": 7,
+          "flow_s": 3,
+          "heavy_reduce_pp": 8,
+          "heavy_cd_s": 6,
+          "multi_reduce_pp": 0,
+          "stagger_duration_reduce_pct": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "base_skill_reduce_pp": 10,
+          "flow_reduce_pp": 8,
+          "flow_s": 3.5,
+          "heavy_reduce_pp": 9,
+          "heavy_cd_s": 6,
+          "multi_reduce_pp": 5,
+          "stagger_duration_reduce_pct": 0,
+          "extreme_reduce_pp": 0,
+          "extreme_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "base_skill_reduce_pp": 11,
+          "flow_reduce_pp": 9,
+          "flow_s": 3.5,
+          "heavy_reduce_pp": 10,
+          "heavy_cd_s": 6,
+          "multi_reduce_pp": 6,
+          "stagger_duration_reduce_pct": 20,
+          "extreme_reduce_pp": 0,
+          "extreme_s": 0,
+          "once_per_battle": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "base_skill_reduce_pp": 12,
+          "flow_reduce_pp": 10,
+          "flow_s": 4,
+          "heavy_reduce_pp": 11,
+          "heavy_cd_s": 6,
+          "multi_reduce_pp": 7,
+          "stagger_duration_reduce_pct": 25,
+          "extreme_reduce_pp": 15,
+          "extreme_s": 3,
+          "once_per_battle": 1
+        }
+      ]
+    },
+    {
+      "id": "nm_kiem",
+      "branch": "Nga Mi Kiếm",
+      "element": "Thủy",
+      "damage_type": "external",
+      "support": "Tịnh Tâm Vô Cấu",
+      "mode": "auto_reaction",
+      "cooldown_s": 12,
+      "lock_s": 0,
+      "range_u": 5,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "target_cap": 1,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 0,
+          "resist_s": 0,
+          "extra_remove": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "target_cap": 2,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 0,
+          "resist_s": 0,
+          "extra_remove": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "target_cap": 3,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 0,
+          "resist_s": 0,
+          "extra_remove": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "target_cap": 3,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 15,
+          "resist_s": 3,
+          "extra_remove": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "target_cap": 5,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 18,
+          "resist_s": 3.5,
+          "extra_remove": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "target_cap": 5,
+          "remove_per_target": 1,
+          "same_kind_resist_pp": 20,
+          "resist_s": 4,
+          "extra_remove": 1
+        }
+      ]
+    },
+    {
+      "id": "nm_chuong",
+      "branch": "Nga Mi Chưởng",
+      "element": "Thủy",
+      "damage_type": "internal",
+      "support": "Cam Lộ Hồi Xuân",
+      "mode": "auto_cast",
+      "cooldown_s": 12,
+      "lock_s": 1.2,
+      "range_u": 5,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "target_cap": 1,
+          "target_hp_pct": 10,
+          "caster_atk_pct": 30,
+          "hot_hp_pct": 0,
+          "hot_atk_pct": 0,
+          "hot_ticks": 0,
+          "reserve_hp_pct": 0,
+          "reserve_atk_pct": 0,
+          "reserve_s": 0,
+          "reserve_once": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "target_cap": 2,
+          "target_hp_pct": 10.5,
+          "caster_atk_pct": 33,
+          "hot_hp_pct": 0,
+          "hot_atk_pct": 0,
+          "hot_ticks": 0,
+          "reserve_hp_pct": 0,
+          "reserve_atk_pct": 0,
+          "reserve_s": 0,
+          "reserve_once": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "target_cap": 2,
+          "target_hp_pct": 11,
+          "caster_atk_pct": 36,
+          "hot_hp_pct": 3,
+          "hot_atk_pct": 12,
+          "hot_ticks": 3,
+          "reserve_hp_pct": 0,
+          "reserve_atk_pct": 0,
+          "reserve_s": 0,
+          "reserve_once": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "target_cap": 3,
+          "target_hp_pct": 11.5,
+          "caster_atk_pct": 40,
+          "hot_hp_pct": 4,
+          "hot_atk_pct": 14,
+          "hot_ticks": 3,
+          "reserve_hp_pct": 0,
+          "reserve_atk_pct": 0,
+          "reserve_s": 0,
+          "reserve_once": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "target_cap": 5,
+          "target_hp_pct": 12,
+          "caster_atk_pct": 45,
+          "hot_hp_pct": 5,
+          "hot_atk_pct": 16,
+          "hot_ticks": 3,
+          "reserve_hp_pct": 0,
+          "reserve_atk_pct": 0,
+          "reserve_s": 0,
+          "reserve_once": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "target_cap": 5,
+          "target_hp_pct": 13,
+          "caster_atk_pct": 50,
+          "hot_hp_pct": 6,
+          "hot_atk_pct": 18,
+          "hot_ticks": 3,
+          "reserve_hp_pct": 5,
+          "reserve_atk_pct": 20,
+          "reserve_s": 5,
+          "reserve_once": 1
+        }
+      ]
+    },
+    {
+      "id": "nd_dao",
+      "branch": "Ngũ Độc Đao",
+      "element": "Mộc",
+      "damage_type": "external",
+      "support": "Bách Độc Hộ Thể",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "poison_resist_pp": 8,
+          "stack_cap": 1,
+          "target_cap": 1,
+          "per_tick_atk_pct": 5,
+          "duration_s": 4,
+          "refresh_existing": 0,
+          "infected_direct_reduce_pp": 0,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "poison_resist_pp": 10,
+          "stack_cap": 2,
+          "target_cap": 1,
+          "per_tick_atk_pct": 5.5,
+          "duration_s": 4,
+          "refresh_existing": 0,
+          "infected_direct_reduce_pp": 0,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "poison_resist_pp": 12,
+          "stack_cap": 3,
+          "target_cap": 1,
+          "per_tick_atk_pct": 6,
+          "duration_s": 5,
+          "refresh_existing": 1,
+          "infected_direct_reduce_pp": 0,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "poison_resist_pp": 14,
+          "stack_cap": 3,
+          "target_cap": 1,
+          "per_tick_atk_pct": 6.5,
+          "duration_s": 5,
+          "refresh_existing": 1,
+          "infected_direct_reduce_pp": 5,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "poison_resist_pp": 16,
+          "stack_cap": 3,
+          "target_cap": 2,
+          "per_tick_atk_pct": 7,
+          "duration_s": 6,
+          "refresh_existing": 1,
+          "infected_direct_reduce_pp": 6,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "poison_resist_pp": 18,
+          "stack_cap": 3,
+          "target_cap": 2,
+          "per_tick_atk_pct": 8,
+          "duration_s": 6,
+          "refresh_existing": 1,
+          "infected_direct_reduce_pp": 7,
+          "boost_pct": 20,
+          "boost_duration_s": 3,
+          "boost_cd_s": 8
+        }
+      ]
+    },
+    {
+      "id": "nd_chuong",
+      "branch": "Ngũ Độc Chưởng",
+      "element": "Mộc",
+      "damage_type": "internal",
+      "support": "Vạn Độc Bất Xâm",
+      "mode": "passive",
+      "cooldown_s": null,
+      "lock_s": 0,
+      "range_u": null,
+      "tiers": [
+        {
+          "tier": 1,
+          "min_level": 1,
+          "poison_resist_pp": 8,
+          "stack_cap": 1,
+          "target_cap": 1,
+          "per_tick_atk_pct": 10,
+          "duration_s": 4,
+          "refresh_existing": 0,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 2,
+          "min_level": 30,
+          "poison_resist_pp": 10,
+          "stack_cap": 1,
+          "target_cap": 2,
+          "per_tick_atk_pct": 11,
+          "duration_s": 4,
+          "refresh_existing": 0,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 3,
+          "min_level": 60,
+          "poison_resist_pp": 12,
+          "stack_cap": 1,
+          "target_cap": 3,
+          "per_tick_atk_pct": 12,
+          "duration_s": 5,
+          "refresh_existing": 1,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 4,
+          "min_level": 90,
+          "poison_resist_pp": 14,
+          "stack_cap": 1,
+          "target_cap": 3,
+          "per_tick_atk_pct": 13,
+          "duration_s": 6,
+          "refresh_existing": 1,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 5,
+          "min_level": 120,
+          "poison_resist_pp": 16,
+          "stack_cap": 1,
+          "target_cap": 5,
+          "per_tick_atk_pct": 14,
+          "duration_s": 6,
+          "refresh_existing": 1,
+          "boost_pct": 0,
+          "boost_duration_s": 0,
+          "boost_cd_s": 0
+        },
+        {
+          "tier": 6,
+          "min_level": 150,
+          "poison_resist_pp": 18,
+          "stack_cap": 1,
+          "target_cap": 5,
+          "per_tick_atk_pct": 15,
+          "duration_s": 7,
+          "refresh_existing": 1,
+          "boost_pct": 20,
+          "boost_duration_s": 3,
+          "boost_cd_s": 8
+        }
+      ]
+    }
+  ],
+  "reference_benchmarks": [
+    {
+      "branch_id": "tl_con",
+      "tier": 1,
+      "level": 1,
+      "hp": 300,
+      "attack": 34,
+      "shield_each": 34,
+      "shield_all_capacity": 68,
+      "reserve": 0
+    },
+    {
+      "branch_id": "tl_con",
+      "tier": 2,
+      "level": 30,
+      "hp": 850,
+      "attack": 93,
+      "shield_each": 112,
+      "shield_all_capacity": 336,
+      "reserve": 0
+    },
+    {
+      "branch_id": "tl_con",
+      "tier": 3,
+      "level": 60,
+      "hp": 1380,
+      "attack": 154,
+      "shield_each": 205,
+      "shield_all_capacity": 615,
+      "reserve": 0
+    },
+    {
+      "branch_id": "tl_con",
+      "tier": 4,
+      "level": 90,
+      "hp": 1930,
+      "attack": 215,
+      "shield_each": 319,
+      "shield_all_capacity": 1276,
+      "reserve": 0
+    },
+    {
+      "branch_id": "tl_con",
+      "tier": 5,
+      "level": 120,
+      "hp": 2460,
+      "attack": 276,
+      "shield_each": 472,
+      "shield_all_capacity": 2360,
+      "reserve": 0
+    },
+    {
+      "branch_id": "tl_con",
+      "tier": 6,
+      "level": 150,
+      "hp": 3010,
+      "attack": 337,
+      "shield_each": 666,
+      "shield_all_capacity": 3330,
+      "reserve": 333
+    },
+    {
+      "branch_id": "tl_quyen",
+      "tier": 1,
+      "level": 1,
+      "hp": 300,
+      "attack": 34,
+      "base_reduce_pp": 7.0,
+      "guard_reduce_pp": 7.0,
+      "peak_reduce_pp": 7.0,
+      "base_hit_loss": 22,
+      "guard_hit_loss": 22
+    },
+    {
+      "branch_id": "tl_quyen",
+      "tier": 2,
+      "level": 30,
+      "hp": 850,
+      "attack": 93,
+      "base_reduce_pp": 8.464,
+      "guard_reduce_pp": 14.812,
+      "peak_reduce_pp": 14.812,
+      "base_hit_loss": 65,
+      "guard_hit_loss": 60
+    },
+    {
+      "branch_id": "tl_quyen",
+      "tier": 3,
+      "level": 60,
+      "hp": 1380,
+      "attack": 154,
+      "base_reduce_pp": 10.062,
+      "guard_reduce_pp": 17.888,
+      "peak_reduce_pp": 26.832,
+      "base_hit_loss": 114,
+      "guard_hit_loss": 104
+    },
+    {
+      "branch_id": "tl_quyen",
+      "tier": 4,
+      "level": 90,
+      "hp": 1930,
+      "attack": 215,
+      "base_reduce_pp": 11.78,
+      "guard_reduce_pp": 21.204,
+      "peak_reduce_pp": 37.696,
+      "base_hit_loss": 168,
+      "guard_hit_loss": 150
+    },
+    {
+      "branch_id": "tl_quyen",
+      "tier": 5,
+      "level": 120,
+      "hp": 2460,
+      "attack": 276,
+      "base_reduce_pp": 13.618,
+      "guard_reduce_pp": 24.76,
+      "peak_reduce_pp": 53.234,
+      "base_hit_loss": 225,
+      "guard_hit_loss": 196
+    },
+    {
+      "branch_id": "tl_quyen",
+      "tier": 6,
+      "level": 150,
+      "hp": 3010,
+      "attack": 337,
+      "base_reduce_pp": 15.576,
+      "guard_reduce_pp": 28.556,
+      "peak_reduce_pp": 60.0,
+      "base_hit_loss": 285,
+      "guard_hit_loss": 241
+    },
+    {
+      "branch_id": "cb_bong",
+      "tier": 1,
+      "level": 1,
+      "hp": 300,
+      "attack": 34,
+      "base_speed_pp": 5.0,
+      "flow_speed_pp": 5.0,
+      "peak_speed_pp": 5.0,
+      "interval_flow_s": 1.1428571428571428
+    },
+    {
+      "branch_id": "cb_bong",
+      "tier": 2,
+      "level": 30,
+      "hp": 850,
+      "attack": 93,
+      "base_speed_pp": 6.348,
+      "flow_speed_pp": 11.638,
+      "peak_speed_pp": 11.638,
+      "interval_flow_s": 1.0749028108708505
+    },
+    {
+      "branch_id": "cb_bong",
+      "tier": 3,
+      "level": 60,
+      "hp": 1380,
+      "attack": 154,
+      "base_speed_pp": 7.826,
+      "flow_speed_pp": 14.534,
+      "peak_speed_pp": 14.534,
+      "interval_flow_s": 1.0477238200010477
+    },
+    {
+      "branch_id": "cb_bong",
+      "tier": 4,
+      "level": 90,
+      "hp": 1930,
+      "attack": 215,
+      "base_speed_pp": 9.424,
+      "flow_speed_pp": 17.67,
+      "peak_speed_pp": 17.67,
+      "interval_flow_s": 1.0198011387779382
+    },
+    {
+      "branch_id": "cb_bong",
+      "tier": 5,
+      "level": 120,
+      "hp": 2460,
+      "attack": 276,
+      "base_speed_pp": 11.142,
+      "flow_speed_pp": 21.046,
+      "peak_speed_pp": 28.474,
+      "interval_flow_s": 0.9913586570394726
+    },
+    {
+      "branch_id": "cb_bong",
+      "tier": 6,
+      "level": 150,
+      "hp": 3010,
+      "attack": 337,
+      "base_speed_pp": 12.98,
+      "flow_speed_pp": 24.662,
+      "peak_speed_pp": 33.748,
+      "interval_flow_s": 0.9626028781826058
+    },
+    {
+      "branch_id": "cb_chuong",
+      "tier": 1,
+      "level": 1,
+      "hp": 300,
+      "attack": 34,
+      "base_inner_buff_pct": 7.0,
+      "full_inner_buff_pct": 7.0,
+      "inner_safe": 36.38,
+      "inner_full": 36.38
+    },
+    {
+      "branch_id": "cb_chuong",
+      "tier": 2,
+      "level": 30,
+      "hp": 850,
+      "attack": 93,
+      "base_inner_buff_pct": 8.464,
+      "full_inner_buff_pct": 8.464,
+      "inner_safe": 100.87152,
+      "inner_full": 100.87152
+    },
+    {
+      "branch_id": "cb_chuong",
+      "tier": 3,
+      "level": 60,
+      "hp": 1380,
+      "attack": 154,
+      "base_inner_buff_pct": 10.062,
+      "full_inner_buff_pct": 10.062,
+      "inner_safe": 169.49548,
+      "inner_full": 169.49548
+    },
+    {
+      "branch_id": "cb_chuong",
+      "tier": 4,
+      "level": 90,
+      "hp": 1930,
+      "attack": 215,
+      "base_inner_buff_pct": 11.78,
+      "full_inner_buff_pct": 11.78,
+      "inner_safe": 240.327,
+      "inner_full": 240.327
+    },
+    {
+      "branch_id": "cb_chuong",
+      "tier": 5,
+      "level": 120,
+      "hp": 2460,
+      "attack": 276,
+      "base_inner_buff_pct": 13.618,
+      "full_inner_buff_pct": 19.808,
+      "inner_safe": 313.58568,
+      "inner_full": 330.67008
+    },
+    {
+      "branch_id": "cb_chuong",
+      "tier": 6,
+      "level": 150,
+      "hp": 3010,
+      "attack": 337,
+      "base_inner_buff_pct": 15.576,
+      "full_inner_buff_pct": 23.364,
+      "inner_safe": 389.49112,
+      "inner_full": 415.73668
+    },
+    {
+      "branch_id": "vd_kiem",
+      "tier": 1,
+      "level": 1,
+      "hp": 300,
+      "attack": 34,
+      "base_evasion_pp": 5.0,
+      "flow_evasion_pp": 5.0,
+      "peak_evasion_pp": 5.0,
+      "hit_chance_at_neutral_flow": 95.0
+    },
+    {
+      "branch_id": "vd_kiem",
+      "tier": 2,
+      "level": 30,
+      "hp": 850,
+      "attack": 93,
+      "base_evasion_pp": 6.348,
+      "flow_evasion_pp": 10.58,
+      "peak_evasion_pp": 10.58,
+      "hit_chance_at_neutral_flow": 89.42
+    },
+    {
+      "branch_id": "vd_kiem",
+      "tier": 3,
+      "level": 60,
+      "hp": 1380,
+      "attack": 154,
+      "base_evasion_pp": 7.826,
+      "flow_evasion_pp": 13.416,
+      "peak_evasion_pp": 13.416,
+      "hit_chance_at_neutral_flow": 86.584
+    },
+    {
+      "branch_id": "vd_kiem",
+      "tier": 4,
+      "level": 90,
+      "hp": 1930,
+      "attack": 215,
+      "base_evasion_pp": 9.424,
+      "flow_evasion_pp": 16.492,
+      "peak_evasion_pp": 16.492,
+      "hit_chance_at_neutral_flow": 83.508
+    },
+    {
+      "branch_id": "vd_kiem",
+      "tier": 5,
+      "level": 120,
+      "hp": 2460,
+      "attack": 276,
+      "base_evasion_pp": 11.142,
+      "flow_evasion_pp": 19.808,
+      "peak_evasion_pp": 29.712,
+      "hit_chance_at_neutral_flow": 80.192
+    },
+    {
+      "branch_id": "vd_kiem",
+      "tier": 6,
+      "level": 150,
+      "hp": 3010,
+      "attack": 337,
+      "base_evasion_pp": 12.98,
+      "flow_evasion_pp": 23.364,
+      "peak_evasion_pp": 36.344,
+      "hit_chance_at_neutral_flow": 76.636
+    },
+    {
+      "branch_id": "vd_khi",
+      "tier": 1,
+      "level": 1,
+      "hp": 300,
+      "attack": 34,
+      "base_skill_reduce_pp": 7.0,
+      "flow_skill_reduce_pp": 7.0,
+      "peak_skill_reduce_pp": 7.0,
+      "normal_hit_loss": 24,
+      "skill_hit_loss_if_same_after_def": 22
+    },
+    {
+      "branch_id": "vd_khi",
+      "tier": 2,
+      "level": 30,
+      "hp": 850,
+      "attack": 93,
+      "base_skill_reduce_pp": 8.464,
+      "flow_skill_reduce_pp": 14.812,
+      "peak_skill_reduce_pp": 14.812,
+      "normal_hit_loss": 71,
+      "skill_hit_loss_if_same_after_def": 60
+    },
+    {
+      "branch_id": "vd_khi",
+      "tier": 3,
+      "level": 60,
+      "hp": 1380,
+      "attack": 154,
+      "base_skill_reduce_pp": 10.062,
+      "flow_skill_reduce_pp": 17.888,
+      "peak_skill_reduce_pp": 26.832,
+      "normal_hit_loss": 127,
+      "skill_hit_loss_if_same_after_def": 104
+    },
+    {
+      "branch_id": "vd_khi",
+      "tier": 4,
+      "level": 90,
+      "hp": 1930,
+      "attack": 215,
+      "base_skill_reduce_pp": 11.78,
+      "flow_skill_reduce_pp": 21.204,
+      "peak_skill_reduce_pp": 37.696,
+      "normal_hit_loss": 190,
+      "skill_hit_loss_if_same_after_def": 150
+    },
+    {
+      "branch_id": "vd_khi",
+      "tier": 5,
+      "level": 120,
+      "hp": 2460,
+      "attack": 276,
+      "base_skill_reduce_pp": 13.618,
+      "flow_skill_reduce_pp": 24.76,
+      "peak_skill_reduce_pp": 44.568,
+      "normal_hit_loss": 261,
+      "skill_hit_loss_if_same_after_def": 196
+    },
+    {
+      "branch_id": "vd_khi",
+      "tier": 6,
+      "level": 150,
+      "hp": 3010,
+      "attack": 337,
+      "base_skill_reduce_pp": 15.576,
+      "flow_skill_reduce_pp": 28.556,
+      "peak_skill_reduce_pp": 55.0,
+      "normal_hit_loss": 338,
+      "skill_hit_loss_if_same_after_def": 241
+    },
+    {
+      "branch_id": "nm_kiem",
+      "tier": 1,
+      "level": 1,
+      "hp": 300,
+      "attack": 34,
+      "max_clear_instances": 1,
+      "resist_same_kind_pp": 0.0
+    },
+    {
+      "branch_id": "nm_kiem",
+      "tier": 2,
+      "level": 30,
+      "hp": 850,
+      "attack": 93,
+      "max_clear_instances": 2,
+      "resist_same_kind_pp": 0.0
+    },
+    {
+      "branch_id": "nm_kiem",
+      "tier": 3,
+      "level": 60,
+      "hp": 1380,
+      "attack": 154,
+      "max_clear_instances": 3,
+      "resist_same_kind_pp": 0.0
+    },
+    {
+      "branch_id": "nm_kiem",
+      "tier": 4,
+      "level": 90,
+      "hp": 1930,
+      "attack": 215,
+      "max_clear_instances": 3,
+      "resist_same_kind_pp": 17.67
+    },
+    {
+      "branch_id": "nm_kiem",
+      "tier": 5,
+      "level": 120,
+      "hp": 2460,
+      "attack": 276,
+      "max_clear_instances": 5,
+      "resist_same_kind_pp": 22.284
+    },
+    {
+      "branch_id": "nm_kiem",
+      "tier": 6,
+      "level": 150,
+      "hp": 3010,
+      "attack": 337,
+      "max_clear_instances": 6,
+      "resist_same_kind_pp": 25.96
+    },
+    {
+      "branch_id": "nm_chuong",
+      "tier": 1,
+      "level": 1,
+      "hp": 300,
+      "attack": 34,
+      "heal_each": 40,
+      "heal_all_capacity": 40,
+      "hot_total": 0,
+      "hot_ticks": [],
+      "reserve": 0
+    },
+    {
+      "branch_id": "nm_chuong",
+      "tier": 2,
+      "level": 30,
+      "hp": 850,
+      "attack": 93,
+      "heal_each": 127,
+      "heal_all_capacity": 254,
+      "hot_total": 0,
+      "hot_ticks": [],
+      "reserve": 0
+    },
+    {
+      "branch_id": "nm_chuong",
+      "tier": 3,
+      "level": 60,
+      "hp": 1380,
+      "attack": 154,
+      "heal_each": 232,
+      "heal_all_capacity": 464,
+      "hot_total": 67,
+      "hot_ticks": [
+        22,
+        22,
+        23
+      ],
+      "reserve": 0
+    },
+    {
+      "branch_id": "nm_chuong",
+      "tier": 4,
+      "level": 90,
+      "hp": 1930,
+      "attack": 215,
+      "heal_each": 363,
+      "heal_all_capacity": 1089,
+      "hot_total": 126,
+      "hot_ticks": [
+        42,
+        42,
+        42
+      ],
+      "reserve": 0
+    },
+    {
+      "branch_id": "nm_chuong",
+      "tier": 5,
+      "level": 120,
+      "hp": 2460,
+      "attack": 276,
+      "heal_each": 519,
+      "heal_all_capacity": 2595,
+      "hot_total": 207,
+      "hot_ticks": [
+        69,
+        69,
+        69
+      ],
+      "reserve": 0
+    },
+    {
+      "branch_id": "nm_chuong",
+      "tier": 6,
+      "level": 150,
+      "hp": 3010,
+      "attack": 337,
+      "heal_each": 727,
+      "heal_all_capacity": 3635,
+      "hot_total": 313,
+      "hot_ticks": [
+        104,
+        104,
+        105
+      ],
+      "reserve": 283
+    },
+    {
+      "branch_id": "nd_dao",
+      "tier": 1,
+      "level": 1,
+      "hp": 300,
+      "attack": 34,
+      "poison_resist_pp": 8.0,
+      "dot_one_layer_total": 7,
+      "dot_one_layer_ticks": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "dot_layer_boost_ticks": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "dot_steady_per_target": 1.75,
+      "dot_steady_all_capacity": 1.75,
+      "conditional_direct_reduce_pp": 0.0
+    },
+    {
+      "branch_id": "nd_dao",
+      "tier": 2,
+      "level": 30,
+      "hp": 850,
+      "attack": 93,
+      "poison_resist_pp": 10.58,
+      "dot_one_layer_total": 22,
+      "dot_one_layer_ticks": [
+        5,
+        5,
+        5,
+        7
+      ],
+      "dot_layer_boost_ticks": [
+        5,
+        5,
+        5,
+        7
+      ],
+      "dot_steady_per_target": 11.0,
+      "dot_steady_all_capacity": 11.0,
+      "conditional_direct_reduce_pp": 0.0
+    },
+    {
+      "branch_id": "nd_dao",
+      "tier": 3,
+      "level": 60,
+      "hp": 1380,
+      "attack": 154,
+      "poison_resist_pp": 13.416,
+      "dot_one_layer_total": 52,
+      "dot_one_layer_ticks": [
+        10,
+        10,
+        10,
+        10,
+        12
+      ],
+      "dot_layer_boost_ticks": [
+        10,
+        10,
+        10,
+        10,
+        12
+      ],
+      "dot_steady_per_target": 31.2,
+      "dot_steady_all_capacity": 31.2,
+      "conditional_direct_reduce_pp": 0.0
+    },
+    {
+      "branch_id": "nd_dao",
+      "tier": 4,
+      "level": 90,
+      "hp": 1930,
+      "attack": 215,
+      "poison_resist_pp": 16.492,
+      "dot_one_layer_total": 82,
+      "dot_one_layer_ticks": [
+        16,
+        16,
+        16,
+        16,
+        18
+      ],
+      "dot_layer_boost_ticks": [
+        16,
+        16,
+        16,
+        16,
+        18
+      ],
+      "dot_steady_per_target": 49.2,
+      "dot_steady_all_capacity": 49.2,
+      "conditional_direct_reduce_pp": 5.89
+    },
+    {
+      "branch_id": "nd_dao",
+      "tier": 5,
+      "level": 120,
+      "hp": 2460,
+      "attack": 276,
+      "poison_resist_pp": 19.808,
+      "dot_one_layer_total": 144,
+      "dot_one_layer_ticks": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dot_layer_boost_ticks": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dot_steady_per_target": 72.0,
+      "dot_steady_all_capacity": 144.0,
+      "conditional_direct_reduce_pp": 7.428
+    },
+    {
+      "branch_id": "nd_dao",
+      "tier": 6,
+      "level": 150,
+      "hp": 3010,
+      "attack": 337,
+      "poison_resist_pp": 23.364,
+      "dot_one_layer_total": 210,
+      "dot_one_layer_ticks": [
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "dot_layer_boost_ticks": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "dot_steady_per_target": 105.0,
+      "dot_steady_all_capacity": 210.0,
+      "conditional_direct_reduce_pp": 9.086
+    },
+    {
+      "branch_id": "nd_chuong",
+      "tier": 1,
+      "level": 1,
+      "hp": 300,
+      "attack": 34,
+      "poison_resist_pp": 8.0,
+      "dot_one_layer_total": 14,
+      "dot_one_layer_ticks": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "dot_layer_boost_ticks": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "dot_steady_per_target": 3.5,
+      "dot_steady_all_capacity": 3.5
+    },
+    {
+      "branch_id": "nd_chuong",
+      "tier": 2,
+      "level": 30,
+      "hp": 850,
+      "attack": 93,
+      "poison_resist_pp": 10.58,
+      "dot_one_layer_total": 43,
+      "dot_one_layer_ticks": [
+        10,
+        10,
+        10,
+        13
+      ],
+      "dot_layer_boost_ticks": [
+        10,
+        10,
+        10,
+        13
+      ],
+      "dot_steady_per_target": 10.75,
+      "dot_steady_all_capacity": 21.5
+    },
+    {
+      "branch_id": "nd_chuong",
+      "tier": 3,
+      "level": 60,
+      "hp": 1380,
+      "attack": 154,
+      "poison_resist_pp": 13.416,
+      "dot_one_layer_total": 103,
+      "dot_one_layer_ticks": [
+        20,
+        20,
+        20,
+        20,
+        23
+      ],
+      "dot_layer_boost_ticks": [
+        20,
+        20,
+        20,
+        20,
+        23
+      ],
+      "dot_steady_per_target": 20.6,
+      "dot_steady_all_capacity": 61.8
+    },
+    {
+      "branch_id": "nd_chuong",
+      "tier": 4,
+      "level": 90,
+      "hp": 1930,
+      "attack": 215,
+      "poison_resist_pp": 16.492,
+      "dot_one_layer_total": 198,
+      "dot_one_layer_ticks": [
+        33,
+        33,
+        33,
+        33,
+        33,
+        33
+      ],
+      "dot_layer_boost_ticks": [
+        33,
+        33,
+        33,
+        33,
+        33,
+        33
+      ],
+      "dot_steady_per_target": 33.0,
+      "dot_steady_all_capacity": 99.0
+    },
+    {
+      "branch_id": "nd_chuong",
+      "tier": 5,
+      "level": 120,
+      "hp": 2460,
+      "attack": 276,
+      "poison_resist_pp": 19.808,
+      "dot_one_layer_total": 287,
+      "dot_one_layer_ticks": [
+        47,
+        47,
+        47,
+        47,
+        47,
+        52
+      ],
+      "dot_layer_boost_ticks": [
+        47,
+        47,
+        47,
+        47,
+        47,
+        52
+      ],
+      "dot_steady_per_target": 47.833333333333336,
+      "dot_steady_all_capacity": 239.16666666666666
+    },
+    {
+      "branch_id": "nd_chuong",
+      "tier": 6,
+      "level": 150,
+      "hp": 3010,
+      "attack": 337,
+      "poison_resist_pp": 23.364,
+      "dot_one_layer_total": 459,
+      "dot_one_layer_ticks": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        69
+      ],
+      "dot_layer_boost_ticks": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        83
+      ],
+      "dot_steady_per_target": 65.57142857142857,
+      "dot_steady_all_capacity": 327.85714285714283
+    }
+  ],
+  "validation": {
+    "stationary_tier_transition_fixtures": 7500,
+    "boundary_arithmetic_cases": 924,
+    "poison_scenario_count": 2,
+    "poison_dao_scenario": [
+      "miss",
+      {
+        "layers": 1,
+        "expire": [
+          6
+        ],
+        "next": [
+          1
+        ],
+        "boost_until": 0
+      },
+      "duplicate",
+      {
+        "layers": 2,
+        "expire": [
+          7,
+          7
+        ],
+        "next": [
+          1,
+          2
+        ],
+        "boost_until": 0
+      },
+      {
+        "layers": 3,
+        "expire": [
+          8,
+          8,
+          8
+        ],
+        "next": [
+          1,
+          2,
+          3
+        ],
+        "boost_until": 0
+      },
+      {
+        "layers": 3,
+        "expire": [
+          9,
+          9,
+          9
+        ],
+        "next": [
+          1,
+          2,
+          3
+        ],
+        "boost_until": 6
+      },
+      {
+        "layers": 3,
+        "expire": [
+          10,
+          10,
+          10
+        ],
+        "next": [
+          1,
+          2,
+          3
+        ],
+        "boost_until": 6
+      }
+    ],
+    "poison_chuong_scenario": [
+      {
+        "layers": 1,
+        "expire": [
+          7
+        ],
+        "next": [
+          1
+        ],
+        "boost_until": 0
+      },
+      {
+        "layers": 1,
+        "expire": [
+          7
+        ],
+        "next": [
+          1
+        ],
+        "boost_until": 0
+      },
+      {
+        "layers": 1,
+        "expire": [
+          7
+        ],
+        "next": [
+          1
+        ],
+        "boost_until": 0
+      },
+      {
+        "layers": 1,
+        "expire": [
+          7
+        ],
+        "next": [
+          1
+        ],
+        "boost_until": 0
+      },
+      {
+        "layers": 1,
+        "expire": [
+          7
+        ],
+        "next": [
+          1
+        ],
+        "boost_until": 0
+      },
+      "target_cap",
+      {
+        "layers": 1,
+        "expire": [
+          8
+        ],
+        "next": [
+          1
+        ],
+        "boost_until": 4
+      },
+      "immune",
+      {
+        "layers": 1,
+        "expire": [
+          15
+        ],
+        "next": [
+          9
+        ],
+        "boost_until": 0
+      }
+    ],
+    "note": "So sánh các chỉ số định lượng tại cùng L, HP và công; không chứng minh cân bằng tổng thể. Các mô hình sự kiện độc là fixtures, không phải runtime."
+  }
+}
