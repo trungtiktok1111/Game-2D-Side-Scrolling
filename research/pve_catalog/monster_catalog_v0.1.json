@@ -1,0 +1,1570 @@
+{
+  "schema_version": "0.1",
+  "status": "design_reference_not_runtime",
+  "production_approved": false,
+  "power_reference": {
+    "commit": "c59ac207ff0716aab9ab6ee600edbc2d977b9407",
+    "run_id": 51698197451,
+    "component_pass": false,
+    "main_budget": "100+10*(level-1)",
+    "hp_per_vitality": 10,
+    "accuracy_base_pct": 100
+  },
+  "attribute_order": [
+    "sinh_khi",
+    "ngoai_cong",
+    "noi_cong",
+    "ngoai_phong",
+    "noi_phong",
+    "than_phap",
+    "chinh_xac"
+  ],
+  "stat_formula": "floor((main_budget*role_pct+50)/100); map attack to damage_type; HP=10*vitality; accuracy=100+accuracy_points",
+  "roles": {
+    "vanguard": {
+      "rank": "normal",
+      "range_u": 1.2,
+      "interval_ms": 1400,
+      "pct": [
+        35,
+        29,
+        0,
+        11,
+        8,
+        5,
+        8
+      ],
+      "target": "nearest"
+    },
+    "skirmisher": {
+      "rank": "normal",
+      "range_u": 1.5,
+      "interval_ms": 1300,
+      "pct": [
+        28,
+        34,
+        0,
+        8,
+        8,
+        9,
+        9
+      ],
+      "target": "nearest"
+    },
+    "ranged": {
+      "rank": "normal",
+      "range_u": 7.0,
+      "interval_ms": 1600,
+      "pct": [
+        23,
+        33,
+        0,
+        7,
+        8,
+        6,
+        11
+      ],
+      "target": "nearest"
+    },
+    "elite": {
+      "rank": "elite",
+      "range_u": 1.8,
+      "interval_ms": 1500,
+      "pct": [
+        85,
+        38,
+        0,
+        13,
+        13,
+        7,
+        12
+      ],
+      "target": "nearest"
+    },
+    "boss": {
+      "rank": "boss",
+      "range_u": 2.0,
+      "interval_ms": 1600,
+      "pct": [
+        210,
+        46,
+        0,
+        16,
+        16,
+        6,
+        15
+      ],
+      "target": "nearest"
+    }
+  },
+  "enemy_catalog": [
+    {
+      "id": "pve_01_vanguard",
+      "name": "Sơn Lâm Tiểu Hổ",
+      "level_min": 1,
+      "level_max": 29,
+      "role": "vanguard",
+      "rank": "normal",
+      "element": "wood",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.2,
+        "coefficient_pct": 100,
+        "interval_ms": 1400,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_01_skirmisher",
+      "name": "Hắc Phong Tiểu Tặc",
+      "level_min": 1,
+      "level_max": 29,
+      "role": "skirmisher",
+      "rank": "normal",
+      "element": "fire",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.5,
+        "coefficient_pct": 100,
+        "interval_ms": 1300,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_01_ranged",
+      "name": "Thanh Trúc Yêu Hồ",
+      "level_min": 1,
+      "level_max": 29,
+      "role": "ranged",
+      "rank": "normal",
+      "element": "water",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 7.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_01_elite",
+      "name": "Thiết Tí Sơn Tặc",
+      "level_min": 1,
+      "level_max": 29,
+      "role": "elite",
+      "rank": "elite",
+      "element": "metal",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.8,
+        "coefficient_pct": 100,
+        "interval_ms": 1500,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Cương Phong Liệt Thức",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 130,
+          "cooldown_ms": 15000,
+          "windup_ms": 1000,
+          "target_cap": 2,
+          "range_u": 2.8,
+          "first_ready_ms": 15000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_01_boss",
+      "name": "Trấn Cốc Hùng Vương",
+      "level_min": 1,
+      "level_max": 29,
+      "role": "boss",
+      "rank": "boss",
+      "element": "earth",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 2.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Hùng Sơn Chấn Địa",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 150,
+          "cooldown_ms": 14000,
+          "windup_ms": 1400,
+          "target_cap": 3,
+          "range_u": 3.0,
+          "first_ready_ms": 14000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        },
+        {
+          "name": "Nham Cương Hộ Thể",
+          "kind": "self_guard",
+          "damage_reduction_pp": 15,
+          "duration_ms": 3000,
+          "cooldown_ms": 18000,
+          "first_ready_ms": 18000,
+          "windup_ms": 1000,
+          "target_cap": 1,
+          "stack": "refresh_same_source",
+          "interrupt_on_death": true,
+          "expires_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_02_vanguard",
+      "name": "Hoàng Sa Thạch Vệ",
+      "level_min": 30,
+      "level_max": 59,
+      "role": "vanguard",
+      "rank": "normal",
+      "element": "earth",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.2,
+        "coefficient_pct": 100,
+        "interval_ms": 1400,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_02_skirmisher",
+      "name": "Hỏa Vũ Đao Khách",
+      "level_min": 30,
+      "level_max": 59,
+      "role": "skirmisher",
+      "rank": "normal",
+      "element": "fire",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.5,
+        "coefficient_pct": 100,
+        "interval_ms": 1300,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_02_ranged",
+      "name": "Bích Xà Ẩn Sĩ",
+      "level_min": 30,
+      "level_max": 59,
+      "role": "ranged",
+      "rank": "normal",
+      "element": "wood",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 7.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_02_elite",
+      "name": "Hàn Uyên Thủy Sứ",
+      "level_min": 30,
+      "level_max": 59,
+      "role": "elite",
+      "rank": "elite",
+      "element": "water",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 6.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1500,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Hàn Triều Phá Vân",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 130,
+          "cooldown_ms": 15000,
+          "windup_ms": 1000,
+          "target_cap": 2,
+          "range_u": 7.0,
+          "first_ready_ms": 15000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_02_boss",
+      "name": "Kim Sa Đao Vương",
+      "level_min": 30,
+      "level_max": 59,
+      "role": "boss",
+      "rank": "boss",
+      "element": "metal",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 2.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Kim Sa Liệt Trảm",
+          "kind": "attack",
+          "shape": "line",
+          "coefficient_pct": 150,
+          "cooldown_ms": 14000,
+          "windup_ms": 1400,
+          "target_cap": 3,
+          "range_u": 3.0,
+          "first_ready_ms": 14000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        },
+        {
+          "name": "Hoành Sa Đoạt Ảnh",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 120,
+          "cooldown_ms": 18000,
+          "windup_ms": 1200,
+          "target_cap": 2,
+          "range_u": 3.0,
+          "first_ready_ms": 18000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_03_vanguard",
+      "name": "Hàn Nham Lang Vệ",
+      "level_min": 60,
+      "level_max": 89,
+      "role": "vanguard",
+      "rank": "normal",
+      "element": "water",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.2,
+        "coefficient_pct": 100,
+        "interval_ms": 1400,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_03_skirmisher",
+      "name": "Xích Diệm Du Hiệp",
+      "level_min": 60,
+      "level_max": 89,
+      "role": "skirmisher",
+      "rank": "normal",
+      "element": "fire",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.5,
+        "coefficient_pct": 100,
+        "interval_ms": 1300,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_03_ranged",
+      "name": "Thiên Mộc Linh Sứ",
+      "level_min": 60,
+      "level_max": 89,
+      "role": "ranged",
+      "rank": "normal",
+      "element": "wood",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 7.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_03_elite",
+      "name": "Kim Giáp Hộ Vệ",
+      "level_min": 60,
+      "level_max": 89,
+      "role": "elite",
+      "rank": "elite",
+      "element": "metal",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.8,
+        "coefficient_pct": 100,
+        "interval_ms": 1500,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Kim Giáp Chấn Sơn",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 130,
+          "cooldown_ms": 15000,
+          "windup_ms": 1000,
+          "target_cap": 2,
+          "range_u": 2.8,
+          "first_ready_ms": 15000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_03_boss",
+      "name": "Huyền Nham Thạch Quân",
+      "level_min": 60,
+      "level_max": 89,
+      "role": "boss",
+      "rank": "boss",
+      "element": "earth",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 6.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Huyền Nham Thiên Chấn",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 150,
+          "cooldown_ms": 14000,
+          "windup_ms": 1400,
+          "target_cap": 3,
+          "range_u": 7.0,
+          "first_ready_ms": 14000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        },
+        {
+          "name": "Vạn Thạch Quy Nguyên",
+          "kind": "self_guard",
+          "damage_reduction_pp": 15,
+          "duration_ms": 3000,
+          "cooldown_ms": 18000,
+          "first_ready_ms": 18000,
+          "windup_ms": 1000,
+          "target_cap": 1,
+          "stack": "refresh_same_source",
+          "interrupt_on_death": true,
+          "expires_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_04_vanguard",
+      "name": "Tử Kim Hổ Vệ",
+      "level_min": 90,
+      "level_max": 119,
+      "role": "vanguard",
+      "rank": "normal",
+      "element": "metal",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.2,
+        "coefficient_pct": 100,
+        "interval_ms": 1400,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_04_skirmisher",
+      "name": "U Cốc Độc Khách",
+      "level_min": 90,
+      "level_max": 119,
+      "role": "skirmisher",
+      "rank": "normal",
+      "element": "wood",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.5,
+        "coefficient_pct": 100,
+        "interval_ms": 1300,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_04_ranged",
+      "name": "Bạch Lãng Linh Sứ",
+      "level_min": 90,
+      "level_max": 119,
+      "role": "ranged",
+      "rank": "normal",
+      "element": "water",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 7.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_04_elite",
+      "name": "Liệt Dương Hỏa Sứ",
+      "level_min": 90,
+      "level_max": 119,
+      "role": "elite",
+      "rank": "elite",
+      "element": "fire",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 6.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1500,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Liệt Nhật Xung Thiên",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 130,
+          "cooldown_ms": 15000,
+          "windup_ms": 1000,
+          "target_cap": 2,
+          "range_u": 7.0,
+          "first_ready_ms": 15000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_04_boss",
+      "name": "Huyền Thổ Ma Tướng",
+      "level_min": 90,
+      "level_max": 119,
+      "role": "boss",
+      "rank": "boss",
+      "element": "earth",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 2.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Địa Mạch Phá Không",
+          "kind": "attack",
+          "shape": "line",
+          "coefficient_pct": 150,
+          "cooldown_ms": 14000,
+          "windup_ms": 1400,
+          "target_cap": 3,
+          "range_u": 3.0,
+          "first_ready_ms": 14000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        },
+        {
+          "name": "Trấn Nhạc Liên Hoàn",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 120,
+          "cooldown_ms": 18000,
+          "windup_ms": 1200,
+          "target_cap": 2,
+          "range_u": 3.0,
+          "first_ready_ms": 18000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_05_vanguard",
+      "name": "Thiết Vân Kiếm Vệ",
+      "level_min": 120,
+      "level_max": 149,
+      "role": "vanguard",
+      "rank": "normal",
+      "element": "metal",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.2,
+        "coefficient_pct": 100,
+        "interval_ms": 1400,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_05_skirmisher",
+      "name": "Huyền Sa Kỵ Vệ",
+      "level_min": 120,
+      "level_max": 149,
+      "role": "skirmisher",
+      "rank": "normal",
+      "element": "earth",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.5,
+        "coefficient_pct": 100,
+        "interval_ms": 1300,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_05_ranged",
+      "name": "Hàn Quang Huyền Sứ",
+      "level_min": 120,
+      "level_max": 149,
+      "role": "ranged",
+      "rank": "normal",
+      "element": "water",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 7.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_05_elite",
+      "name": "Cửu Diệp Độc Sứ",
+      "level_min": 120,
+      "level_max": 149,
+      "role": "elite",
+      "rank": "elite",
+      "element": "wood",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 6.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1500,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Cửu Diệp Xuyên Phong",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 130,
+          "cooldown_ms": 15000,
+          "windup_ms": 1000,
+          "target_cap": 2,
+          "range_u": 7.0,
+          "first_ready_ms": 15000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_05_boss",
+      "name": "Thiên Hỏa Ma Quân",
+      "level_min": 120,
+      "level_max": 149,
+      "role": "boss",
+      "rank": "boss",
+      "element": "fire",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 6.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Thiên Hỏa Phần Vân",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 150,
+          "cooldown_ms": 14000,
+          "windup_ms": 1400,
+          "target_cap": 3,
+          "range_u": 7.0,
+          "first_ready_ms": 14000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        },
+        {
+          "name": "Liệt Diệm Lưu Quang",
+          "kind": "attack_dot",
+          "shape": "front_arc",
+          "coefficient_pct": 80,
+          "dot_total_coefficient_pct": 60,
+          "dot_ticks": 3,
+          "dot_interval_ms": 1000,
+          "dot_type": "burn",
+          "cooldown_ms": 18000,
+          "first_ready_ms": 18000,
+          "windup_ms": 1200,
+          "target_cap": 2,
+          "range_u": 7.0,
+          "damage_type": "inherit",
+          "stack": "refresh_same_source",
+          "requires_successful_hit": true,
+          "interrupt_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_06_vanguard",
+      "name": "Kim Quang Thiên Vệ",
+      "level_min": 150,
+      "level_max": 150,
+      "role": "vanguard",
+      "rank": "normal",
+      "element": "metal",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.2,
+        "coefficient_pct": 100,
+        "interval_ms": 1400,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_06_skirmisher",
+      "name": "Xích Phong Hỏa Vệ",
+      "level_min": 150,
+      "level_max": 150,
+      "role": "skirmisher",
+      "rank": "normal",
+      "element": "fire",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.5,
+        "coefficient_pct": 100,
+        "interval_ms": 1300,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_06_ranged",
+      "name": "Bích Lạc Thủy Sứ",
+      "level_min": 150,
+      "level_max": 150,
+      "role": "ranged",
+      "rank": "normal",
+      "element": "water",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 7.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_06_elite",
+      "name": "Huyền Nham Hộ Pháp",
+      "level_min": 150,
+      "level_max": 150,
+      "role": "elite",
+      "rank": "elite",
+      "element": "earth",
+      "damage_type": "external",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 1.8,
+        "coefficient_pct": 100,
+        "interval_ms": 1500,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "Huyền Nham Chấn Hộ",
+          "kind": "attack",
+          "shape": "front_arc",
+          "coefficient_pct": 130,
+          "cooldown_ms": 15000,
+          "windup_ms": 1000,
+          "target_cap": 2,
+          "range_u": 2.8,
+          "first_ready_ms": 15000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    },
+    {
+      "id": "pve_06_boss",
+      "name": "U Mộc Linh Tôn",
+      "level_min": 150,
+      "level_max": 150,
+      "role": "boss",
+      "rank": "boss",
+      "element": "wood",
+      "damage_type": "internal",
+      "movement_speed_u_per_s": 3.0,
+      "basic": {
+        "range_u": 6.0,
+        "coefficient_pct": 100,
+        "interval_ms": 1600,
+        "windup_ms": 350,
+        "damage_type": "inherit",
+        "target": "nearest",
+        "target_cap": 1
+      },
+      "skills": [
+        {
+          "name": "U Mộc Tỏa Linh",
+          "kind": "attack",
+          "shape": "line",
+          "coefficient_pct": 150,
+          "cooldown_ms": 14000,
+          "windup_ms": 1400,
+          "target_cap": 3,
+          "range_u": 7.0,
+          "first_ready_ms": 14000,
+          "hit_count": 1,
+          "damage_type": "inherit",
+          "interrupt_on_death": true
+        },
+        {
+          "name": "Bách Diệp Tàn Hương",
+          "kind": "attack_dot",
+          "shape": "front_arc",
+          "coefficient_pct": 80,
+          "dot_total_coefficient_pct": 60,
+          "dot_ticks": 3,
+          "dot_interval_ms": 1000,
+          "dot_type": "poison",
+          "cooldown_ms": 18000,
+          "first_ready_ms": 18000,
+          "windup_ms": 1200,
+          "target_cap": 2,
+          "range_u": 7.0,
+          "damage_type": "inherit",
+          "stack": "refresh_same_source",
+          "requires_successful_hit": true,
+          "interrupt_on_death": true
+        }
+      ],
+      "stat_reference": "main_budget_x_role_pct",
+      "loot_profile": "pending_economy",
+      "scaling": "fixed_spawn_level"
+    }
+  ],
+  "reference_snapshots": [
+    {
+      "id": "pve_01_vanguard",
+      "level": 1,
+      "points": [
+        35,
+        29,
+        0,
+        11,
+        8,
+        5,
+        8
+      ],
+      "hp": 350,
+      "accuracy_pct": 108
+    },
+    {
+      "id": "pve_01_skirmisher",
+      "level": 1,
+      "points": [
+        28,
+        34,
+        0,
+        8,
+        8,
+        9,
+        9
+      ],
+      "hp": 280,
+      "accuracy_pct": 109
+    },
+    {
+      "id": "pve_01_ranged",
+      "level": 1,
+      "points": [
+        23,
+        0,
+        33,
+        7,
+        8,
+        6,
+        11
+      ],
+      "hp": 230,
+      "accuracy_pct": 111
+    },
+    {
+      "id": "pve_01_elite",
+      "level": 1,
+      "points": [
+        85,
+        38,
+        0,
+        13,
+        13,
+        7,
+        12
+      ],
+      "hp": 850,
+      "accuracy_pct": 112
+    },
+    {
+      "id": "pve_01_boss",
+      "level": 1,
+      "points": [
+        210,
+        46,
+        0,
+        16,
+        16,
+        6,
+        15
+      ],
+      "hp": 2100,
+      "accuracy_pct": 115
+    },
+    {
+      "id": "pve_02_vanguard",
+      "level": 30,
+      "points": [
+        137,
+        113,
+        0,
+        43,
+        31,
+        20,
+        31
+      ],
+      "hp": 1370,
+      "accuracy_pct": 131
+    },
+    {
+      "id": "pve_02_skirmisher",
+      "level": 30,
+      "points": [
+        109,
+        133,
+        0,
+        31,
+        31,
+        35,
+        35
+      ],
+      "hp": 1090,
+      "accuracy_pct": 135
+    },
+    {
+      "id": "pve_02_ranged",
+      "level": 30,
+      "points": [
+        90,
+        0,
+        129,
+        27,
+        31,
+        23,
+        43
+      ],
+      "hp": 900,
+      "accuracy_pct": 143
+    },
+    {
+      "id": "pve_02_elite",
+      "level": 30,
+      "points": [
+        332,
+        0,
+        148,
+        51,
+        51,
+        27,
+        47
+      ],
+      "hp": 3320,
+      "accuracy_pct": 147
+    },
+    {
+      "id": "pve_02_boss",
+      "level": 30,
+      "points": [
+        819,
+        179,
+        0,
+        62,
+        62,
+        23,
+        59
+      ],
+      "hp": 8190,
+      "accuracy_pct": 159
+    },
+    {
+      "id": "pve_03_vanguard",
+      "level": 60,
+      "points": [
+        242,
+        200,
+        0,
+        76,
+        55,
+        35,
+        55
+      ],
+      "hp": 2420,
+      "accuracy_pct": 155
+    },
+    {
+      "id": "pve_03_skirmisher",
+      "level": 60,
+      "points": [
+        193,
+        235,
+        0,
+        55,
+        55,
+        62,
+        62
+      ],
+      "hp": 1930,
+      "accuracy_pct": 162
+    },
+    {
+      "id": "pve_03_ranged",
+      "level": 60,
+      "points": [
+        159,
+        0,
+        228,
+        48,
+        55,
+        41,
+        76
+      ],
+      "hp": 1590,
+      "accuracy_pct": 176
+    },
+    {
+      "id": "pve_03_elite",
+      "level": 60,
+      "points": [
+        587,
+        262,
+        0,
+        90,
+        90,
+        48,
+        83
+      ],
+      "hp": 5870,
+      "accuracy_pct": 183
+    },
+    {
+      "id": "pve_03_boss",
+      "level": 60,
+      "points": [
+        1449,
+        0,
+        317,
+        110,
+        110,
+        41,
+        104
+      ],
+      "hp": 14490,
+      "accuracy_pct": 204
+    },
+    {
+      "id": "pve_04_vanguard",
+      "level": 90,
+      "points": [
+        347,
+        287,
+        0,
+        109,
+        79,
+        50,
+        79
+      ],
+      "hp": 3470,
+      "accuracy_pct": 179
+    },
+    {
+      "id": "pve_04_skirmisher",
+      "level": 90,
+      "points": [
+        277,
+        337,
+        0,
+        79,
+        79,
+        89,
+        89
+      ],
+      "hp": 2770,
+      "accuracy_pct": 189
+    },
+    {
+      "id": "pve_04_ranged",
+      "level": 90,
+      "points": [
+        228,
+        0,
+        327,
+        69,
+        79,
+        59,
+        109
+      ],
+      "hp": 2280,
+      "accuracy_pct": 209
+    },
+    {
+      "id": "pve_04_elite",
+      "level": 90,
+      "points": [
+        842,
+        0,
+        376,
+        129,
+        129,
+        69,
+        119
+      ],
+      "hp": 8420,
+      "accuracy_pct": 219
+    },
+    {
+      "id": "pve_04_boss",
+      "level": 90,
+      "points": [
+        2079,
+        455,
+        0,
+        158,
+        158,
+        59,
+        149
+      ],
+      "hp": 20790,
+      "accuracy_pct": 249
+    },
+    {
+      "id": "pve_05_vanguard",
+      "level": 120,
+      "points": [
+        452,
+        374,
+        0,
+        142,
+        103,
+        65,
+        103
+      ],
+      "hp": 4520,
+      "accuracy_pct": 203
+    },
+    {
+      "id": "pve_05_skirmisher",
+      "level": 120,
+      "points": [
+        361,
+        439,
+        0,
+        103,
+        103,
+        116,
+        116
+      ],
+      "hp": 3610,
+      "accuracy_pct": 216
+    },
+    {
+      "id": "pve_05_ranged",
+      "level": 120,
+      "points": [
+        297,
+        0,
+        426,
+        90,
+        103,
+        77,
+        142
+      ],
+      "hp": 2970,
+      "accuracy_pct": 242
+    },
+    {
+      "id": "pve_05_elite",
+      "level": 120,
+      "points": [
+        1097,
+        0,
+        490,
+        168,
+        168,
+        90,
+        155
+      ],
+      "hp": 10970,
+      "accuracy_pct": 255
+    },
+    {
+      "id": "pve_05_boss",
+      "level": 120,
+      "points": [
+        2709,
+        0,
+        593,
+        206,
+        206,
+        77,
+        194
+      ],
+      "hp": 27090,
+      "accuracy_pct": 294
+    },
+    {
+      "id": "pve_06_vanguard",
+      "level": 150,
+      "points": [
+        557,
+        461,
+        0,
+        175,
+        127,
+        80,
+        127
+      ],
+      "hp": 5570,
+      "accuracy_pct": 227
+    },
+    {
+      "id": "pve_06_skirmisher",
+      "level": 150,
+      "points": [
+        445,
+        541,
+        0,
+        127,
+        127,
+        143,
+        143
+      ],
+      "hp": 4450,
+      "accuracy_pct": 243
+    },
+    {
+      "id": "pve_06_ranged",
+      "level": 150,
+      "points": [
+        366,
+        0,
+        525,
+        111,
+        127,
+        95,
+        175
+      ],
+      "hp": 3660,
+      "accuracy_pct": 275
+    },
+    {
+      "id": "pve_06_elite",
+      "level": 150,
+      "points": [
+        1352,
+        604,
+        0,
+        207,
+        207,
+        111,
+        191
+      ],
+      "hp": 13520,
+      "accuracy_pct": 291
+    },
+    {
+      "id": "pve_06_boss",
+      "level": 150,
+      "points": [
+        3339,
+        0,
+        731,
+        254,
+        254,
+        95,
+        239
+      ],
+      "hp": 33390,
+      "accuracy_pct": 339
+    }
+  ],
+  "encounter_rules": {
+    "max_enemies_per_wave": 5,
+    "deadline_ms": 180000,
+    "between_wave_ms": 1000,
+    "fixed_spawn_level": true,
+    "auto_combat": true,
+    "manual_dodge": false,
+    "forced_min_damage": 0,
+    "enemy_immunity_override": false,
+    "rez": false,
+    "heal_between_waves": false,
+    "loot_pending": true
+  },
+  "validation": {
+    "catalog_entries": 30,
+    "level_role_cases": 750,
+    "levels": 150,
+    "role_counts": {
+      "normal": 18,
+      "elite": 6,
+      "boss": 6
+    },
+    "combat_simulated": false
+  }
+}
