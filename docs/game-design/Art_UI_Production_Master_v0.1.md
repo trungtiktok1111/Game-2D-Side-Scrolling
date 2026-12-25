@@ -1,11 +1,11 @@
 # Art/UI Production Master v0.1 — Game-2D-Side-Scrolling
-Ngày 25/12/2026 • DỰ THẢO MỸ THUẬT CHỜ DUYỆT • không thay thế hồ sơ gameplay và không liên quan Sơn Hà.
+Ngày 25/12/2026 • PHONG CÁCH ĐÃ DUYỆT • QUY CHUẨN KỸ THUẬT SẼ KIỂM TRÊN MÀN CHẠY • không thay thế hồ sơ gameplay và không liên quan Sơn Hà.
 Nguồn chính: [Project_Status_and_Completion_Order](Project_Status_and_Completion_Order.md), [luyện cấp và truyền công](He_thong_Tu_luyen_Dot_pha_Pham_chat_Truyen_cong_v0.1.md), data/combat, research/power_integration, research/pve_content. Số liệu chiến đấu và kinh tế trong concept không có giá trị cấu hình. Không áp hệ số chưa production_approved.
 
 ## 1. Lộ trình, phạm vi và trạng thái
 - 21 màn hình ban đầu: giữ 7 (đăng nhập, cài đặt, trang bị, túi đồ, phó bản, kết quả thắng, sự kiện); điều chỉnh 8 khi triển khai đúng dữ liệu (chọn phái, nhân vật, võ học, tu luyện, giang hồ, luyện cấp, nhiệm vụ, đấu trường); 6 ưu tiên sửa như mục 2. Không tạo lại 15 concept còn lại nếu không có lỗi cụ thể.
 - 8 giao diện bổ sung: chiêu mộ, chi tiết hiệp khách, tu luyện/đột phá hiệp khách, tăng phẩm chất, kế thừa, thất bại, báo cáo chiến đấu, mời tổ đội. Có thể là tab/dialog, không phải bắt buộc mỗi chức năng một route.
-- Tài liệu và manifest asset v0.1 là quy chuẩn đề xuất; chưa duyệt hình ảnh mới. Duyệt mỹ thuật trước khi sản xuất hàng loạt. Không công bố game đã vận hành.
+- Chủ dự án đã duyệt phong cách ngày 25/12/2026; thông số kỹ thuật và asset cụ thể sẽ được kiểm trên màn chạy. Không công bố game đã vận hành.
 - Bang hội/giao dịch/cửa hàng/nạp tiền, cân bằng kinh tế và xếp hạng không tự bổ sung gameplay ở bước mỹ thuật.
 
 ## 2. Tiêu chí nghiệm thu sáu màn hình ưu tiên
@@ -41,8 +41,17 @@ Phông nội dung Noto Sans hỗ trợ tiếng Việt hoặc tương đương c�
 Nguồn đề xuất 12–16 fps sprite; pose idle 6–8 frame, run 8, basic 8–12, attack/support cast 8–12, hit/evade 4–6, defeat 6–8, victory 6–8; không quy định frame count bắt buộc nếu rig đạt chất lượng. Tốc độ hiển thị nội suy theo event windup/contact/recovery, không thay timing skill. Tối thiểu 9 trạng thái: idle, move, basic, active, support, hit, evade, defeat, victory. Passives chỉ dùng overlay/proc pose khi có event; không giả bắt nhân vật dừng đánh. Một bộ base pose tái dùng 6 tầng, 120 cấu hình attack/support tiers của main gắn asset VFX theo event data; không đòi 120 bộ animation nguyên nhân vật. VFX riêng theo mode projectile/line/return/area/chain, healing/guard/poison/status; tier tăng uy lực/cấu trúc chứ không chỉ sáng hơn. Max particle đề xuất có profile thấp/cao; reduce motion không tắt telegraph. VFX không tự tạo damage/heal. Text nổi có loại, dấu, số, color+icon, dồn tick nếu quá dày nhưng báo cáo lưu event thật; zero damage/né không hiển thị mất HP. Thời gian hồi chiêu hiển thị đồng bộ server/model. Hỗ trợ HUD scaling, tooltip khi hover/focus, cảnh báo xóa/tiêu tốn vật phẩm, empty/loading/error.
 
 ## 5. Quy trình tài nguyên
-1. Chốt ảnh tham chiếu: owner duyệt 6 sửa + 8 bổ sung, chốt camera và art.
+1. Ảnh tham chiếu: phong cách đã duyệt; điều chỉnh camera và asset cụ thể trên màn chạy.
 2. Làm mẫu lát dọc: 5 main/card đại diện 5 phái, 2 địch thường và 1 Boss từ wave thật có sẵn, một thành trấn và một bối cảnh đánh ngang, 15 icon võ công, đủ trạng thái HUD. Kiểm silhouette tại 720/1080p, chân, đồng bộ sprite/portrait, thời gian VFX; chỉ sửa lỗi cụ thể.
 3. Sau khi mẫu đạt, sản xuất roster theo manifest; dùng lại atlas, frame skin từ 8 phẩm chất, nền module cho nhiều dungeon, không vẽ 150 backdrop luyện cấp. Mỗi file có asset_id ổn định, role, entity_id, revision, source_ref, width/height, anchor, facing, atlas frames, timing, layer, rights/origin, status, reviewer; art ref không dùng đúng kích thước runtime.
 4. Game PC web: canvas/WebGL 2D + UI DOM hoặc tương đương sau duyệt kỹ thuật. Tách battle model, renderer, UI state, storage. Đọc dữ liệu hiện có, một nguồn công thức, không lấy mockup làm nền UI tương tác, không chạy lại audit lịch sử. Bản lát dọc: chọn main -> cộng điểm -> thành trấn -> đội hình -> phó bản solo -> kết quả; party server khác giai đoạn, không giả online. Tối thiểu validate save/reload, XP/potential, đội hình, một event damage, win/loss receipt/quota. Dữ liệu ứng viên không được gọi là commercial approved. Cổng phát hành vẫn khóa.
 5. Tối ưu, QA UI/animation/accessibility, rồi mở rộng 16 dungeon, 30 địch, thêm card, hệ thống online, economy sau. Không tạo thêm quy tắc hoặc thông số chưa duyệt. 
+
+
+## 6. Chủ dự án duyệt phong cách — 25/12/2026
+- Đã duyệt phong cách Chibi 2D vẽ tay, cổ phong, camera ngang nâng nhẹ và hướng giao diện hiện có. Chuyển sang sản xuất asset và dựng màn game thực tế. Không tạo lại 29 concept; những sửa chữa cụ thể tiếp tục trên tài nguyên/màn game sau khi dựng. Duyệt style không phải duyệt toàn bộ số liệu hoặc gate chiến đấu.
+- Mọi hình toàn màn hình đã tạo là ảnh chụp một viewport tham khảo, không phải chiều rộng của bản đồ. Không dùng một ảnh tĩnh 16:9 làm toàn bộ thế giới hay kéo giãn nó để giả lập bản đồ dài.
+- Bản đồ liên tục trên trục X: tọa độ thế giới độc lập với tọa độ camera; chiều rộng world riêng cho từng map, chia đoạn có thể ghép nối (chunk), nền xa/trung/cận và mặt đường tương ứng. Camera cuộn theo nhân vật, clamp ở đầu/cuối map, không cho thấy ngoài vùng hợp lệ. Mốc chân và tỉ lệ giữ nhất quán giữa các đoạn. Vật cản/NPC/quái/điểm xuất hiện có tọa độ world riêng. HUD cố định theo viewport, không cuộn theo cảnh.
+- Đề xuất cho màn thử nghiệm đầu: map dài 4–6 viewport theo trục X; đây là mục tiêu kỹ thuật mẫu, không phải giới hạn mọi map. Khi chiến đấu giữ bố cục nhìn được đội và mục tiêu đang giao tranh, chuyển sang khu vực kế tiếp theo tiến trình; không cưỡng ép cả map dài vào một khung.
+- Tài nguyên nền được thiết kế nhiều lớp, có mối nối hợp lệ, không lặp cảnh đơn điệu; đường đi và foreground tách riêng, camera có parallax. Bối cảnh thành trấn có khu chức năng/NPC/cổng, bối cảnh luyện cấp/phó bản có các đoạn gặp quái và khu boss.
+- Nghiệm thu trên màn chạy: nhân vật di chuyển trái/phải qua ít nhất 3 đoạn; camera đi và dừng đúng; không thấy đường nối nền, không đổi tỷ lệ, không lộ vùng trống, không xuyên vật cản; HUD không di chuyển; cảnh vật xa/cận cuộn ở tốc độ hợp lý. Ưu tiên chỉnh lỗi trực tiếp ở runtime thay vì vẽ lại concept.
