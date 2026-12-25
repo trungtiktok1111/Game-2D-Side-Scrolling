@@ -30,3 +30,9 @@ Dự án độc lập Game-2D-Side-Scrolling. Đây là chỉ mục tiến độ
 7. **Triển khai sau:** bản đồ, đồ họa/hoạt ảnh, UI hoàn chỉnh. Không mở rộng lúc nền sức mạnh còn chưa ổn định.
 
 Trạng thái lúc ghi: run 51698197451 completed/success, component_pass=false, production_approved=false. Chưa có gameplay hoàn chỉnh. Không sửa engine, hệ số sức mạnh, dữ liệu audit hay workflow; không khởi động lại kiểm nghiệm chiến đấu cũ.
+
+
+## C. Cập nhật giai đoạn mỹ thuật theo chỉ đạo ngày 25/12/2026
+- Thứ tự mới: sửa sáu concept ưu tiên, bổ sung 8 concept hiệp khách/chiến đấu, quy chuẩn mỹ thuật, danh mục sản xuất, sau đó sản xuất asset và runtime. Giữ 15 concept còn lại; chỉ sửa lỗi dữ liệu cụ thể khi thực hiện.
+- Đã lưu [quy chuẩn mỹ thuật/UI v0.1](Art_UI_Production_Master_v0.1.md) và [manifest 324 hạng mục](../../data/art/Asset_Production_Backlog_v0.1.json). Cả hai là **dự thảo chờ duyệt mỹ thuật**; đã kiểm ID duy nhất, nguồn 16 biến thể main/10 thẻ/30 địch/16 dungeon, không đồng nghĩa 324 hình ảnh đã sản xuất. 120 mục VFX là cấu hình dùng lại asset theo tầng.
+- Concept là ảnh tham khảo, chữ/số/tên kỹ năng và phân màu trong ảnh không có quyền ghi đè nguồn dữ liệu. Cần duyệt camera, style, UI và thực hiện mẫu lát dọc trước khi sản xuất hàng loạt. Chưa tạo runtime trong cập nhật này. Không sửa data/combat, công thức, CI hay audit. production_approved=false.
