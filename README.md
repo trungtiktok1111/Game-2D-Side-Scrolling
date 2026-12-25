@@ -4,6 +4,8 @@ Dự án game thẻ bài võ hiệp, góc nhìn ngang side-scrolling và chiến
 
 ## Hồ sơ hiện hành
 
+**[Sổ trạng thái và thứ tự hoàn thiện](docs/game-design/Project_Status_and_Completion_Order.md)** — nguồn tra cứu tiến độ hiện hành: không làm lại hạng mục đã đạt nếu không có lỗi hoặc thay đổi ảnh hưởng thực sự.
+
 **Cập nhật v0.19 — 24/12/2026:** Đã hiệu chỉnh mô hình cân bằng, chưa khóa hệ số sản xuất. [Phụ lục hồ sơ v0.19](docs/game-design/Ho_so_game_vo_hiep_Chibi_2D_v0.19.md) · [Báo cáo hiệu chỉnh v0.2](docs/game-design/Bao_cao_hieu_chinh_can_bang_Chibi_v0.2.md) · [Cổng duyệt](data/audit/Chibi_Combat_Release_Gate_v0.2.json).
 
 | Tài liệu | Phiên bản | Trạng thái |
@@ -43,7 +45,7 @@ Dự án game thẻ bài võ hiệp, góc nhìn ngang side-scrolling và chiến
 - Võ Đang Kiếm đánh gần, Võ Đang Khí đánh xa (cả đánh thường và skill); đánh thường 5 gần/5 xa, skill công kích 3 gần/7 xa.
 - Nhân vật chính bắt buộc trong đội hình tối đa 5; chiến đấu tự động.
 - 7 thuộc tính tiềm năng: Sinh khí, Ngoại công, Nội công, Ngoại phòng, Nội phòng, Thân pháp, Chính xác.
-- Cấp 1 có 100 điểm tự do, mỗi lần tăng cấp nhận thêm 6 điểm tự do; cấu hình khuyến nghị không bắt buộc.
+- Cấp 1 có 100 điểm tự do, mỗi lần tăng cấp nhận thêm 10 điểm tự do ([quyết định +10](docs/game-design/Potential_10_Approved_and_Audit_v0.1.md); +6 là lịch sử); cấu hình khuyến nghị không bắt buộc.
 - Công/thủ và Chính xác/Thân pháp đối kháng trực tiếp. Có thể miễn sát thương hoặc né hoàn toàn.
 - 6 tầng võ công ở cấp 1, 30, 60, 90, 120, 150.
 

@@ -1,0 +1,32 @@
+# Sổ trạng thái và thứ tự hoàn thiện — 25/12/2026
+Dự án độc lập Game-2D-Side-Scrolling. Đây là chỉ mục tiến độ hiện hành, không thay thế đặc tả từng hệ thống.
+
+## Quy tắc quản lý công việc đã chốt
+- Không thiết kế, hiệu chỉnh hoặc chạy lại một hạng mục đã hoàn thành/đạt yêu cầu nếu không phát hiện lỗi mới, thay đổi yêu cầu hoặc thay đổi phụ thuộc thực sự ảnh hưởng đến hạng mục đó.
+- Tận dụng bằng chứng kiểm nghiệm đã có; ghi rõ commit, run, phạm vi và kết quả. Không đánh đồng hoàn thành đặc tả, đạt kiểm nghiệm mô hình và duyệt runtime sản xuất.
+- Nếu có lỗi mới, chỉ mở lại phần bị ảnh hưởng, nêu lỗi cụ thể và kiểm thử phần sửa cùng các phụ thuộc cần thiết. Không lặp audit toàn bộ chỉ vì sang phiên làm việc mới.
+- Ưu tiên hạng mục thiếu hoặc chưa đạt; một lần hoàn thành ghi bằng chứng vào sổ này, không biến thành vòng nghiên cứu không giới hạn.
+- Trang bị: cùng chủng loại/cùng cấp, phẩm chất cao hơn có chỉ số tốt hơn; cùng chủng loại/cùng phẩm chất, cấp cao hơn có chỉ số tốt hơn. Tám màu Trắng, Xanh lục, Xanh lam, Tím, Vàng, Cam, Đỏ, Đen; màu quý hơn khó rơi/nhận hơn. Không đặt mục tiêu ép tỷ lệ thắng của hai trang bị khác phẩm chất về 50/50, không giảm chỉ số đã đầu tư. Kiểm tra công thức, lỗi làm tròn/trùng nguồn và tính hợp lệ của các chỉ số khi triển khai, không mô phỏng lại để chứng minh quy luật hiển nhiên.
+- Nếu nguồn lịch sử mâu thuẫn, quyết định mới nhất của chủ dự án có hiệu lực. Đặc biệt quy tắc +10 thay +6; giữ nguyên dữ liệu audit lịch sử.
+
+## A. Đã chốt / có bằng chứng — giữ nguyên trong phạm vi đã đạt
+| Hạng mục | Phạm vi hoàn thành | Bằng chứng |
+|---|---|---|
+| Hướng game, 5 phái/10 nhánh, ngũ hành, chiến đấu tự động, 3 võ công mỗi nhánh, 6 tầng | Đã có thiết kế và bộ dữ liệu; không làm lại danh sách hoặc cơ chế đã chốt. Hệ số ứng viên chưa duyệt sản xuất | [Hồ sơ v0.19](Ho_so_game_vo_hiep_Chibi_2D_v0.19.md), data/combat |
+| Nhân vật chính | 100 điểm ở C1, +10 mỗi cấp; 1590 ở C150; 7 thuộc tính tự cộng, miễn sát thương/né hoàn toàn hợp lệ | [Quyết định +10](Potential_10_Approved_and_Audit_v0.1.md) |
+| Quy tắc đội hình | 1 chính bắt buộc + tối đa 4 thẻ solo; tổ đội 2–5 người, mỗi người chính bắt buộc, trưởng nhóm chọn tối đa 2 thẻ/người trong tổng 5 đơn vị | [Mô hình progression](../../research/progression_core/README.md) |
+| Luyện cấp, truyền công, tăng màu, đột phá | Đã có mô hình chuyển trạng thái và kiểm nghiệm số học; EXP/chi phí kinh tế chưa duyệt, chưa có server | [CI 51688036309](https://github.com/trungtiktok1111/Game-2D-Side-Scrolling/actions/runs/51688036309) |
+| Khung hiệp khách/trang bị | Có 10 thẻ mẫu, 6 slot/18 biến thể, ledger, adapter và kiểm nghiệm số học; hệ số ứng viên chưa duyệt. Không viết lại khung này | [CI 51694575887](https://github.com/trungtiktok1111/Game-2D-Side-Scrolling/actions/runs/51694575887), [mô hình](../../research/power_integration/README.md) |
+| Thành phần hiệu chỉnh vị trí đội hình | component_pass=true, 0 lỗi đối xứng; không đồng nghĩa khóa cân bằng tổng thể | [CI 51687356468](https://github.com/trungtiktok1111/Game-2D-Side-Scrolling/actions/runs/51687356468) |
+| Kiểm nghiệm tự động | Workflow đã thiết lập; dùng lại, không tạo thêm workflow trùng chức năng | .github/workflows |
+
+## B. Chưa hoàn thành — chỉ xử lý phần thiếu, theo thứ tự
+1. **Đang chạy:** đọc kết luận [Power calibration independent gate](https://github.com/trungtiktok1111/Game-2D-Side-Scrolling/actions/runs/51698197451). Đã có ứng viên xử lý bộc phát, thông số thẻ và đồ. Không tự chạy lại. Khi kết thúc, lưu báo cáo gate; xử lý đúng lỗi còn lại nếu có. Thành công của job không phải chứng nhận game cân bằng. Không xem tỷ lệ thắng do chênh trang bị/màu là lỗi tự thân.
+2. **Chưa khóa:** chốt bảng ngân sách thẻ và đồ theo giá trị tiến triển, độ hiếm và nguyên tắc mới. Tận dụng catalog/model đã có. Làm rõ quy tắc làm tròn (ngân sách nguyên hiện có có thể tạo hai bậc liền nhau bằng điểm, hoặc món trắng cấp thấp 0 điểm), không tự hạ chỉ số người chơi. Chốt công thức hiển thị lực chiến đa vai trò và tổng 5 thành viên; lực chiến không dùng để tính damage hay cưỡng ép kết quả. Các thuộc tính nâng cao đã đặc tả nhưng chưa có hỗ trợ runtime đầy đủ không được tuyên bố xong.
+3. **Chưa xây:** quái thường, tinh anh, Boss — hệ thống dữ liệu, chỉ số cấp 1–150, hành vi, loại công/kháng, kỹ năng và mục tiêu thử thách. Bắt đầu sau khi nền sức mạnh được khóa; tái dùng công thức chung.
+4. **Chưa xây:** bãi luyện cấp và phó bản đơn/tổ đội — độ khó, điều kiện vào/thắng/thua, cơ chế hoàn thành cho từng thành viên, phần thưởng cá nhân, chống nhận trùng.
+5. **Chưa khóa:** kinh tế và vật phẩm — EXP/giờ, tài nguyên, chi phí, nguồn thẻ, bảng drop 8 màu theo cấp/độ hiếm, phần thưởng, chống lạm phát. Dùng lõi progression và ledger đã có; không dựng lại.
+6. **Chưa xây:** nhiệm vụ/thành tựu; đấu trường/xếp hạng và luật hòa; thử nghiệm gameplay thực, runtime/server, lưu tiến trình và kiểm tra quyền.
+7. **Triển khai sau:** bản đồ, đồ họa/hoạt ảnh, UI hoàn chỉnh. Không mở rộng lúc nền sức mạnh còn chưa ổn định.
+
+Trạng thái lúc ghi: run 51698197451 in_progress; production_approved=false. Chưa có gameplay hoàn chỉnh. Không sửa engine, hệ số, dữ liệu audit hay workflow trong lần cập nhật sổ tiến độ này.
