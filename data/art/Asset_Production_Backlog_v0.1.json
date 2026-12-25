@@ -1,0 +1,3993 @@
+{
+  "schema_version": "0.1",
+  "project": "Game-2D-Side-Scrolling",
+  "status": "draft_art_approval_required",
+  "production_approved": false,
+  "notes": [
+    "Logical work items, not unique bitmap count; VFX configurations reuse sources; asset production not started.",
+    "Main branch and enemy IDs, card names and gear variants use current project catalogs. Skill names reference combat data; card values not approved.",
+    "Training 150 levels reuse scene templates; dungeon 16 IDs unique same solo/party. No extra 8 recolored sprites per grade.",
+    "Foot anchor, dimensions and source files recorded when artwork exists; no fabricated paths."
+  ],
+  "source_files": [
+    "data/combat/Chibi_Basic_Attacks_v0.2.json",
+    "data/combat/Chibi_Active_Attacks_v0.1.json",
+    "data/combat/Chibi_Support_Skills_v0.1.json",
+    "research/power_integration/catalog.json",
+    "research/pve_catalog/monster_catalog_v0.1.json",
+    "research/pve_content/content_v0.1.json"
+  ],
+  "counts": {
+    "main_character": 16,
+    "card_character": 10,
+    "enemy": 30,
+    "skill_icon": 60,
+    "tier_vfx_config": 120,
+    "dungeon_scene": 16,
+    "equipment_icon": 18,
+    "quality_frame": 8,
+    "scene_template": 2,
+    "combat_hud": 18,
+    "ui_component": 21,
+    "item_icon": 5
+  },
+  "training_levels": 150,
+  "entries": [
+    {
+      "asset_id": "main_tl_con_male",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "tl_con",
+      "display_name": "Thiếu Lâm Côn",
+      "gender": "male",
+      "element": "Kim",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "melee",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "main_tl_quyen_male",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "tl_quyen",
+      "display_name": "Thiếu Lâm Quyền",
+      "gender": "male",
+      "element": "Kim",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "melee",
+      "active_range": "melee"
+    },
+    {
+      "asset_id": "main_cb_bong_male",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "cb_bong",
+      "display_name": "Cái Bang Bổng",
+      "gender": "male",
+      "element": "Hỏa",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "melee",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "main_cb_bong_female",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "cb_bong",
+      "display_name": "Cái Bang Bổng",
+      "gender": "female",
+      "element": "Hỏa",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "melee",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "main_cb_chuong_male",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "cb_chuong",
+      "display_name": "Cái Bang Chưởng",
+      "gender": "male",
+      "element": "Hỏa",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "ranged",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "main_cb_chuong_female",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "cb_chuong",
+      "display_name": "Cái Bang Chưởng",
+      "gender": "female",
+      "element": "Hỏa",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "ranged",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "main_vd_kiem_male",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "vd_kiem",
+      "display_name": "Võ Đang Kiếm",
+      "gender": "male",
+      "element": "Thổ",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "melee",
+      "active_range": "melee"
+    },
+    {
+      "asset_id": "main_vd_kiem_female",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "vd_kiem",
+      "display_name": "Võ Đang Kiếm",
+      "gender": "female",
+      "element": "Thổ",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "melee",
+      "active_range": "melee"
+    },
+    {
+      "asset_id": "main_vd_khi_male",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "vd_khi",
+      "display_name": "Võ Đang Khí",
+      "gender": "male",
+      "element": "Thổ",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "ranged",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "main_vd_khi_female",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "vd_khi",
+      "display_name": "Võ Đang Khí",
+      "gender": "female",
+      "element": "Thổ",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "ranged",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "main_nm_kiem_female",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "nm_kiem",
+      "display_name": "Nga Mi Kiếm",
+      "gender": "female",
+      "element": "Thủy",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "ranged",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "main_nm_chuong_female",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "nm_chuong",
+      "display_name": "Nga Mi Chưởng",
+      "gender": "female",
+      "element": "Thủy",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "ranged",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "main_nd_dao_male",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "nd_dao",
+      "display_name": "Ngũ Độc Đao",
+      "gender": "male",
+      "element": "Mộc",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "melee",
+      "active_range": "melee"
+    },
+    {
+      "asset_id": "main_nd_dao_female",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "nd_dao",
+      "display_name": "Ngũ Độc Đao",
+      "gender": "female",
+      "element": "Mộc",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "melee",
+      "active_range": "melee"
+    },
+    {
+      "asset_id": "main_nd_chuong_male",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "nd_chuong",
+      "display_name": "Ngũ Độc Chưởng",
+      "gender": "male",
+      "element": "Mộc",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "ranged",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "main_nd_chuong_female",
+      "category": "main_character",
+      "status": "planned",
+      "branch": "nd_chuong",
+      "display_name": "Ngũ Độc Chưởng",
+      "gender": "female",
+      "element": "Mộc",
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ],
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "weapon_anchor",
+        "foot_anchor"
+      ],
+      "basic_range": "ranged",
+      "active_range": "ranged"
+    },
+    {
+      "asset_id": "hk_tl_con",
+      "category": "card_character",
+      "status": "planned",
+      "display_name": "Tuệ Thạch",
+      "branch": "tl_con",
+      "source_grade": 3,
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ]
+    },
+    {
+      "asset_id": "hk_tl_quyen",
+      "category": "card_character",
+      "status": "planned",
+      "display_name": "Viên Nghiêm",
+      "branch": "tl_quyen",
+      "source_grade": 0,
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ]
+    },
+    {
+      "asset_id": "hk_cb_bong",
+      "category": "card_character",
+      "status": "planned",
+      "display_name": "Lục Phong",
+      "branch": "cb_bong",
+      "source_grade": 2,
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ]
+    },
+    {
+      "asset_id": "hk_cb_chuong",
+      "category": "card_character",
+      "status": "planned",
+      "display_name": "Hàn Viêm",
+      "branch": "cb_chuong",
+      "source_grade": 5,
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ]
+    },
+    {
+      "asset_id": "hk_vd_kiem",
+      "category": "card_character",
+      "status": "planned",
+      "display_name": "Tạ Vân Tiêu",
+      "branch": "vd_kiem",
+      "source_grade": 6,
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ]
+    },
+    {
+      "asset_id": "hk_vd_khi",
+      "category": "card_character",
+      "status": "planned",
+      "display_name": "Lăng Huyền",
+      "branch": "vd_khi",
+      "source_grade": 1,
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ]
+    },
+    {
+      "asset_id": "hk_nm_kiem",
+      "category": "card_character",
+      "status": "planned",
+      "display_name": "Tô Nguyệt Hoa",
+      "branch": "nm_kiem",
+      "source_grade": 4,
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ]
+    },
+    {
+      "asset_id": "hk_nm_chuong",
+      "category": "card_character",
+      "status": "planned",
+      "display_name": "Liễu Thanh Tâm",
+      "branch": "nm_chuong",
+      "source_grade": 3,
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ]
+    },
+    {
+      "asset_id": "hk_nd_dao",
+      "category": "card_character",
+      "status": "planned",
+      "display_name": "Mạc Tử Xà",
+      "branch": "nd_dao",
+      "source_grade": 0,
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ]
+    },
+    {
+      "asset_id": "hk_nd_chuong",
+      "category": "card_character",
+      "status": "planned",
+      "display_name": "Lam U Ly",
+      "branch": "nd_chuong",
+      "source_grade": 7,
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "active",
+        "support",
+        "hit",
+        "evade",
+        "defeat",
+        "victory"
+      ]
+    },
+    {
+      "asset_id": "pve_01_vanguard",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Sơn Lâm Tiểu Hổ",
+      "rank": "normal",
+      "element": "wood",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_01_skirmisher",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Hắc Phong Tiểu Tặc",
+      "rank": "normal",
+      "element": "fire",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_01_ranged",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Thanh Trúc Yêu Hồ",
+      "rank": "normal",
+      "element": "water",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_01_elite",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Thiết Tí Sơn Tặc",
+      "rank": "elite",
+      "element": "metal",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_01_boss",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Trấn Cốc Hùng Vương",
+      "rank": "boss",
+      "element": "earth",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_02_vanguard",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Hoàng Sa Thạch Vệ",
+      "rank": "normal",
+      "element": "earth",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_02_skirmisher",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Hỏa Vũ Đao Khách",
+      "rank": "normal",
+      "element": "fire",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_02_ranged",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Bích Xà Ẩn Sĩ",
+      "rank": "normal",
+      "element": "wood",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_02_elite",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Hàn Uyên Thủy Sứ",
+      "rank": "elite",
+      "element": "water",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_02_boss",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Kim Sa Đao Vương",
+      "rank": "boss",
+      "element": "metal",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_03_vanguard",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Hàn Nham Lang Vệ",
+      "rank": "normal",
+      "element": "water",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_03_skirmisher",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Xích Diệm Du Hiệp",
+      "rank": "normal",
+      "element": "fire",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_03_ranged",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Thiên Mộc Linh Sứ",
+      "rank": "normal",
+      "element": "wood",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_03_elite",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Kim Giáp Hộ Vệ",
+      "rank": "elite",
+      "element": "metal",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_03_boss",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Huyền Nham Thạch Quân",
+      "rank": "boss",
+      "element": "earth",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_04_vanguard",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Tử Kim Hổ Vệ",
+      "rank": "normal",
+      "element": "metal",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_04_skirmisher",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "U Cốc Độc Khách",
+      "rank": "normal",
+      "element": "wood",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_04_ranged",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Bạch Lãng Linh Sứ",
+      "rank": "normal",
+      "element": "water",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_04_elite",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Liệt Dương Hỏa Sứ",
+      "rank": "elite",
+      "element": "fire",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_04_boss",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Huyền Thổ Ma Tướng",
+      "rank": "boss",
+      "element": "earth",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_05_vanguard",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Thiết Vân Kiếm Vệ",
+      "rank": "normal",
+      "element": "metal",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_05_skirmisher",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Huyền Sa Kỵ Vệ",
+      "rank": "normal",
+      "element": "earth",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_05_ranged",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Hàn Quang Huyền Sứ",
+      "rank": "normal",
+      "element": "water",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_05_elite",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Cửu Diệp Độc Sứ",
+      "rank": "elite",
+      "element": "wood",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_05_boss",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Thiên Hỏa Ma Quân",
+      "rank": "boss",
+      "element": "fire",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_06_vanguard",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Kim Quang Thiên Vệ",
+      "rank": "normal",
+      "element": "metal",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_06_skirmisher",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Xích Phong Hỏa Vệ",
+      "rank": "normal",
+      "element": "fire",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_06_ranged",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Bích Lạc Thủy Sứ",
+      "rank": "normal",
+      "element": "water",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_06_elite",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "Huyền Nham Hộ Pháp",
+      "rank": "elite",
+      "element": "earth",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "pve_06_boss",
+      "category": "enemy",
+      "status": "planned",
+      "display_name": "U Mộc Linh Tôn",
+      "rank": "boss",
+      "element": "wood",
+      "deliverables": [
+        "character_sheet",
+        "portrait",
+        "sprite_atlas",
+        "foot_anchor",
+        "telegraph"
+      ],
+      "animation_states": [
+        "idle",
+        "move",
+        "basic",
+        "skill",
+        "hit",
+        "defeat"
+      ]
+    },
+    {
+      "asset_id": "icon_main_tl_con_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "kind": "basic",
+      "display_name": "Vi Đà Côn"
+    },
+    {
+      "asset_id": "icon_main_tl_con_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "kind": "active",
+      "display_name": "Phạn Âm Phục Ma Côn"
+    },
+    {
+      "asset_id": "icon_main_tl_con_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "kind": "support",
+      "display_name": "Phật Quang Phổ Chiếu"
+    },
+    {
+      "asset_id": "icon_main_tl_quyen_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "kind": "basic",
+      "display_name": "Phục Hổ Quyền"
+    },
+    {
+      "asset_id": "icon_main_tl_quyen_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "kind": "active",
+      "display_name": "Kim Cang Phá Sơn Quyền"
+    },
+    {
+      "asset_id": "icon_main_tl_quyen_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "kind": "support",
+      "display_name": "Kim Cang Bất Hoại"
+    },
+    {
+      "asset_id": "icon_main_cb_bong_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "kind": "basic",
+      "display_name": "Du Long Bổng"
+    },
+    {
+      "asset_id": "icon_main_cb_bong_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "kind": "active",
+      "display_name": "Phong Quyển Tàn Vân Bổng"
+    },
+    {
+      "asset_id": "icon_main_cb_bong_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "kind": "support",
+      "display_name": "Hạo Nhiên Chính Khí"
+    },
+    {
+      "asset_id": "icon_main_cb_chuong_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "kind": "basic",
+      "display_name": "Hỏa Long Chưởng"
+    },
+    {
+      "asset_id": "icon_main_cb_chuong_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "kind": "active",
+      "display_name": "Giáng Long Thập Bát Chưởng"
+    },
+    {
+      "asset_id": "icon_main_cb_chuong_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "kind": "support",
+      "display_name": "Cửu Dương Thần Công"
+    },
+    {
+      "asset_id": "icon_main_vd_kiem_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "kind": "basic",
+      "display_name": "Tùng Phong Kiếm"
+    },
+    {
+      "asset_id": "icon_main_vd_kiem_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "kind": "active",
+      "display_name": "Thiên Địa Quy Nguyên Kiếm"
+    },
+    {
+      "asset_id": "icon_main_vd_kiem_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "kind": "support",
+      "display_name": "Vân Hành Vô Tích"
+    },
+    {
+      "asset_id": "icon_main_vd_khi_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "kind": "basic",
+      "display_name": "Vân Thủy Miên Chưởng"
+    },
+    {
+      "asset_id": "icon_main_vd_khi_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "kind": "active",
+      "display_name": "Âm Dương Chấn Càn Khôn"
+    },
+    {
+      "asset_id": "icon_main_vd_khi_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "kind": "support",
+      "display_name": "Trung Hòa Vạn Tượng"
+    },
+    {
+      "asset_id": "icon_main_nm_kiem_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "kind": "basic",
+      "display_name": "Lạc Hoa Phi Kiếm"
+    },
+    {
+      "asset_id": "icon_main_nm_kiem_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "kind": "active",
+      "display_name": "Nguyệt Chiếu Thanh Liên Kiếm"
+    },
+    {
+      "asset_id": "icon_main_nm_kiem_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "kind": "support",
+      "display_name": "Tịnh Tâm Vô Cấu"
+    },
+    {
+      "asset_id": "icon_main_nm_chuong_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "kind": "basic",
+      "display_name": "Lưu Ly Phi Chưởng"
+    },
+    {
+      "asset_id": "icon_main_nm_chuong_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "kind": "active",
+      "display_name": "Phật Quang Liên Hoa Chưởng"
+    },
+    {
+      "asset_id": "icon_main_nm_chuong_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "kind": "support",
+      "display_name": "Cam Lộ Hồi Xuân"
+    },
+    {
+      "asset_id": "icon_main_nd_dao_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "kind": "basic",
+      "display_name": "Huyết Xà Đao"
+    },
+    {
+      "asset_id": "icon_main_nd_dao_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "kind": "active",
+      "display_name": "Tàn Nguyệt Đoạn Hồn Đao"
+    },
+    {
+      "asset_id": "icon_main_nd_dao_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "kind": "support",
+      "display_name": "Bách Độc Hộ Thể"
+    },
+    {
+      "asset_id": "icon_main_nd_chuong_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "kind": "basic",
+      "display_name": "Hắc Phong Độc Chưởng"
+    },
+    {
+      "asset_id": "icon_main_nd_chuong_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "kind": "active",
+      "display_name": "U Minh Phệ Hồn Chưởng"
+    },
+    {
+      "asset_id": "icon_main_nd_chuong_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "kind": "support",
+      "display_name": "Vạn Độc Bất Xâm"
+    },
+    {
+      "asset_id": "icon_hk_tl_con_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_tl_con",
+      "kind": "basic",
+      "display_name": "Hàng Long Côn"
+    },
+    {
+      "asset_id": "icon_hk_tl_con_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_tl_con",
+      "kind": "active",
+      "display_name": "Kim Chung Trấn Nhạc"
+    },
+    {
+      "asset_id": "icon_hk_tl_con_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_tl_con",
+      "kind": "support",
+      "display_name": "Thiền Quang Hộ Trận"
+    },
+    {
+      "asset_id": "icon_hk_tl_quyen_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_tl_quyen",
+      "kind": "basic",
+      "display_name": "Bàn Thạch Quyền"
+    },
+    {
+      "asset_id": "icon_hk_tl_quyen_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_tl_quyen",
+      "kind": "active",
+      "display_name": "Thiên Sơn Chấn Địa"
+    },
+    {
+      "asset_id": "icon_hk_tl_quyen_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_tl_quyen",
+      "kind": "support",
+      "display_name": "Bất Động Thiền Tâm"
+    },
+    {
+      "asset_id": "icon_hk_cb_bong_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_cb_bong",
+      "kind": "basic",
+      "display_name": "Trúc Ảnh Bổng"
+    },
+    {
+      "asset_id": "icon_hk_cb_bong_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_cb_bong",
+      "kind": "active",
+      "display_name": "Phong Vân Loạn Ảnh"
+    },
+    {
+      "asset_id": "icon_hk_cb_bong_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_cb_bong",
+      "kind": "support",
+      "display_name": "Tiêu Dao Hành Khí"
+    },
+    {
+      "asset_id": "icon_hk_cb_chuong_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_cb_chuong",
+      "kind": "basic",
+      "display_name": "Liệt Diệm Chưởng"
+    },
+    {
+      "asset_id": "icon_hk_cb_chuong_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_cb_chuong",
+      "kind": "active",
+      "display_name": "Hỏa Vân Phá Không"
+    },
+    {
+      "asset_id": "icon_hk_cb_chuong_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_cb_chuong",
+      "kind": "support",
+      "display_name": "Đan Dương Tụ Khí"
+    },
+    {
+      "asset_id": "icon_hk_vd_kiem_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_vd_kiem",
+      "kind": "basic",
+      "display_name": "Thanh Vân Kiếm"
+    },
+    {
+      "asset_id": "icon_hk_vd_kiem_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_vd_kiem",
+      "kind": "active",
+      "display_name": "Lưu Vân Trảm Nguyệt"
+    },
+    {
+      "asset_id": "icon_hk_vd_kiem_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_vd_kiem",
+      "kind": "support",
+      "display_name": "Thái Hư Vô Ảnh"
+    },
+    {
+      "asset_id": "icon_hk_vd_khi_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_vd_khi",
+      "kind": "basic",
+      "display_name": "Huyền Khí Chỉ"
+    },
+    {
+      "asset_id": "icon_hk_vd_khi_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_vd_khi",
+      "kind": "active",
+      "display_name": "Lưỡng Nghi Tụ Vân"
+    },
+    {
+      "asset_id": "icon_hk_vd_khi_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_vd_khi",
+      "kind": "support",
+      "display_name": "Tĩnh Hải Quy Nguyên"
+    },
+    {
+      "asset_id": "icon_hk_nm_kiem_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nm_kiem",
+      "kind": "basic",
+      "display_name": "Nguyệt Hoa Kiếm"
+    },
+    {
+      "asset_id": "icon_hk_nm_kiem_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nm_kiem",
+      "kind": "active",
+      "display_name": "Ngân Hà Lạc Nguyệt"
+    },
+    {
+      "asset_id": "icon_hk_nm_kiem_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nm_kiem",
+      "kind": "support",
+      "display_name": "Tịnh Nguyệt Hộ Tâm"
+    },
+    {
+      "asset_id": "icon_hk_nm_chuong_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nm_chuong",
+      "kind": "basic",
+      "display_name": "Thanh Liên Chưởng"
+    },
+    {
+      "asset_id": "icon_hk_nm_chuong_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nm_chuong",
+      "kind": "active",
+      "display_name": "Bích Liên Phi Vũ"
+    },
+    {
+      "asset_id": "icon_hk_nm_chuong_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nm_chuong",
+      "kind": "support",
+      "display_name": "Từ Vân Tế Thế"
+    },
+    {
+      "asset_id": "icon_hk_nd_dao_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nd_dao",
+      "kind": "basic",
+      "display_name": "Tử Xà Đao"
+    },
+    {
+      "asset_id": "icon_hk_nd_dao_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nd_dao",
+      "kind": "active",
+      "display_name": "U Xà Đoạn Mạch"
+    },
+    {
+      "asset_id": "icon_hk_nd_dao_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nd_dao",
+      "kind": "support",
+      "display_name": "Bách Độc Hộ Thân"
+    },
+    {
+      "asset_id": "icon_hk_nd_chuong_basic",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nd_chuong",
+      "kind": "basic",
+      "display_name": "U Lam Chưởng"
+    },
+    {
+      "asset_id": "icon_hk_nd_chuong_active",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nd_chuong",
+      "kind": "active",
+      "display_name": "Vạn Cổ U Lan"
+    },
+    {
+      "asset_id": "icon_hk_nd_chuong_support",
+      "category": "skill_icon",
+      "status": "planned",
+      "entity_id": "hk_nd_chuong",
+      "kind": "support",
+      "display_name": "U Minh Lưu Độc"
+    },
+    {
+      "asset_id": "vfx_main_tl_con_active_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_active_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_active_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_active_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_active_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_active_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_support_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_support_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_support_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_support_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_support_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_con_support_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_con",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_active_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_active_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_active_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_active_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_active_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_active_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_support_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_support_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_support_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_support_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_support_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_tl_quyen_support_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "tl_quyen",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_active_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_active_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_active_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_active_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_active_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_active_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_support_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_support_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_support_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_support_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_support_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_bong_support_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_bong",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_active_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_active_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_active_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_active_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_active_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_active_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_support_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_support_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_support_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_support_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_support_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_cb_chuong_support_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "cb_chuong",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_active_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_active_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_active_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_active_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_active_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_active_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_support_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_support_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_support_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_support_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_support_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_kiem_support_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_kiem",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_active_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_active_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_active_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_active_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_active_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_active_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_support_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_support_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_support_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_support_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_support_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_vd_khi_support_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "vd_khi",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_active_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_active_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_active_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_active_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_active_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_active_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_support_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_support_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_support_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_support_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_support_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_kiem_support_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_kiem",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_active_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_active_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_active_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_active_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_active_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_active_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_support_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_support_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_support_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_support_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_support_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nm_chuong_support_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nm_chuong",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_active_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_active_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_active_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_active_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_active_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_active_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_support_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_support_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_support_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_support_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_support_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_dao_support_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_dao",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_active_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_active_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_active_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_active_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_active_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_active_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "active",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_support_t1",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 1,
+      "min_level": 1,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_support_t2",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 2,
+      "min_level": 30,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_support_t3",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 3,
+      "min_level": 60,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_support_t4",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 4,
+      "min_level": 90,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_support_t5",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 5,
+      "min_level": 120,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "vfx_main_nd_chuong_support_t6",
+      "category": "tier_vfx_config",
+      "status": "planned",
+      "entity_id": "nd_chuong",
+      "tier": 6,
+      "min_level": 150,
+      "ability": "support",
+      "source": "combat data event mapping",
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_005",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_005",
+      "display_name": "Thanh Trúc Tiểu Kính",
+      "level": 5,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_015",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_015",
+      "display_name": "Hắc Phong Sơn Trại",
+      "level": 15,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_025",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_025",
+      "display_name": "Trấn Cốc Mật Đạo",
+      "level": 25,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_035",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_035",
+      "display_name": "Hoàng Sa Cổ Lộ",
+      "level": 35,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_045",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_045",
+      "display_name": "Hàn Uyên Thủy Động",
+      "level": 45,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_055",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_055",
+      "display_name": "Kim Sa Đao Vực",
+      "level": 55,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_065",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_065",
+      "display_name": "Hàn Nham U Cốc",
+      "level": 65,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_075",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_075",
+      "display_name": "Thiên Mộc Linh Đài",
+      "level": 75,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_085",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_085",
+      "display_name": "Huyền Nham Thạch Điện",
+      "level": 85,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_095",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_095",
+      "display_name": "Tử Kim Cổ Quan",
+      "level": 95,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_105",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_105",
+      "display_name": "U Cốc Độc Trận",
+      "level": 105,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_115",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_115",
+      "display_name": "Huyền Thổ Địa Cung",
+      "level": 115,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_125",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_125",
+      "display_name": "Thiết Vân Kiếm Các",
+      "level": 125,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_135",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_135",
+      "display_name": "Cửu Diệp U Lâm",
+      "level": 135,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_145",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_145",
+      "display_name": "Thiên Hỏa Huyền Điện",
+      "level": 145,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "scene_dungeon_150",
+      "category": "dungeon_scene",
+      "status": "planned",
+      "entity_id": "dungeon_150",
+      "display_name": "U Mộc Thiên Cảnh",
+      "level": 150,
+      "deliverables": [
+        "background",
+        "midground",
+        "road",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ],
+      "reuse_allowed": true
+    },
+    {
+      "asset_id": "gear_weapon_standard",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "weapon",
+      "variant": "standard",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_weapon_cong_kich",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "weapon",
+      "variant": "cong_kich",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_weapon_chinh_xac",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "weapon",
+      "variant": "chinh_xac",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_armor_standard",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "armor",
+      "variant": "standard",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_armor_ngoai_phong",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "armor",
+      "variant": "ngoai_phong",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_armor_noi_phong",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "armor",
+      "variant": "noi_phong",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_head_standard",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "head",
+      "variant": "standard",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_head_sinh_khi",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "head",
+      "variant": "sinh_khi",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_head_tinh_thu",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "head",
+      "variant": "tinh_thu",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_boots_standard",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "boots",
+      "variant": "standard",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_boots_than_phap",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "boots",
+      "variant": "than_phap",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_boots_chinh_xac",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "boots",
+      "variant": "chinh_xac",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_belt_standard",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "belt",
+      "variant": "standard",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_belt_ngoai_phong",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "belt",
+      "variant": "ngoai_phong",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_belt_noi_phong",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "belt",
+      "variant": "noi_phong",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_accessory_standard",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "accessory",
+      "variant": "standard",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_accessory_cong_kich",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "accessory",
+      "variant": "cong_kich",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "gear_accessory_sinh_ton",
+      "category": "equipment_icon",
+      "status": "planned",
+      "slot": "accessory",
+      "variant": "sinh_ton",
+      "reuse_grade_frame": true
+    },
+    {
+      "asset_id": "frame_white",
+      "category": "quality_frame",
+      "status": "planned",
+      "quality": "white",
+      "uses": [
+        "card",
+        "gear",
+        "loot"
+      ]
+    },
+    {
+      "asset_id": "frame_green",
+      "category": "quality_frame",
+      "status": "planned",
+      "quality": "green",
+      "uses": [
+        "card",
+        "gear",
+        "loot"
+      ]
+    },
+    {
+      "asset_id": "frame_blue",
+      "category": "quality_frame",
+      "status": "planned",
+      "quality": "blue",
+      "uses": [
+        "card",
+        "gear",
+        "loot"
+      ]
+    },
+    {
+      "asset_id": "frame_purple",
+      "category": "quality_frame",
+      "status": "planned",
+      "quality": "purple",
+      "uses": [
+        "card",
+        "gear",
+        "loot"
+      ]
+    },
+    {
+      "asset_id": "frame_yellow",
+      "category": "quality_frame",
+      "status": "planned",
+      "quality": "yellow",
+      "uses": [
+        "card",
+        "gear",
+        "loot"
+      ]
+    },
+    {
+      "asset_id": "frame_orange",
+      "category": "quality_frame",
+      "status": "planned",
+      "quality": "orange",
+      "uses": [
+        "card",
+        "gear",
+        "loot"
+      ]
+    },
+    {
+      "asset_id": "frame_red",
+      "category": "quality_frame",
+      "status": "planned",
+      "quality": "red",
+      "uses": [
+        "card",
+        "gear",
+        "loot"
+      ]
+    },
+    {
+      "asset_id": "frame_black",
+      "category": "quality_frame",
+      "status": "planned",
+      "quality": "black",
+      "uses": [
+        "card",
+        "gear",
+        "loot"
+      ]
+    },
+    {
+      "asset_id": "scene_town_first",
+      "category": "scene_template",
+      "status": "planned",
+      "deliverables": [
+        "far",
+        "mid",
+        "road",
+        "props",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ]
+    },
+    {
+      "asset_id": "scene_combat_first",
+      "category": "scene_template",
+      "status": "planned",
+      "deliverables": [
+        "far",
+        "mid",
+        "road",
+        "props",
+        "foreground",
+        "collision_metadata",
+        "preview"
+      ]
+    },
+    {
+      "asset_id": "hud_damage",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_crit",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_miss",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_immune",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_block",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_shield",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_heal",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_poison",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_reflect",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_stun",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_buff",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_debuff",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_slow",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_resist",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_cooldown",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_passive",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_ready",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "hud_dead",
+      "category": "combat_hud",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_panel",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_button",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_tab",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_tooltip",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_dialog",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_checkbox",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_slider",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_progress_hp",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_progress_exp",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_portrait",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_main_lock",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_owner_tag",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_inventory_slot",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_pagination",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_notification",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_loading",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_empty",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_error",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_focus",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_quest_marker",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ui_map_marker",
+      "category": "ui_component",
+      "status": "planned"
+    },
+    {
+      "asset_id": "item_tu_vi",
+      "category": "item_icon",
+      "status": "planned"
+    },
+    {
+      "asset_id": "item_dot_pha_dan",
+      "category": "item_icon",
+      "status": "planned"
+    },
+    {
+      "asset_id": "item_an_pham",
+      "category": "item_icon",
+      "status": "planned"
+    },
+    {
+      "asset_id": "item_dungeon_ticket",
+      "category": "item_icon",
+      "status": "planned"
+    },
+    {
+      "asset_id": "item_xp_reward",
+      "category": "item_icon",
+      "status": "planned"
+    }
+  ]
+}
