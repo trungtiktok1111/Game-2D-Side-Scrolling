@@ -21,7 +21,7 @@ Dự án độc lập Game-2D-Side-Scrolling. Đây là chỉ mục tiến độ
 | Kiểm nghiệm tự động | Workflow đã thiết lập; dùng lại, không tạo thêm workflow trùng chức năng | .github/workflows |
 
 ## B. Chưa hoàn thành — chỉ xử lý phần thiếu, theo thứ tự
-1. **Đang chạy:** đọc kết luận [Power calibration independent gate](https://github.com/trungtiktok1111/Game-2D-Side-Scrolling/actions/runs/51698197451). Đã có ứng viên xử lý bộc phát, thông số thẻ và đồ. Không tự chạy lại. Khi kết thúc, lưu báo cáo gate; xử lý đúng lỗi còn lại nếu có. Thành công của job không phải chứng nhận game cân bằng. Không xem tỷ lệ thắng do chênh trang bị/màu là lỗi tự thân.
+1. **Đã có kết quả:** [Báo cáo Power calibration](Power_Calibration_Run_51698197451.md). Bộc phát đạt ngưỡng mọi mốc; 3 cổng chưa đạt: Nga Mi Kiếm lệch đấu đơn, team loss và team flags. Chỉ xử lý ba điểm này, không kiểm nghiệm lại phần đạt nếu không có phụ thuộc bị ảnh hưởng. Không coi chênh phẩm chất/gear là lỗi tự thân.
 2. **Chưa khóa:** chốt bảng ngân sách thẻ và đồ theo giá trị tiến triển, độ hiếm và nguyên tắc mới. Tận dụng catalog/model đã có. Làm rõ quy tắc làm tròn (ngân sách nguyên hiện có có thể tạo hai bậc liền nhau bằng điểm, hoặc món trắng cấp thấp 0 điểm), không tự hạ chỉ số người chơi. Đã bổ sung [công thức LC hiển thị và test tham chiếu](../../research/display_power/README.md) cho 7 thuộc tính/đội 1–5; 7/7 nhóm test đạt. Còn chốt đơn vị hiển thị, phạm vi hiệu ứng kỹ năng và thuộc tính mở rộng. Lực chiến không dùng để tính damage hay cưỡng ép kết quả. Các thuộc tính nâng cao đã đặc tả nhưng chưa có hỗ trợ runtime đầy đủ không được tuyên bố xong.
 3. **Chưa xây:** quái thường, tinh anh, Boss — hệ thống dữ liệu, chỉ số cấp 1–150, hành vi, loại công/kháng, kỹ năng và mục tiêu thử thách. Bắt đầu sau khi nền sức mạnh được khóa; tái dùng công thức chung.
 4. **Chưa xây:** bãi luyện cấp và phó bản đơn/tổ đội — độ khó, điều kiện vào/thắng/thua, cơ chế hoàn thành cho từng thành viên, phần thưởng cá nhân, chống nhận trùng.
@@ -29,4 +29,4 @@ Dự án độc lập Game-2D-Side-Scrolling. Đây là chỉ mục tiến độ
 6. **Chưa xây:** nhiệm vụ/thành tựu; đấu trường/xếp hạng và luật hòa; thử nghiệm gameplay thực, runtime/server, lưu tiến trình và kiểm tra quyền.
 7. **Triển khai sau:** bản đồ, đồ họa/hoạt ảnh, UI hoàn chỉnh. Không mở rộng lúc nền sức mạnh còn chưa ổn định.
 
-Trạng thái lúc ghi: run 51698197451 in_progress; production_approved=false. Chưa có gameplay hoàn chỉnh. Không sửa engine, hệ số, dữ liệu audit hay workflow trong lần cập nhật sổ tiến độ này.
+Trạng thái lúc ghi: run 51698197451 completed/success, component_pass=false, production_approved=false. Chưa có gameplay hoàn chỉnh. Không sửa engine, hệ số, dữ liệu audit hay workflow trong lần cập nhật sổ tiến độ này.
