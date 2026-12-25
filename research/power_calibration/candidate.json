@@ -1,0 +1,45 @@
+{
+  "status": "research_candidate_not_approved",
+  "production_approved": false,
+  "grade_base": [
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95
+  ],
+  "grade_growth100": [
+    550,
+    610,
+    670,
+    730,
+    790,
+    850,
+    910,
+    970
+  ],
+  "gear_base_total_budget_pct": 12,
+  "active_coefficient_high_tiers": {
+    "branches": [
+      "cb_chuong",
+      "nm_kiem"
+    ],
+    "factor": 0.8,
+    "min_nominal_tier_growth": 1.02,
+    "min_level": 90
+  },
+  "optional_preset": {
+    "branches": [
+      "cb_chuong",
+      "nm_kiem",
+      "nd_chuong"
+    ],
+    "shift_attack_to_vitality_pp": 2
+  },
+  "formation": "mild independently verified",
+  "main_budget_unchanged": true,
+  "core_formulas_unchanged": true
+}

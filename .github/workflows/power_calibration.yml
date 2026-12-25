@@ -1,0 +1,22 @@
+name: Power calibration independent gate
+on:
+  push:
+    paths: ['research/power_calibration/**', '.github/workflows/power_calibration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: research/power_calibration
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -u gate.py --workers 4
