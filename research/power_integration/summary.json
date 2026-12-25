@@ -1,0 +1,264 @@
+{
+  "production_approved": false,
+  "integration": {
+    "production_approved": false,
+    "status": "screening_only",
+    "seed_count": 3,
+    "nominal": 1080,
+    "mirror": 1080,
+    "mirror_errors": 0,
+    "summary": {
+      "red_vs_gold": {
+        "n": 180,
+        "mirror_errors": 0,
+        "score": 180.0,
+        "burst": 39,
+        "draw": 0,
+        "ms": 2272833,
+        "score_pct": 100.0,
+        "burst_pct": 21.667,
+        "mean_seconds": 12.627
+      },
+      "black_vs_red": {
+        "n": 180,
+        "mirror_errors": 0,
+        "score": 180.0,
+        "burst": 24,
+        "draw": 0,
+        "ms": 2943141,
+        "score_pct": 100.0,
+        "burst_pct": 13.333,
+        "mean_seconds": 16.351
+      },
+      "main_vs_black": {
+        "n": 180,
+        "mirror_errors": 0,
+        "score": 97.5,
+        "burst": 30,
+        "draw": 3,
+        "ms": 2446130,
+        "score_pct": 54.167,
+        "burst_pct": 16.667,
+        "mean_seconds": 13.59
+      },
+      "gear_vs_no_gear": {
+        "n": 180,
+        "mirror_errors": 0,
+        "score": 180.0,
+        "burst": 27,
+        "draw": 0,
+        "ms": 1903929,
+        "score_pct": 100.0,
+        "burst_pct": 15.0,
+        "mean_seconds": 10.577
+      },
+      "team_gold_control": {
+        "n": 180,
+        "mirror_errors": 0,
+        "score": 99.5,
+        "burst": 0,
+        "draw": 97,
+        "ms": 5549140,
+        "score_pct": 55.278,
+        "burst_pct": 0.0,
+        "mean_seconds": 30.829
+      },
+      "team_single_red_upgrade": {
+        "n": 180,
+        "mirror_errors": 0,
+        "score": 173.0,
+        "burst": 0,
+        "draw": 2,
+        "ms": 3984325,
+        "score_pct": 96.111,
+        "burst_pct": 0.0,
+        "mean_seconds": 22.135
+      }
+    },
+    "team_paired_change": {
+      "n": 180,
+      "improved": 122,
+      "worsened": 1,
+      "unchanged": 57,
+      "score_delta": 73.5
+    }
+  },
+  "cross": {
+    "production_approved": false,
+    "nominal": 1080,
+    "mirror": 1080,
+    "win": 1077,
+    "draw": 0,
+    "loss": 3,
+    "short": 102,
+    "mirror_errors": 0
+  },
+  "grade_screen": {
+    "production_approved": false,
+    "variants": {
+      "0": {
+        "total": {
+          "n": 270,
+          "wins": 135,
+          "draws": 0,
+          "short": 8,
+          "mirror_errors": 0
+        },
+        "levels": {
+          "1": {
+            "n": 90,
+            "wins": 45,
+            "draws": 0,
+            "short": 0,
+            "mirror_errors": 0
+          },
+          "60": {
+            "n": 90,
+            "wins": 45,
+            "draws": 0,
+            "short": 0,
+            "mirror_errors": 0
+          },
+          "150": {
+            "n": 90,
+            "wins": 45,
+            "draws": 0,
+            "short": 8,
+            "mirror_errors": 0
+          }
+        }
+      },
+      "10": {
+        "total": {
+          "n": 270,
+          "wins": 222,
+          "draws": 0,
+          "short": 11,
+          "mirror_errors": 0
+        },
+        "levels": {
+          "1": {
+            "n": 90,
+            "wins": 78,
+            "draws": 0,
+            "short": 0,
+            "mirror_errors": 0
+          },
+          "60": {
+            "n": 90,
+            "wins": 75,
+            "draws": 0,
+            "short": 0,
+            "mirror_errors": 0
+          },
+          "150": {
+            "n": 90,
+            "wins": 69,
+            "draws": 0,
+            "short": 11,
+            "mirror_errors": 0
+          }
+        }
+      },
+      "15": {
+        "total": {
+          "n": 270,
+          "wins": 238,
+          "draws": 0,
+          "short": 12,
+          "mirror_errors": 0
+        },
+        "levels": {
+          "1": {
+            "n": 90,
+            "wins": 82,
+            "draws": 0,
+            "short": 0,
+            "mirror_errors": 0
+          },
+          "60": {
+            "n": 90,
+            "wins": 83,
+            "draws": 0,
+            "short": 0,
+            "mirror_errors": 0
+          },
+          "150": {
+            "n": 90,
+            "wins": 73,
+            "draws": 0,
+            "short": 12,
+            "mirror_errors": 0
+          }
+        }
+      },
+      "20": {
+        "total": {
+          "n": 270,
+          "wins": 258,
+          "draws": 0,
+          "short": 16,
+          "mirror_errors": 0
+        },
+        "levels": {
+          "1": {
+            "n": 90,
+            "wins": 89,
+            "draws": 0,
+            "short": 0,
+            "mirror_errors": 0
+          },
+          "60": {
+            "n": 90,
+            "wins": 89,
+            "draws": 0,
+            "short": 2,
+            "mirror_errors": 0
+          },
+          "150": {
+            "n": 90,
+            "wins": 80,
+            "draws": 0,
+            "short": 14,
+            "mirror_errors": 0
+          }
+        }
+      },
+      "original": {
+        "total": {
+          "n": 270,
+          "wins": 269,
+          "draws": 0,
+          "short": 24,
+          "mirror_errors": 0
+        },
+        "levels": {
+          "1": {
+            "n": 90,
+            "wins": 90,
+            "draws": 0,
+            "short": 0,
+            "mirror_errors": 0
+          },
+          "60": {
+            "n": 90,
+            "wins": 90,
+            "draws": 0,
+            "short": 5,
+            "mirror_errors": 0
+          },
+          "150": {
+            "n": 90,
+            "wins": 89,
+            "draws": 0,
+            "short": 19,
+            "mirror_errors": 0
+          }
+        }
+      }
+    }
+  },
+  "total_nominal": 3510,
+  "total_mirror": 3510,
+  "mirror_errors": 0
+}

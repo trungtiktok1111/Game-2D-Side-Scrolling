@@ -1,0 +1,27 @@
+name: Power integration screening
+on:
+  push:
+    paths: ['research/power_integration/**', '.github/workflows/power_integration.yml']
+  pull_request:
+    paths: ['research/power_integration/**', '.github/workflows/power_integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/power_integration
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v
+      - run: python -u audit.py
+      - run: python -u cross_audit.py
+      - run: python -u grade_screen.py

@@ -1,0 +1,443 @@
+{
+  "status": "candidate_not_approved",
+  "attribute_order": [
+    "sinh_khi",
+    "ngoai_cong",
+    "noi_cong",
+    "ngoai_phong",
+    "noi_phong",
+    "than_phap",
+    "chinh_xac"
+  ],
+  "cards": [
+    {
+      "id": "hk_tl_con",
+      "name": "Tuệ Thạch",
+      "branch": "tl_con",
+      "grade": 3,
+      "role": "hộ trận",
+      "weights": [
+        38,
+        24,
+        0,
+        13,
+        12,
+        5,
+        8
+      ],
+      "basic": "Hàng Long Côn",
+      "active": "Kim Chung Trấn Nhạc",
+      "support": "Thiền Quang Hộ Trận",
+      "tempo_pct": 105,
+      "active_pct": 95,
+      "support_pct": 110
+    },
+    {
+      "id": "hk_tl_quyen",
+      "name": "Viên Nghiêm",
+      "branch": "tl_quyen",
+      "grade": 0,
+      "role": "chống chịu",
+      "weights": [
+        40,
+        0,
+        23,
+        13,
+        13,
+        5,
+        6
+      ],
+      "basic": "Bàn Thạch Quyền",
+      "active": "Thiên Sơn Chấn Địa",
+      "support": "Bất Động Thiền Tâm",
+      "tempo_pct": 108,
+      "active_pct": 92,
+      "support_pct": 108
+    },
+    {
+      "id": "hk_cb_bong",
+      "name": "Lục Phong",
+      "branch": "cb_bong",
+      "grade": 2,
+      "role": "liên kích",
+      "weights": [
+        27,
+        36,
+        0,
+        9,
+        9,
+        9,
+        10
+      ],
+      "basic": "Trúc Ảnh Bổng",
+      "active": "Phong Vân Loạn Ảnh",
+      "support": "Tiêu Dao Hành Khí",
+      "tempo_pct": 95,
+      "active_pct": 92,
+      "support_pct": 105
+    },
+    {
+      "id": "hk_cb_chuong",
+      "name": "Hàn Viêm",
+      "branch": "cb_chuong",
+      "grade": 5,
+      "role": "công kích xa",
+      "weights": [
+        25,
+        0,
+        40,
+        8,
+        8,
+        8,
+        11
+      ],
+      "basic": "Liệt Diệm Chưởng",
+      "active": "Hỏa Vân Phá Không",
+      "support": "Đan Dương Tụ Khí",
+      "tempo_pct": 102,
+      "active_pct": 105,
+      "support_pct": 95
+    },
+    {
+      "id": "hk_vd_kiem",
+      "name": "Tạ Vân Tiêu",
+      "branch": "vd_kiem",
+      "grade": 6,
+      "role": "né tránh cận chiến",
+      "weights": [
+        28,
+        30,
+        0,
+        9,
+        9,
+        15,
+        9
+      ],
+      "basic": "Thanh Vân Kiếm",
+      "active": "Lưu Vân Trảm Nguyệt",
+      "support": "Thái Hư Vô Ảnh",
+      "tempo_pct": 98,
+      "active_pct": 95,
+      "support_pct": 105
+    },
+    {
+      "id": "hk_vd_khi",
+      "name": "Lăng Huyền",
+      "branch": "vd_khi",
+      "grade": 1,
+      "role": "kháng công kích",
+      "weights": [
+        34,
+        0,
+        29,
+        11,
+        12,
+        5,
+        9
+      ],
+      "basic": "Huyền Khí Chỉ",
+      "active": "Lưỡng Nghi Tụ Vân",
+      "support": "Tĩnh Hải Quy Nguyên",
+      "tempo_pct": 105,
+      "active_pct": 95,
+      "support_pct": 105
+    },
+    {
+      "id": "hk_nm_kiem",
+      "name": "Tô Nguyệt Hoa",
+      "branch": "nm_kiem",
+      "grade": 4,
+      "role": "công kích xa",
+      "weights": [
+        26,
+        36,
+        0,
+        8,
+        8,
+        10,
+        12
+      ],
+      "basic": "Nguyệt Hoa Kiếm",
+      "active": "Ngân Hà Lạc Nguyệt",
+      "support": "Tịnh Nguyệt Hộ Tâm",
+      "tempo_pct": 98,
+      "active_pct": 103,
+      "support_pct": 95
+    },
+    {
+      "id": "hk_nm_chuong",
+      "name": "Liễu Thanh Tâm",
+      "branch": "nm_chuong",
+      "grade": 3,
+      "role": "trị liệu",
+      "weights": [
+        35,
+        0,
+        30,
+        9,
+        9,
+        7,
+        10
+      ],
+      "basic": "Thanh Liên Chưởng",
+      "active": "Bích Liên Phi Vũ",
+      "support": "Từ Vân Tế Thế",
+      "tempo_pct": 105,
+      "active_pct": 90,
+      "support_pct": 110
+    },
+    {
+      "id": "hk_nd_dao",
+      "name": "Mạc Tử Xà",
+      "branch": "nd_dao",
+      "grade": 0,
+      "role": "độc cận chiến",
+      "weights": [
+        34,
+        31,
+        0,
+        10,
+        9,
+        7,
+        9
+      ],
+      "basic": "Tử Xà Đao",
+      "active": "U Xà Đoạn Mạch",
+      "support": "Bách Độc Hộ Thân",
+      "tempo_pct": 100,
+      "active_pct": 92,
+      "support_pct": 108
+    },
+    {
+      "id": "hk_nd_chuong",
+      "name": "Lam U Ly",
+      "branch": "nd_chuong",
+      "grade": 7,
+      "role": "độc tầm xa",
+      "weights": [
+        26,
+        0,
+        37,
+        8,
+        8,
+        9,
+        12
+      ],
+      "basic": "U Lam Chưởng",
+      "active": "Vạn Cổ U Lan",
+      "support": "U Minh Lưu Độc",
+      "tempo_pct": 105,
+      "active_pct": 92,
+      "support_pct": 110
+    }
+  ],
+  "equipment": {
+    "grade_scale_pct": [
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+    ],
+    "base_total_budget_pct": 20,
+    "reinforcement_max": 10,
+    "reinforcement_step_pct": 2,
+    "slots": {
+      "weapon": {
+        "share": 28,
+        "weights": [
+          0,
+          75,
+          0,
+          0,
+          0,
+          0,
+          25
+        ],
+        "variants": {
+          "cong_kich": [
+            0,
+            90,
+            0,
+            0,
+            0,
+            0,
+            10
+          ],
+          "chinh_xac": [
+            0,
+            55,
+            0,
+            0,
+            0,
+            0,
+            45
+          ]
+        }
+      },
+      "armor": {
+        "share": 22,
+        "weights": [
+          50,
+          0,
+          0,
+          25,
+          25,
+          0,
+          0
+        ],
+        "variants": {
+          "ngoai_phong": [
+            35,
+            0,
+            0,
+            50,
+            15,
+            0,
+            0
+          ],
+          "noi_phong": [
+            35,
+            0,
+            0,
+            15,
+            50,
+            0,
+            0
+          ]
+        }
+      },
+      "head": {
+        "share": 15,
+        "weights": [
+          40,
+          0,
+          0,
+          30,
+          30,
+          0,
+          0
+        ],
+        "variants": {
+          "sinh_khi": [
+            65,
+            0,
+            0,
+            18,
+            17,
+            0,
+            0
+          ],
+          "tinh_thu": [
+            20,
+            0,
+            0,
+            40,
+            40,
+            0,
+            0
+          ]
+        }
+      },
+      "boots": {
+        "share": 15,
+        "weights": [
+          30,
+          0,
+          0,
+          0,
+          0,
+          55,
+          15
+        ],
+        "variants": {
+          "than_phap": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            70,
+            10
+          ],
+          "chinh_xac": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            25,
+            55
+          ]
+        }
+      },
+      "belt": {
+        "share": 10,
+        "weights": [
+          70,
+          0,
+          0,
+          15,
+          15,
+          0,
+          0
+        ],
+        "variants": {
+          "ngoai_phong": [
+            40,
+            0,
+            0,
+            45,
+            15,
+            0,
+            0
+          ],
+          "noi_phong": [
+            40,
+            0,
+            0,
+            15,
+            45,
+            0,
+            0
+          ]
+        }
+      },
+      "accessory": {
+        "share": 10,
+        "weights": [
+          30,
+          30,
+          0,
+          0,
+          0,
+          10,
+          30
+        ],
+        "variants": {
+          "cong_kich": [
+            15,
+            55,
+            0,
+            0,
+            0,
+            10,
+            20
+          ],
+          "sinh_ton": [
+            45,
+            0,
+            0,
+            15,
+            15,
+            15,
+            10
+          ]
+        }
+      }
+    }
+  }
+}
