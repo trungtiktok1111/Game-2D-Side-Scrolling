@@ -1,13 +1,14 @@
 {
   "schema_version": "0.1",
   "project": "Game-2D-Side-Scrolling",
-  "status": "draft_art_approval_required",
+  "status": "art_style_approved_asset_production_pending",
   "production_approved": false,
   "notes": [
     "Logical work items, not unique bitmap count; VFX configurations reuse sources; asset production not started.",
     "Main branch and enemy IDs, card names and gear variants use current project catalogs. Skill names reference combat data; card values not approved.",
     "Training 150 levels reuse scene templates; dungeon 16 IDs unique same solo/party. No extra 8 recolored sprites per grade.",
-    "Foot anchor, dimensions and source files recorded when artwork exists; no fabricated paths."
+    "Foot anchor, dimensions and source files recorded when artwork exists; no fabricated paths.",
+    "Style approved by owner; correct details during asset/runtime implementation. Scenes must be horizontal continuous multi-viewport maps with layers, chunks, world coordinates and camera bounds; 4–6 viewports proposed for first test only."
   ],
   "source_files": [
     "data/combat/Chibi_Basic_Attacks_v0.2.json",
@@ -3252,7 +3253,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_015",
@@ -3269,7 +3278,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_025",
@@ -3286,7 +3303,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_035",
@@ -3303,7 +3328,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_045",
@@ -3320,7 +3353,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_055",
@@ -3337,7 +3378,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_065",
@@ -3354,7 +3403,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_075",
@@ -3371,7 +3428,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_085",
@@ -3388,7 +3453,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_095",
@@ -3405,7 +3478,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_105",
@@ -3422,7 +3503,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_115",
@@ -3439,7 +3528,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_125",
@@ -3456,7 +3553,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_135",
@@ -3473,7 +3578,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_145",
@@ -3490,7 +3603,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "scene_dungeon_150",
@@ -3507,7 +3628,15 @@
         "collision_metadata",
         "preview"
       ],
-      "reuse_allowed": true
+      "reuse_allowed": true,
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
+      ]
     },
     {
       "asset_id": "gear_weapon_standard",
@@ -3753,6 +3882,14 @@
         "foreground",
         "collision_metadata",
         "preview"
+      ],
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
       ]
     },
     {
@@ -3767,6 +3904,14 @@
         "foreground",
         "collision_metadata",
         "preview"
+      ],
+      "world_layout": "horizontal_multi_viewport",
+      "requires": [
+        "continuous_chunk_seams",
+        "separate_parallax_layers",
+        "world_collision",
+        "camera_bounds",
+        "fixed_viewport_hud"
       ]
     },
     {
@@ -3989,5 +4134,7 @@
       "category": "item_icon",
       "status": "planned"
     }
-  ]
+  ],
+  "art_style_approved": true,
+  "art_style_approved_date": "2026-12-25"
 }
