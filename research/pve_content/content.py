@@ -194,7 +194,7 @@ def settle(run,players,outcome):
 def catalog():
     return dict(schema_version="0.1",status="reference_not_production",production_approved=False,
       source_catalog="research/pve_catalog/monster_catalog_v0.1.json",
-      dungeon_entry_policy={"same_dungeon_id":True,"shared_solo_party_counter":True,"free_entries":3,"additional_ticket_entries":3,"scope":"per_account_per_dungeon_per_day_proposed","reset":"00:00 Asia/Ho_Chi_Minh proposed","consume":"at_server_admission_after_all_ready","consume_on_battle_loss":True,"all_party_members_own_entry":True,"additional_entry_cost":{"item":"dungeon_ticket","quantity":1},"ticket_purchase_currency":"premium_currency_proposed_name_nguyen_bao","ticket_price":None,"explicit_paid_confirmation":True,"real_payment_implemented":False},
+      dungeon_entry_policy={"same_dungeon_id":True,"shared_solo_party_counter":True,"free_entries":3,"additional_ticket_entries":3,"scope":"per_account_per_dungeon_per_day_proposed","reset":"00:00 Asia/Ho_Chi_Minh proposed","consume":"on_authoritative_win_only","consume_on_battle_loss":False,"all_party_members_own_entry":True,"additional_entry_cost":{"item":"dungeon_ticket","quantity":1},"ticket_purchase_currency":"nguyen_bao","ticket_price":None,"explicit_paid_confirmation":True,"real_payment_implemented":False,"reserve":"at_server_admission_without_debit","consume_ticket_on_loss":False,"consume_on_timeout_or_abandon":False,"one_active_dungeon_per_player":True,"win_counts_against":"admission_day_proposed","locked_premium_currency":"nguyen_bao_khoa","locked_currency_ticket_eligibility":"pending_currency_design","currency_system_status":"record_only_deferred"},
       main_xp_curve="existing progression_core.XP; proposed also for main",
       reward_rules={"training":{"main_xp_pct":10,"card_xp_pct":16,"gear_chance_bp":800},
        "dungeon_repeat":{"main_xp_pct":25,"card_xp_pct":40,"gear_chance_bp":2500},
@@ -203,7 +203,7 @@ def catalog():
        "cap_main_exp":150,"training_001_first_gear":"white armor",
        "first_clear_key":"account_id + encounter_id shared by solo/party",
        "party_rewards":"personal, no splitting, per-run receipt",
-       "money_system":"premium currency may purchase dungeon tickets; price and real payment not implemented"},
+       "money_system":"Nguyên Bảo and Nguyên Bảo khóa recorded; currency design and shop deferred"},
       quests=TUTORIAL,encounters=list(ENCOUNTERS.values()))
 if __name__=="__main__":
     (Path(__file__).with_name("content_v0.1.json")).write_text(json.dumps(catalog(),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
