@@ -64,3 +64,9 @@ Dự án game thẻ bài võ hiệp, góc nhìn ngang side-scrolling và chiến
 
 
 Đã có chương trình mô phỏng nghiên cứu, chưa có game chạy hoặc gameplay hoàn chỉnh. Chạy audit tích hợp: `python tools/run_balance_audit.py --data-dir data/combat --out-dir audit-output`. Dùng `--quick` để thử nhanh. Cả hai báo cáo không phải chứng nhận cân bằng cuối. Chạy kiểm toán số học: `python tools/validate_active_attacks.py --active data/combat/Chibi_Active_Attacks_v0.1.json --basic data/combat/Chibi_Basic_Attacks_v0.2.json`. Kiểm toán bổ trợ: `python tools/validate_support_skills.py data/combat/Chibi_Support_Skills_v0.1.json data/combat/Chibi_Basic_Attacks_v0.2.json`. Kiểm toán preset: `python tools/validate_potential_presets.py --data-dir data/combat`. Kiểm toán Ngũ Hành: `python tools/validate_five_elements.py --data-dir data/combat`. Kiểm toán AI: `python tools/validate_combat_ai.py --data-dir data/combat`. README trỏ đến tài liệu hiện hành; các bản trước được giữ trong Library hoặc lịch sử Git.
+
+## Bản chơi thử trên GitHub Pages
+
+- Đường dẫn cố định: <https://trungtiktok1111.github.io/Game-2D-Side-Scrolling/> (sau khi GitHub Pages bật từ nhánh `main`, thư mục `/ (root)`).
+- Bản chạy v0.2: dựng cảnh toàn cảnh Thanh Trúc trấn và Trúc Ảnh lâm, di chuyển ngang, nhiệm vụ khảo sát; chưa tích hợp chiến đấu hoặc hoạt ảnh. Mã nguồn tại `index.html`, `style.css`, `world.js`, `game.js`, `assets/`.
+- Mọi cập nhật bản chạy cần commit vào chính kho này, nhánh `main` để đường dẫn game không đổi. Giữ nguyên tài liệu thiết kế và dữ liệu cân bằng.

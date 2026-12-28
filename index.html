@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Giang hồ • Game 2D Side-scrolling</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="game" aria-label="Game võ hiệp 2D">
+<canvas id="stage" width="1280" height="720" aria-label="Bản đồ game cuộn ngang"></canvas>
+<header class="hud">
+ <button id="character" class="profile" aria-label="Thông tin nhân vật"><div class="portrait"><img id="mainPortrait" alt=""></div><div><strong>Thiếu Lâm Quyền</strong><small><span class="gold">Kim</span> · Cấp 1</small><div class="hp"><i></i></div><span class="hpnum">Sinh lực đầy</span></div></button>
+ <div class="zone"><span id="zone">Thanh Trúc trấn</span><small id="zone-type">Khu vực an toàn</small></div>
+ <div class="minimap"><div class="minihead"><span>Bản đồ khu vực</span><button id="mapBtn" aria-label="Mở bản đồ">⌖</button></div><div class="track" id="track"><div id="viewRange"></div><div id="playerMark"></div></div><small id="position">0 / 2160</small></div>
+</header>
+<aside class="quest"><div class="questtitle"><span>◆</span> Nhiệm vụ</div><strong id="questTitle">Khởi hành giang hồ</strong><p id="questText">Đến bảng nhiệm vụ phía trước.</p><div id="questProgress"></div></aside>
+<div id="interaction" class="interaction" hidden><button id="interact"><kbd>E</kbd> <span id="interactLabel"></span></button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer class="bottom"><div class="movement"><button id="left" aria-label="Di chuyển trái">◀</button><button id="right" aria-label="Di chuyển phải">▶</button><span>A / D · ← / →</span></div><div class="center-info"><span id="safeLabel">KHU VỰC AN TOÀN</span><small>Nhấn hoặc giữ phím để di chuyển</small></div><nav><button id="characterNav"><span class="ico">♙</span>Nhân vật</button><button id="questBtn"><span class="ico">▤</span>Nhiệm vụ</button><button id="homeBtn"><span class="ico">⌖</span>Bản đồ</button><button id="settings"><span class="ico">⚙</span>Cài đặt</button></nav></footer>
+<section id="modal" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialoghead"><h2 id="modalTitle"></h2><button id="close" aria-label="Đóng">×</button></div><div id="modalContent"></div></div></section>
+<div id="loading">Đang tải tài nguyên…</div>
+</main><script src="world.js"></script><script src="game.js"></script></body></html>
