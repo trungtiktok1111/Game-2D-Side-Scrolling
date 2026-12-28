@@ -5,7 +5,7 @@
  const SAVE='side-scrolling-environment-v02';
  const blank=()=>({v:1,map:'town',x:555,quest:'new',survey:[],completed:false});
  let state=blank();try{const s=JSON.parse(localStorage.getItem(SAVE));if(s?.v===1&&D.maps[s.map]&&Number.isFinite(s.x)&&['new','active','return','done'].includes(s.quest)&&Array.isArray(s.survey)){state={...blank(),...s};state.survey=[...new Set(s.survey.filter(id=>['survey1','survey2','survey3'].includes(id)))];state.x=clamp(state.x,70,D.maps[state.map].width-70)}}catch(e){}
- let map=D.maps[state.map],camera=clamp(state.x-W*.5,0,map.width-W),facing=1,destination=null,nearest=null,ready=false,last=0,acc=0,toastTimer=0,saveTimer=0,showDebug=false,maxScale=0,draws=0;
+ let map=D.maps[state.map],camera=clamp(state.x-W*.5,0,map.width-W),facing=1,destination=null,nearest=null,ready=false,last=0,acc=0,toastTimer=0,saveTimer=0,showDebug=false,maxScale=0,draws=0,elapsed=0,animTime=0,moving=false,animFrame=0;
  const isOpen=() => !$('modal').hidden;
  function save(){try{localStorage.setItem(SAVE,JSON.stringify(state))}catch(e){}}
  function notify(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2700)}
@@ -23,18 +23,73 @@
   const im=sprites.get(id),r=Math.min(height/im.height,1),w=im.width*r;let first=Math.floor((camera*factor-anchor)/w);
   for(let k=first;k<=first+Math.ceil(W/w)+1;k++){const x=anchor+k*w;if(x>=min-.1&&x+w<=max+.1)pos(id,x,top,height,Math.abs(k)%2===1,factor,false)}
  }
+ // Sprite frame is anchored by the foot, not the bounding rectangle.
+ function actor(){
+  const a=assets.get(moving?'walk':'idle'),im=sprites.get(a.id);
+  if(!im){pos('monk',state.x,map.footY,144,facing<0);return}
+  const [fw,fh]=a.frame,r=moving?.51:.435;
+  animFrame=Math.floor(animTime*1000/a.duration)%a.count;
+  const x=state.x-camera,y=map.footY;
+  ctx.save();ctx.translate(x,y);if(facing<0)ctx.scale(-1,1);
+  ctx.drawImage(im,(animFrame%a.columns)*fw,Math.floor(animFrame/a.columns)*fh,fw,fh,-a.anchor[0]*r,-a.anchor[1]*r,fw*r,fh*r);
+  ctx.restore();draws++;maxScale=Math.max(maxScale,r);
+ }
+ const noise=n=>{const v=Math.sin(n*78.233+13.71)*43758.5453;return v-Math.floor(v)};
+ function atmosphere(town){
+  // Subtle independent depth: drift through the world rather than attached to the screen.
+  for(let i=0;i<36;i++){
+   const f=noise(i+11),x=((noise(i+27)*2400+elapsed*(9+f*12))%2400)-120-camera*.82;
+   const y=130+noise(i+99)*425+Math.sin(elapsed*.7+i)*16;
+   if(x<-12||x>W+12)continue;
+   ctx.save();ctx.translate(x,y);ctx.rotate(elapsed*.7+i);ctx.globalAlpha=.34+f*.24;
+   ctx.fillStyle=town&&i%3===0?'#f5acd0':i%4===0?'#e5da91':'#b8cc63';
+   ctx.beginPath();ctx.ellipse(0,0,2.6+f*2,1.2+f*.8,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  // Animate glints only across the actual painted pond, with the bottom ramp kept unobstructed.
+  if(town){
+   ctx.save();ctx.beginPath();ctx.rect(0,632,W,76);ctx.clip();
+   for(let i=0;i<65;i++){
+    const x=noise(i+401)*2160-camera,y=635+noise(i+501)*73;
+    if(x<-50||x>W+50)continue;
+    const pulse=(Math.sin(elapsed*1.8+i*2.39)+1)/2;
+    ctx.strokeStyle='rgba(188,247,236,'+(pulse*.26)+')';ctx.lineWidth=1;
+    const dx=Math.sin(elapsed*.7+i)*9;
+    ctx.beginPath();ctx.moveTo(x+dx,y);ctx.lineTo(x+dx+9+noise(i)*36,y);ctx.stroke();
+   }ctx.restore();
+  }
+  // Fine descending water highlights, registered to the painted waterfalls.
+  for(const [bx,by,bw,bh] of (town?[[1318,186,118,64],[1500,403,50,60]]:[[1842,174,38,86],[1870,285,48,91]])){
+   ctx.save();ctx.beginPath();ctx.rect(bx-camera,by,bw,bh);ctx.clip();
+   for(let i=0;i<14;i++){
+    const x=bx+bw*noise(i+bx)-camera,y=by+((elapsed*46+noise(i+by)*bh)%bh);
+    ctx.strokeStyle='rgba(212,248,255,.15)';ctx.lineWidth=1+noise(i)*1.3;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-1,y+9+noise(i+7)*10);ctx.stroke();
+   }ctx.restore();
+  }
+ }
+ function foreground(){
+  // Assets sit below the walking lane; closer foliage scrolls faster than the panorama.
+  for(const [id,x,y,h,flip] of map.foreground||[]){
+   ctx.save();
+   const drift=id==='nearbamboo'?Math.sin(elapsed*1.15+x)*1.8:0;
+   pos(id,x+drift,y,h,flip,1.12);
+   ctx.restore();
+  }
+ }
  function render(){
   if(!ready)return;draws=0;maxScale=0;
   const t=map.id==='town',foot=map.footY,im=sprites.get(map.panorama);
   // Native panorama: a single continuous painting, no mirrored tiles or seams.
   ctx.drawImage(im,0,0,im.width,im.height,-camera,0,map.width,H);
   draws++;
+  atmosphere(t);
   // Contact shadow stays on the stone ground; main sprite uses its original foot anchor.
   const sx=state.x-camera;
   const shadow=ctx.createRadialGradient(sx,foot-2,1,sx,foot-2,40);
   shadow.addColorStop(0,'#18251f75');shadow.addColorStop(1,'#18251f00');
   ctx.save();ctx.translate(sx,foot);ctx.scale(1,.25);ctx.translate(-sx,-foot);ctx.fillStyle=shadow;ctx.beginPath();ctx.arc(sx,foot,40,0,Math.PI*2);ctx.fill();ctx.restore();
-  pos('monk',state.x,foot,144,facing<0);
+  actor();
+  foreground();
   // Contextual location markers: only the nearest relevant point has a text label.
   for(const p of map.interactions){
     const px=p.x-camera;if(px<30||px>W-30)continue;
@@ -60,7 +115,7 @@
   nearest=map.interactions.reduce((best,p)=>Math.abs(p.x-state.x)<140&&(!best||Math.abs(p.x-state.x)<Math.abs(best.x-state.x))?p:best,null);
   $('interaction').hidden=!nearest||isOpen();if(nearest)$('interactLabel').textContent=nearest.label;
  }
- function travel(id,x){map=D.maps[id];state.map=id;state.x=clamp(x,70,map.width-70);destination=null;keys.clear();hold.clear();camera=clamp(state.x-W*.5,0,map.width-W);hide();save();updateUI();notify('Đã đến '+map.name)}
+ function travel(id,x){moving=false;animTime=0;map=D.maps[id];state.map=id;state.x=clamp(x,70,map.width-70);destination=null;keys.clear();hold.clear();camera=clamp(state.x-W*.5,0,map.width-W);hide();save();updateUI();notify('Đã đến '+map.name)}
  function dialog(title,html){keys.clear();hold.clear();destination=null;$('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('modal').hidden=false;$('interaction').hidden=true;$('close').focus()}
  function hide(){$('modal').hidden=true;keys.clear();hold.clear();updateUI()}
  function questDialog(){
@@ -85,16 +140,18 @@
   for(const [id,target] of [['goTown','town'],['goForest','forest']])$(id).onclick=()=>{hide();if(map.id!==target){destination=map.interactions.find(p=>p.kind==='portal'&&p.target===target).x;notify('Đang đi đến cổng chuyển khu vực.')}else notify('Bạn đang ở khu vực này.')};
  }
  function profile(){dialog('Nhân vật chính','<div class="row"><img src="'+assets.get('monk').path+'" alt="Thiếu Lâm Quyền"><div><h3>Thiếu Lâm Quyền</h3><p>Nam · Hệ Kim · Cận chiến<br>Cấp 1 · Tầng võ công 1</p><small>Nhân vật chính bắt buộc xuất trận. Hình ảnh nhân vật đang ở giai đoạn thử nghiệm.</small></div></div><p>Đây là bản dựng môi trường. Thuộc tính, võ công, trang bị và đội hình chưa nối với dữ liệu chiến đấu chính thức.</p>')}
- function settings(){dialog('Cài đặt','<button class="action" id="debug">Điểm neo và vùng vẽ: '+(showDebug?'Bật':'Tắt')+'</button><button class="action" id="reset">Khởi đầu lại nhiệm vụ khảo sát</button>');$('debug').onclick=()=>{showDebug=!showDebug;$('debug').textContent='Điểm neo và vùng vẽ: '+(showDebug?'Bật':'Tắt')};$('reset').onclick=()=>{dialog('Khởi đầu lại?','<p>Xóa tiến trình khảo sát lưu trên thiết bị này.</p><button id="yesReset" class="action primary">Xác nhận</button><button id="noReset" class="action">Hủy</button>');$('yesReset').onclick=()=>{state=blank();travel('town',555)};$('noReset').onclick=settings}}
+ function settings(){dialog('Cài đặt · v0.3','<button class="action" id="debug">Điểm neo và vùng vẽ: '+(showDebug?'Bật':'Tắt')+'</button><button class="action" id="reset">Khởi đầu lại nhiệm vụ khảo sát</button>');$('debug').onclick=()=>{showDebug=!showDebug;$('debug').textContent='Điểm neo và vùng vẽ: '+(showDebug?'Bật':'Tắt')};$('reset').onclick=()=>{dialog('Khởi đầu lại?','<p>Xóa tiến trình khảo sát lưu trên thiết bị này.</p><button id="yesReset" class="action primary">Xác nhận</button><button id="noReset" class="action">Hủy</button>');$('yesReset').onclick=()=>{state=blank();travel('town',555)};$('noReset').onclick=settings}}
  function step(dt){
+  elapsed+=dt;const before=state.x;
   if(!isOpen()){
    const left=keys.has('a')||keys.has('arrowleft')||hold.has(-1),right=keys.has('d')||keys.has('arrowright')||hold.has(1);
    let dir=Number(right)-Number(left);
    if(left||right)destination=null;
    if(destination!==null){const dx=destination-state.x;if(Math.abs(dx)<=3){state.x=destination;destination=null}else dir=Math.sign(dx)}
-   if(dir){facing=dir;const dx=dir*235*dt;state.x=clamp(destination!==null&&Math.abs(destination-state.x)<Math.abs(dx)?destination:state.x+dx,70,map.width-70)}
+   if(dir){facing=dir;const dx=dir*183*dt;state.x=clamp(destination!==null&&Math.abs(destination-state.x)<Math.abs(dx)?destination:state.x+dx,70,map.width-70)}
    const target=clamp(state.x-W*.5,0,map.width-W);camera+=(target-camera)*(1-Math.exp(-dt*12));if(Math.abs(target-camera)<.25)camera=target;
   }
+  const nextMoving=Math.abs(state.x-before)>.05;if(nextMoving!==moving){moving=nextMoving;animTime=0}else animTime+=dt;
   saveTimer+=dt;if(saveTimer>=1){saveTimer=0;save()}
  }
  function loop(ms){if(!last)last=ms;acc+=Math.min(.05,(ms-last)/1000);last=ms;while(acc>=1/60){step(1/60);acc-=1/60}render();updateUI();requestAnimationFrame(loop)}
@@ -105,5 +162,6 @@
  $('interact').onclick=interact;$('close').onclick=hide;$('mapBtn').onclick=$('homeBtn').onclick=mapDialog;$('character').onclick=$('characterNav').onclick=profile;$('settings').onclick=settings;$('questBtn').onclick=()=>{if(nearest?.kind==='quest')questDialog();else dialog('Nhiệm vụ','<p>'+$('questText').textContent+'</p><p>'+$('questProgress').textContent+'</p>')};
  Promise.all(D.assets.map(load)).then(()=>{ready=true;$('loading').hidden=true;updateUI();requestAnimationFrame(loop)}).catch(e=>{$('loading').textContent='Không tải được tài nguyên: '+e.message});
  // Read-only QA state for browser evidence.
- window.gameInspect=()=>({ready,map:map.id,x:state.x,camera,quest:state.quest,survey:[...state.survey],completed:state.completed,maxScale,draws,assets:sprites.size});
+ window.gameInspect=()=>({ready,map:map.id,x:state.x,camera,quest:state.quest,survey:[...state.survey],completed:state.completed,maxScale,draws,assets:sprites.size,version:'v0.3',motion:moving?'walk':'idle',frame:animFrame,elapsed});
 })();
+

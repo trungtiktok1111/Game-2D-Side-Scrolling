@@ -29,6 +29,10 @@ jobs:
           test -s assets/monk.webp
           test -s assets/townpan.webp
           test -s assets/forestpan.webp
+          test -s assets/idle.webp
+          test -s assets/walk.webp
+          test -s assets/nearrock.webp
+          test -s assets/nearbamboo.webp
       - name: Prepare public game files
         run: |
           mkdir -p _site

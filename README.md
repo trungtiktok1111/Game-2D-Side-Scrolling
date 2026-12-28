@@ -68,5 +68,5 @@ Dự án game thẻ bài võ hiệp, góc nhìn ngang side-scrolling và chiến
 ## Bản chơi thử trên GitHub Pages
 
 - Đường dẫn cố định: <https://trungtiktok1111.github.io/Game-2D-Side-Scrolling/> (GitHub Actions tự động xuất bản từ nhánh `main`, qua `.github/workflows/game-pages.yml`).
-- Bản chạy v0.2: dựng cảnh toàn cảnh Thanh Trúc trấn và Trúc Ảnh lâm, di chuyển ngang, nhiệm vụ khảo sát; chưa tích hợp chiến đấu hoặc hoạt ảnh. Mã nguồn tại `index.html`, `style.css`, `world.js`, `game.js`, `assets/`.
+- Bản chạy v0.3: hai cảnh toàn cảnh Thanh Trúc trấn và Trúc Ảnh lâm, hoạt ảnh chờ 12 khung và đi 16 khung, tiền cảnh parallax, hiệu ứng lá bay và nước, nhiệm vụ khảo sát. Hoạt ảnh đang ở mức review, chưa nối NPC hoặc chiến đấu. Mã nguồn tại `index.html`, `style.css`, `world.js`, `game.js`, `assets/`.
 - Mọi cập nhật bản chạy cần commit vào chính kho này, nhánh `main` để đường dẫn game không đổi. Giữ nguyên tài liệu thiết kế và dữ liệu cân bằng.
